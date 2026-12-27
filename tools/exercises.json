@@ -1,0 +1,89 @@
+{
+ "exercises": [
+  {
+   "id": "01-voltage-current-power-ex1",
+   "title": "Heat and hours",
+   "solution": "def burned(U, R, limit=0.25):\n    return U ** 2 / R > limit\n\ndef hours(mAh, U, P):\n    return mAh / 1000 * U / P",
+   "starter": "def burned(U, R, limit=0.25):\n    return U / R > limit\n\ndef hours(mAh, U, P):\n    return mAh / P",
+   "tests": "check(not burned(5, 1000), \"5 V at 1 k\u03a9: 25 mW, harmless\")\ncheck(burned(12, 220), \"12 V at 220 \u03a9: 0.65 W, too much for a small one\")\ncheck(not burned(12, 220, 1.0), \"a 1 W type can stand it\")\ncheck_close(hours(4000, 3.8, 1.9), 8.0, \"a phone that draws 1.9 W lasts 8 hours\")"
+  },
+  {
+   "id": "01-voltage-current-power-ex2",
+   "title": "Combine and divide",
+   "solution": "def parallel(*rs):\n    return 1 / sum(1 / r for r in rs)\n\ndef divider(U, R1, R2, RL=None):\n    low = R2 if RL is None else parallel(R2, RL)\n    return U * low / (R1 + low)",
+   "starter": "def parallel(*rs):\n    return sum(rs) / len(rs)\n\ndef divider(U, R1, R2, RL=None):\n    return U * R2 / (R1 + R2)",
+   "tests": "check_close(parallel(100, 100), 50, \"two equal ones: half\")\ncheck_close(parallel(1000, 1000, 500), 250, \"three\")\ncheck_close(divider(10, 10e3, 10e3), 5, \"without a load\")\ncheck_close(divider(10, 10e3, 10e3, 10e3), 10 / 3, \"with a load\", tol=1e-9)\nfrom tinyspice import Circuit\nc = Circuit(\"V1 a 0 9\\nR1 a b 4.7k\\nR2 b 0 2.2k\\nR3 b 0 10k\")\ncheck_close(divider(9, 4700, 2200, 10000), c.op()[\"b\"], \"the circuit simulator agrees\", tol=1e-6)"
+  },
+  {
+   "id": "02-kirchhoff-ex1",
+   "title": "Resistors and current sources",
+   "solution": "import numpy as np\n\ndef solve(n, resistors, currents):\n    G, i = np.zeros((n + 1, n + 1)), np.zeros(n + 1)\n    for a, b, R in resistors:\n        g = 1 / R\n        G[a, a] += g\n        G[b, b] += g\n        G[a, b] -= g\n        G[b, a] -= g\n    for a, b, I in currents:\n        i[a] -= I\n        i[b] += I\n    v = np.zeros(n + 1)\n    v[1:] = np.linalg.solve(G[1:, 1:], i[1:])\n    return v",
+   "starter": "import numpy as np\n\ndef solve(n, resistors, currents):\n    G, i = np.zeros((n + 1, n + 1)), np.zeros(n + 1)\n    for a, b, R in resistors:\n        G[a, a] += 1 / R\n        G[b, b] += 1 / R\n    for a, b, I in currents:\n        i[b] += I\n    v = np.zeros(n + 1)\n    v[1:] = np.linalg.solve(G[1:, 1:], i[1:])\n    return v",
+   "tests": "import numpy as np\ncheck_close(solve(1, [(1, 0, 1000)], [(0, 1, 1e-3)]), [0, 1], \"1 mA through 1 k\u03a9: 1 V\")\nv = solve(2, [(1, 0, 1e3), (1, 0, 2e3), (1, 2, 1e3), (2, 0, 1e3)], [(0, 1, 10e-3)])\ncheck_close(v, [0, 5, 2.5], \"the example, with 10 V and 1 k\u03a9 replaced by 10 mA and 1 k\u03a9\", tol=1e-9)\nv = solve(3, [(1, 2, 100), (1, 3, 200), (2, 3, 500), (2, 0, 300), (3, 0, 400)], [(0, 1, 0.01)])\nleave = v[2] / 300 + v[3] / 400\ncheck_close(leave, 0.01, \"a bridge: what goes in comes out again\", tol=1e-9)\nv = solve(2, [(1, 0, 100), (2, 0, 100)], [(1, 2, 0.02)])\ncheck_close(v, [0, -2, 2], \"a source between two nodes\")"
+  },
+  {
+   "id": "02-kirchhoff-ex2",
+   "title": "Check a solution",
+   "solution": "def power_balance(v, resistors, sources):\n    taken = sum((v[a] - v[b]) ** 2 / R for a, b, R in resistors)\n    given = sum((v[b] - v[a]) * j for a, b, j in sources)\n    return taken, given",
+   "starter": "def power_balance(v, resistors, sources):\n    taken = sum((v[a] - v[b]) / R for a, b, R in resistors)\n    given = sum((v[a] - v[b]) * j for a, b, j in sources)\n    return taken, given",
+   "tests": "from tinyspice import Circuit\nt, g = power_balance([0, 9], [(1, 0, 90)], [(0, 1, 0.1)])\ncheck_close([t, g], [0.9, 0.9], \"9 V, 0.1 A\")\nc = Circuit(\"V1 1 0 12\\nR1 1 2 100\\nR2 2 0 200\\nR3 2 3 50\\nV2 3 0 5\")\nr = c.op()\nv = [0, r[\"1\"], r[\"2\"], r[\"3\"]]\nt, g = power_balance(v, [(1, 2, 100), (2, 0, 200), (2, 3, 50)], [(0, 1, -r.i(\"V1\")), (0, 3, -r.i(\"V2\"))])\ncheck_close(t, g, \"two batteries: one of them is being charged, and the balance still holds\", tol=1e-9)\ncheck(-r.i(\"V2\") * 5 < 0, \"the 5 V battery takes power\")"
+  },
+  {
+   "id": "03-theorems-ex1",
+   "title": "Two points of a line",
+   "solution": "def thevenin(measure):\n    U0 = measure(0.0)\n    I = 1e-3\n    return U0, (U0 - measure(I)) / I",
+   "starter": "def thevenin(measure):\n    U = measure(0)\n    return U, U",
+   "tests": "from tinyspice import Circuit\ncheck_close(thevenin(lambda I: 5 - 50 * I), (5, 50), \"a source of 5 V with 50 \u03a9\")\ndef box(I):\n    return Circuit(f\"V1 a 0 12\\nR1 a b 3k\\nR2 b 0 6k\\nR3 b c 1k\\nIL c 0 {I}\").op()[\"c\"]\ncheck_close(thevenin(box), (8, 3000), \"8 V, and 3k || 6k + 1k\", tol=1e-3)\ndef amp(I):\n    return Circuit(f\"V1 a 0 1\\nR1 a b 1k\\nR2 b c 9k\\nE1 d 0 0 b 100k\\nR3 d c 100\\nIL c 0 {I}\").op()[\"c\"]\nU, R = thevenin(amp)\ncheck(abs(U + 9) < 1e-2 and 0 < R < 0.02, \"with an amplifier inside: tiny output resistance\")"
+  },
+  {
+   "id": "03-theorems-ex2",
+   "title": "Gain, input and output resistance",
+   "solution": "def gain(Rs, Rin, gm, Ro, RL):\n    arrives = Rin / (Rs + Rin)\n    out = Ro * RL / (Ro + RL)\n    return -arrives * gm * out",
+   "starter": "def gain(Rs, Rin, gm, Ro, RL):\n    return -gm * RL",
+   "tests": "from tinyspice import Circuit\ncheck_close(gain(0, 1e9, 5e-3, 2000, 1e12), -10, \"without any loss\", tol=1e-5)\ncheck_close(gain(1000, 1000, 5e-3, 2000, 2000), -2.5, \"half lost at the input, half at the output\")\nc = Circuit(\"V1 s 0 1\\nRs s a 2k\\nRin a 0 8k\\nG1 out 0 a 0 4m\\nRo out 0 10k\\nRL out 0 5k\")\ncheck_close(gain(2000, 8000, 4e-3, 10e3, 5e3), c.op()[\"out\"], \"as in the simulator\", tol=1e-6)"
+  },
+  {
+   "id": "04-transients-ex1",
+   "title": "When does it get there?",
+   "solution": "from math import exp, log\n\ndef u(t, U0, U1, R, C):\n    return U1 + (U0 - U1) * exp(-t / (R * C))\n\ndef t_reach(level, U0, U1, R, C):\n    return R * C * log((U1 - U0) / (U1 - level))",
+   "starter": "from math import exp, log\n\ndef u(t, U0, U1, R, C):\n    return U1 * (1 - exp(-t / (R * C)))\n\ndef t_reach(level, U0, U1, R, C):\n    return R * C * level / U1",
+   "tests": "check_close(u(0, 2, 5, 1e3, 1e-6), 2, \"it starts where it was\")\ncheck_close(u(1e-3, 0, 5, 1e3, 1e-6), 5 * (1 - exp(-1)), \"after one time constant: 63 %\")\ncheck_close(t_reach(0.6, 0, 1.2, 1e3, 10e-15), 0.693147e-11, \"half: 0.69 RC\", tol=1e-16)\ncheck_close(t_reach(1, 5, 0, 10e3, 1e-6), 10e-3 * log(5), \"discharging from 5 V to 1 V\", tol=1e-9)\nfrom tinyspice import Circuit, cross\nr = Circuit(\"V1 a 0 pulse(1 4 0 1n 1n 1 2)\\nR1 a b 2.2k\\nC1 b 0 47n\").tran(5e-4, 1e-6)\ncheck_close(t_reach(3, 1, 4, 2200, 47e-9) * 1e6, cross(r.t, r[\"b\"], 3) * 1e6, \"the simulator agrees (in \u00b5s)\", tol=0.05)"
+  },
+  {
+   "id": "04-transients-ex2",
+   "title": "Step by step",
+   "solution": "import numpy as np\n\ndef rc(us, R, C, h):\n    G, u, out = C / h, 0.0, []\n    for s in us:\n        u = (s / R + G * u) / (1 / R + G)\n        out.append(u)\n    return np.array(out)",
+   "starter": "import numpy as np\n\ndef rc(us, R, C, h):\n    u, out = 0.0, []\n    for s in us:\n        u = u + h / (R * C) * (s - u)\n        out.append(u)\n    return np.array(out)",
+   "tests": "import numpy as np\nt = np.arange(1, 1001) * 1e-6\ncheck_close(rc(np.ones(1000), 1e3, 1e-7, 1e-6), 1 - np.exp(-t / 1e-4), \"close to the exact solution\", tol=3e-3)\ny = rc(np.ones(5), 1e3, 1e-9, 1e-5)\ncheck(np.all(np.diff(y) >= 0) and abs(y[-1] - 1) < 1e-3, \"steps ten times larger than the time constant: still stable\")\ncheck_close(rc(np.array([1.0]), 1.0, 1.0, 1.0), [0.5], \"one step by hand\")"
+  },
+  {
+   "id": "05-ac-ex1",
+   "title": "Impedances",
+   "solution": "import cmath, math\n\ndef Z(kind, value, f):\n    w = 2 * math.pi * f\n    if kind == \"R\":\n        return complex(value)\n    return 1j * w * value if kind == \"L\" else 1 / (1j * w * value)\n\ndef divider(Z1, Z2):\n    h = Z2 / (Z1 + Z2)\n    return abs(h), math.degrees(cmath.phase(h))",
+   "starter": "import cmath, math\n\ndef Z(kind, value, f):\n    w = f\n    return {\"R\": value, \"L\": w * value, \"C\": 1 / (w * value)}[kind]\n\ndef divider(Z1, Z2):\n    h = Z2 / (Z1 + Z2)\n    return abs(h), 0.0",
+   "tests": "g, p = divider(Z(\"R\", 1000, 100), Z(\"C\", 1e-6, 100))\ncheck_close([g, p], [0.8467, -32.14], \"the example\", tol=0.01)\nf0 = 1 / (2 * math.pi * 1e3 * 1e-6)\ng, p = divider(Z(\"R\", 1000, f0), Z(\"C\", 1e-6, f0))\ncheck_close([g, p], [1 / math.sqrt(2), -45], \"at the corner frequency: 0.707 and \u221245\u00b0\", tol=1e-6)\nfrom tinyspice import Circuit\nimport numpy as np\nc = Circuit(\"V1 a 0 ac 1\\nR1 a b 50\\nL1 b c 1m\\nC1 c 0 100n\")\nh = c.ac([5000])[\"c\"][0]\ng, p = divider(Z(\"R\", 50, 5000) + Z(\"L\", 1e-3, 5000), Z(\"C\", 100e-9, 5000))\ncheck_close([g, p], [abs(h), np.degrees(np.angle(h))], \"with an inductor, as in the simulator\", tol=1e-4)"
+  },
+  {
+   "id": "05-ac-ex2",
+   "title": "Power from samples",
+   "solution": "import numpy as np\n\ndef power(u, i):\n    P = np.mean(u * i)\n    S = np.sqrt(np.mean(u ** 2)) * np.sqrt(np.mean(i ** 2))\n    return P, S, P / S",
+   "starter": "import numpy as np\n\ndef power(u, i):\n    S = u.max() * i.max() / 2\n    return S, S, 1.0",
+   "tests": "import numpy as np\nt = np.arange(1000) / 1000 * 2 * np.pi\nP, S, pf = power(325 * np.sin(t), 2 * np.sin(t - np.pi / 3))\ncheck_close([P, S, pf], [162.5, 325, 0.5], \"60\u00b0 behind: half of it is real power\", tol=1e-6)\nP, S, pf = power(325 * np.sin(t), 2 * np.cos(t))\ncheck_close(P, 0, \"a capacitor takes no power\", tol=1e-9)\ni = np.where(np.abs(np.sin(t)) > 0.95, 5 * np.sign(np.sin(t)), 0)\nP, S, pf = power(325 * np.sin(t), i)\ncheck(0.55 < pf < 0.68, \"short pulses of current at the peak, as in a cheap power supply: bad, though nothing is shifted\")"
+  },
+  {
+   "id": "06-filters-ex1",
+   "title": "A Bode curve from poles and zeros",
+   "solution": "import numpy as np\n\ndef H(f, K, zeros, poles):\n    h = complex(K)\n    for z in zeros:\n        h *= 1 + 1j * f / z\n    for p in poles:\n        h /= 1 + 1j * f / p\n    return h\n\ndef slope(f, zeros, poles):\n    return 20 * sum(f > z for z in zeros) - 20 * sum(f > p for p in poles)",
+   "starter": "import numpy as np\n\ndef H(f, K, zeros, poles):\n    h = K\n    for p in poles:\n        h = h / (1 + f / p)\n    return h\n\ndef slope(f, zeros, poles):\n    return -20 * len(poles)",
+   "tests": "import numpy as np\ncheck_close(abs(H(1000, 1, [], [1000])), 1 / np.sqrt(2), \"\u22123 dB at the pole\")\ncheck_close(np.degrees(np.angle(H(1000, 1, [], [1000]))), -45, \"and \u221245\u00b0\")\ncheck_close(20 * np.log10(abs(H(1e5, 100, [], [1e2, 1e3]))), 40 - 60 - 40, \"two poles: 60 dB and 40 dB lost\", tol=0.01)\ncheck(slope(500, [], [100, 1000]) == -20 and slope(5000, [2000], [100, 1000]) == -20, \"the slopes\")\nfrom tinyspice import Circuit\nc = Circuit(\"V1 a 0 ac 1\\nR1 a b 9k\\nR2 b c 1k\\nC1 c 0 100n\")\nf = 700.0\ncheck_close(H(f, 1, [1 / (2 * np.pi * 1e3 * 1e-7)], [1 / (2 * np.pi * 1e4 * 1e-7)]), c.ac([f])[\"b\"][0], \"a network with a zero\", tol=1e-6)"
+  },
+  {
+   "id": "06-filters-ex2",
+   "title": "Butterworth",
+   "solution": "import math\n\ndef order(f_pass, f_stop, damping_dB):\n    need = 10 ** (damping_dB / 10) - 1\n    return math.ceil(math.log(need) / (2 * math.log(f_stop / f_pass)) - 1e-9)\n\ndef qs(n):\n    return sorted(1 / (2 * math.cos((2 * k - 1) * math.pi / (2 * n))) for k in range(1, n // 2 + 1))",
+   "starter": "import math\n\ndef order(f_pass, f_stop, damping_dB):\n    return math.ceil(damping_dB / 20)\n\ndef qs(n):\n    return [0.707] * (n // 2)",
+   "tests": "check(order(1000, 10000, 20) == 1 and order(1000, 10000, 40) == 2, \"a decade away: 20 dB per order\")\ncheck(order(1000, 2000, 40) == 7, \"an octave away 40 dB: order 7\")\ncheck_close(qs(2), [math.sqrt(0.5)], \"second order: 0.707\")\ncheck_close(qs(4), [0.5412, 1.3066], \"fourth order\", tol=1e-4)\nf = 1.7\nh = 1\nfor q in qs(6):\n    s = 1j * f\n    h /= s * s + s / q + 1\ncheck_close(abs(h) ** 2, 1 / (1 + f ** 12), \"the product of the sections has the Butterworth shape\", tol=1e-9)"
+  }
+ ],
+ "challenges": []
+}

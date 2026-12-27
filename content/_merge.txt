@@ -1,0 +1,88 @@
+@ 01
+plain: Charges flow when a voltage pushes them, and resistors decide how many. With one formula, $U = RI$, you can already choose parts for real circuits.
+can: calculate currents, voltages and power in simple circuits
+can: combine resistors, and predict what a load does to a divider
+can: choose a real part and check its worst case
+second: 1.5
+words: charge, current, voltage, resistance, power, voltage divider, sheet resistance, E12 series
+all: Voltage pushes, resistance limits, and each part must survive the heat that it makes.
+kuphaldt | explains voltage and current without higher mathematics, at length and for free.
+scherz | shows what real resistors, wires and batteries look like.
+horowitz | reaches the loaded divider within a few pages, and never lets go of it.
+alexander | trains units and signs with many small problems.
+nilsson | is strict about reference directions, which avoids most sign errors.
+agarwal | explains why one may draw a lump with two wires at all.
+differ: Physicists start with fields, engineers with parts. Here you start with parts, because you can calculate with them after ten minutes.
+@ 02
+plain: What flows in must flow out. Written down for every node, this simple sentence solves any circuit, and a computer can do the writing.
+can: set up the node equations of a circuit
+can: fill the matrix just by looking
+can: write a circuit solver and check its results with the power balance
+second: 2.5
+words: node, Kirchhoff's current law, Kirchhoff's voltage law, nodal analysis, stamp, MNA, netlist
+all: One current equation per node is enough for every circuit.
+nilsson | treats node and mesh methods equally, and shows when each one is shorter.
+alexander | gives the method of reading the matrix from the circuit.
+agarwal | derives both laws from Maxwell's equations and states when they fail.
+najm | proves when a solution exists and is unique.
+nagel | is the place where the stamps became a program.
+kuphaldt | checks each calculation with a measurement.
+differ: Textbooks teach mesh currents too. For computers node voltages have won, so this course uses only them.
+@ 03
+plain: You don't have to know what's in a box. Two numbers, a voltage and a resistance, tell you how it behaves for everybody connected to it.
+can: replace a circuit by its Thévenin or Norton equivalent
+can: decide between "low into high" and matching
+can: describe any amplifier by three numbers
+second: 3.4
+words: superposition, Thévenin equivalent, Norton equivalent, controlled source, input resistance, output resistance, matching
+all: Seen from two terminals, every linear circuit is one source and one resistor.
+horowitz | thinks in input and output resistance from the first chapter on.
+agarwal | uses the equivalents to attack nonlinear circuits.
+alexander | works through circuits with dependent sources one by one.
+nilsson | proves the theorems and the maximum of power.
+sedra | opens the whole book with the three-number model of an amplifier.
+differ: Circuit books prove the theorems, electronics books use them. You do both, and test the theorem by measuring.
+@ 04
+plain: Capacitors and coils remember. That's why circuits need time, and why a computer has a highest clock rate.
+can: calculate how fast a circuit charges, discharges or rings
+can: protect a switch from the voltage spike of a coil
+can: simulate a circuit in time, step by step
+second: 4.5
+words: capacitor, inductor, time constant, flyback diode, companion model, quality factor
+all: The voltage of a capacitor and the current of a coil can't jump.
+agarwal | connects the RC circuit directly with the speed of logic gates.
+nilsson | sorts all cases of first and second order into a clear scheme.
+alexander | solves many circuits with switches.
+najm | shows which integration methods stay stable, and why.
+horowitz | gives RC circuits as delays, differentiators and debouncers.
+scherz | explains which type of capacitor is right for which job.
+differ: Mathematics books solve differential equations, engineers write down start, goal and time constant. The second way is enough in most cases.
+@ 05
+plain: With complex numbers, alternating current becomes as simple as direct current. The same laws hold, only the numbers get a direction.
+can: calculate AC circuits with impedances
+can: tell real, reactive and apparent power apart
+can: improve the power factor of a load
+second: 5.4
+words: phasor, impedance, RMS value, reactive power, power factor, transformer
+all: A sine wave in gives a sine wave out; only size and phase change.
+alexander | introduces phasors slowly, with many pictures.
+nilsson | treats power and three-phase systems most thoroughly.
+kuphaldt | explains reactive power with examples from everyday life.
+agarwal | shows where the trick with the exponential function comes from.
+erickson | is interested in the power factor of rectifiers.
+differ: Power engineers use RMS values for phasors, communications engineers use peak values. Check the convention before comparing formulas.
+@ 06
+plain: Every circuit is a filter, wanted or not. A drawing of straight lines shows which frequencies get through.
+can: draw a Bode diagram from poles and zeros
+can: choose the order and type of a filter
+can: connect bandwidth with rise time
+second: 6.5
+words: transfer function, decibel, corner frequency, Bode diagram, pole, zero, resonance, Butterworth filter
+all: Poles and zeros tell everything about a linear circuit, in frequency and in time.
+horowitz | compares filter types by what they do to real signals.
+sedra | gives the filter functions and the circuits for them.
+nilsson | leads from the Laplace transform to the Bode plot.
+alexander | trains straight-line diagrams until they sit.
+razavimicro | shows how to see the poles of an amplifier at its nodes.
+carter | contains tables for finished filter designs.
+differ: Some books design filters with tables, others with the position of the poles. You calculate the poles and need no tables.
