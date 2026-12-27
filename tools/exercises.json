@@ -699,6 +699,48 @@
    "solution": "import math\n\ndef green(raw, x, y):\n    if (x + y) % 2 == 1:\n        return raw[y][x]\n    n = [raw[b][a] for a, b in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)) if 0 <= b < len(raw) and 0 <= a < len(raw[0])]\n    return sum(n) / len(n)\n\ndef snr_db(photons, frames=1):\n    total = photons * frames\n    return 20 * math.log10(total / math.sqrt(total))",
    "starter": "import math\n\ndef green(raw, x, y):\n    return raw[y][x]\n\ndef snr_db(photons, frames=1):\n    return 20 * math.log10(photons * frames)",
    "tests": "R = [[90, 10, 92, 12], [14, 50, 16, 52], [94, 18, 96, 20]]\ncheck(green(R, 1, 0) == 10, \"a green pixel\")\ncheck(green(R, 1, 1) == (10 + 18 + 14 + 16) / 4, \"at a blue pixel: the mean of four\")\ncheck(green(R, 0, 0) == (10 + 14) / 2, \"in the corner\")\ncheck_close(snr_db(100), 20, \"100 photons: 20 dB\")\ncheck_close(snr_db(10, 10), snr_db(100), \"ten dark pictures are as good as one with ten times the light\", tol=1e-9)"
+  },
+  {
+   "id": "50-electric-car-ex1",
+   "title": "The weakest cell",
+   "solution": "def usable(Q, s):\n    out = min(q * x for q, x in zip(Q, s))\n    room = min(q * (1 - x) for q, x in zip(Q, s))\n    return out + room\n\ndef balanced(Q):\n    return min(Q)",
+   "starter": "def usable(Q, s):\n    return min(Q)\n\ndef balanced(Q):\n    return sum(Q) / len(Q)",
+   "tests": "Q, s = [60, 60, 57, 60], [0.80, 0.80, 0.80, 0.60]\ncheck_close(usable(Q, s), 36 + 11.4, \"one cell with a lower charge blocks the whole row\")\ncheck_close(balanced(Q), 57, \"after balancing the smallest cell alone sets the limit\")\ncheck(usable(Q, s) < 0.85 * balanced(Q), \"the lost range can be won back by balancing\")"
+  },
+  {
+   "id": "50-electric-car-ex2",
+   "title": "Clarke and Park",
+   "solution": "from math import sin, cos, sqrt, pi\n\ndef dq(ia, ib, ic, theta):\n    a = 2 / 3 * (ia - ib / 2 - ic / 2)\n    b = (ib - ic) / sqrt(3)\n    return a * cos(theta) + b * sin(theta), -a * sin(theta) + b * cos(theta)\n\ndef abc(d, q, theta):\n    a, b = d * cos(theta) - q * sin(theta), d * sin(theta) + q * cos(theta)\n    return a, -a / 2 + sqrt(3) / 2 * b, -a / 2 - sqrt(3) / 2 * b",
+   "starter": "from math import sin, cos, sqrt, pi\n\ndef dq(ia, ib, ic, theta):\n    a, b = ia, (ib - ic) / 2\n    return a * cos(theta) + b * sin(theta), -a * sin(theta) + b * cos(theta)\n\ndef abc(d, q, theta):\n    return d, q, -d - q",
+   "tests": "from math import cos, sin, pi\nfor t in (0.0, 0.7, 2.9, 5.1):\n    i = [-100 * sin(t - k * 2 * pi / 3) for k in range(3)]\n    check_close(list(dq(*i, t)), [0, 100], f\"rotor at {t}: three alternating currents become one constant number\", tol=1e-9)\nx = abc(-30, 80, 1.234)\ncheck_close(sum(x), 0, \"the three currents add up to zero\", tol=1e-9)\ncheck_close(list(dq(*x, 1.234)), [-30, 80], \"there and back\", tol=1e-9)"
+  },
+  {
+   "id": "51-tv-router-ex1",
+   "title": "Local dimming",
+   "solution": "def dim(img, z):\n    H, W = len(img), len(img[0])\n    light = [[max(img[y][x] for y in range(Y, Y + z) for x in range(X, X + z)) for X in range(0, W, z)] for Y in range(0, H, z)]\n    out = []\n    for y in range(H):\n        row = []\n        for x in range(W):\n            b = light[y // z][x // z]\n            row.append(b * min(1.0, max(0.001, img[y][x] / b)) if b > 0 else 0.0)\n        out.append(row)\n    return light, out",
+   "starter": "def dim(img, z):\n    H, W = len(img), len(img[0])\n    light = [[1.0 for _ in range(W // z)] for _ in range(H // z)]\n    out = [[max(v, 0.001) for v in row] for row in img]\n    return light, out",
+   "tests": "img = [[0, 0, 0, 0], [0, 0, 0, 1.0], [0, 0, 0.2, 0.1], [0, 0, 0, 0]]\nlight, out = dim(img, 2)\ncheck(light == [[0, 1.0], [0, 0.2]], \"each zone as bright as its brightest pixel\")\ncheck_close(out[1], [0, 0, 0.001, 1.0], \"a black pixel beside a bright one still glows a little: the halo\")\ncheck_close(out[0][:2], [0, 0], \"in a black zone it's really black\")\ncheck_close(sum(map(sum, light)) / 4, 0.3, \"and the backlight needs only 30 % of the power\")"
+  },
+  {
+   "id": "51-tv-router-ex2",
+   "title": "The longest prefix",
+   "solution": "def ip(s):\n    n = 0\n    for part in s.split(\".\"):\n        n = n << 8 | int(part)\n    return n\n\ndef route(table, addr):\n    best, out = -1, None\n    for prefix, length, port in table:\n        mask = (1 << 32) - (1 << (32 - length))\n        if (addr ^ prefix) & mask == 0 and length > best:\n            best, out = length, port\n    return out",
+   "starter": "def ip(s):\n    return int(s.replace(\".\", \"\"))\n\ndef route(table, addr):\n    for prefix, length, port in table:\n        if addr >> (32 - length) == prefix >> (32 - length):\n            return port",
+   "tests": "T = [(ip(\"0.0.0.0\"), 0, \"internet\"), (ip(\"192.168.0.0\"), 16, \"home\"), (ip(\"192.168.7.0\"), 24, \"guests\"), (ip(\"192.168.7.9\"), 32, \"printer\")]\ncheck(ip(\"192.168.1.10\") == 0xC0A8010A, \"192.168.1.10 as a number\")\ncheck(route(T, ip(\"8.8.8.8\")) == \"internet\", \"nothing special: the default route\")\ncheck(route(T, ip(\"192.168.1.10\")) == \"home\" and route(T, ip(\"192.168.7.20\")) == \"guests\", \"the longer prefix wins\")\ncheck(route(T, ip(\"192.168.7.9\")) == \"printer\" and route(T[1:], ip(\"8.8.8.8\")) is None, \"a single device; and no route at all\")"
+  },
+  {
+   "id": "52-medical-ex1",
+   "title": "From two curves to a percentage",
+   "solution": "def ratio(red, ir):\n    f = lambda x: (max(x) - min(x)) / (sum(x) / len(x))\n    return f(red) / f(ir)\n\ndef spo2(red, ir):\n    return min(100.0, max(0.0, 110 - 25 * ratio(red, ir)))",
+   "starter": "def ratio(red, ir):\n    return (max(red) - min(red)) / (max(ir) - min(ir))\n\ndef spo2(red, ir):\n    return 110 - 25 * ratio(red, ir)",
+   "tests": "from math import sin, pi\nt = [k / 100 for k in range(300)]\nbeat = [sin(2 * pi * 1.2 * x) for x in t]\ndef finger(r, bright, thick):\n    return [bright * thick * (1 - 0.01 * r * b) for b in beat], [2 * bright * thick * (1 - 0.01 * b) for b in beat]\ncheck_close(ratio(*finger(0.5, 1, 1)), 0.5, \"the ratio\", tol=2e-3)\ncheck_close(spo2(*finger(0.5, 1, 1)), 97.5, \"97.5 %: normal\", tol=0.05)\ncheck_close(spo2(*finger(0.5, 0.3, 0.2)), 97.5, \"weaker LEDs and a thicker finger change nothing\", tol=0.05)\ncheck(spo2(*finger(0.2, 1, 1)) == 100, \"never more than 100 %\")"
+  },
+  {
+   "id": "52-medical-ex2",
+   "title": "A picture from a radio signal",
+   "solution": "import numpy as np\nGAMMA = 2 * np.pi * 42.58e6\n\ndef signal(rho, dx, G, t):\n    x = (np.arange(len(rho)) - len(rho) // 2) * dx\n    return np.exp(-1j * GAMMA * G * np.outer(t, x)) @ rho\n\ndef image(s):\n    return np.abs(np.fft.fftshift(np.fft.ifft(np.fft.ifftshift(s))))",
+   "starter": "import numpy as np\nGAMMA = 2 * np.pi * 42.58e6\n\ndef signal(rho, dx, G, t):\n    x = np.arange(len(rho)) * dx\n    return np.array([np.sum(rho * np.cos(GAMMA * G * x * tt)) for tt in t])\n\ndef image(s):\n    return np.abs(np.fft.fft(s))",
+   "tests": "import numpy as np\nn, dx, G = 64, 2e-3, 10e-3\nrho = np.zeros(n); rho[12:20] = 1.0; rho[30:34] = 0.4; rho[45] = 2.0\ndt = 2 * np.pi / (n * GAMMA * G * dx)\nt = (np.arange(n) - n // 2) * dt\ns = signal(rho, dx, G, t)\ncheck_close(image(s), rho, \"the density profile comes back exactly\", tol=1e-9)\ncheck_close(1e6 * n * dt, 1174, \"all of it within 1.2 ms\", tol=2)\nk = np.abs(t) < 9 * dt\ncheck(np.abs(image(np.where(k, s, 0)) - rho).max() > 0.5, \"with a quarter of the samples the picture is blurred: fine details are in the late samples\")"
   }
  ],
  "challenges": []

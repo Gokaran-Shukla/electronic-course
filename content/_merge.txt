@@ -740,3 +740,52 @@ horowitz | builds amplifiers for tiny sensor signals.
 sze | describes photodiodes and image sensors.
 gardner | gives the loops that lock to a weak carrier.
 differ: Radio books think in decibels, sensor books in electrons, software books in matrices. In a phone they sit 5 mm apart.
+@ 50
+plain: A battery, six switches and three coils: that's the drive of an electric car. The art is in switching at the right moment, 10 000 times per second.
+can: explain how a row of cells is watched and balanced
+can: turn three alternating currents into two constant numbers and control them
+can: explain why every dangerous function exists twice
+second: 50.4 50.5
+words: power inverter, precharge, cell balancing, dead time, silicon carbide, field-oriented control, recuperation, space vector modulation
+all: Losses are what counts: at 200 kW one per cent is two kilowatts of heat.
+erickson | explains inverters, dead time, losses and control loops.
+horowitz | treats power switches, gate drivers and isolation.
+sze | shows why silicon carbide withstands ten times the field.
+bogatin | explains why loops with fast currents must be small.
+ott | keeps the motor's disturbances away from the radio.
+scherz | describes motors and their drivers for practical use.
+white | explains control loops in embedded software.
+differ: Power engineers think in switching losses, control engineers in poles and zeros, safety engineers in what happens if it fails. A car needs all three at one table.
+@ 51
+plain: A TV sorts numbers into eight million little valves. A router sorts packets into a handful of holes. Both have to be quicker than anyone notices.
+can: follow a picture from the antenna to the pixel
+can: build a radio link that works among echoes
+can: explain how a switch finds the right port in nanoseconds
+second: 51.5
+words: local dimming, OFDM, guard interval, equaliser, TCAM, longest prefix match, NAT, transimpedance amplifier
+all: Divide a hard problem into many easy ones: carriers, zones, packets.
+razavirf | explains transceivers for many carriers.
+pozar | covers antennas and propagation.
+pelgrom | describes the converters behind the radio.
+patterson | explains memory systems and networks of chips.
+weste | shows search memories and drivers for long lines.
+horowitz | builds photodiode amplifiers and constant-current sources.
+harris | designs shift registers and state machines, as in the display drivers.
+differ: Radio books follow the wave, computer books follow the data. In a router they meet at the Fourier transform.
+@ 52
+plain: The body speaks very softly. These circuits listen to it, and have to make sure that nothing ever flows the wrong way.
+can: explain how an ECG finds a millivolt in a volt of hum
+can: explain pulse oximeter, ultrasound and magnetic resonance as circuits
+can: write a detector for heartbeats
+can: name the rules that protect a patient
+second: 52.3 52.5
+words: common-mode rejection, instrumentation amplifier, driven right leg, pulse oximeter, beamforming, gradient, isolation barrier, leakage current
+all: Measure ratios and differences, never absolute values; and isolate.
+horowitz | is the best source for instrumentation amplifiers and tiny signals.
+carter | shows op-amp circuits for sensors step by step.
+ott | explains guarding, shielding and common-mode disturbances.
+pelgrom | covers converters with 24 bits.
+razavirf | explains the receiver that's inside every MRI scanner.
+kuphaldt | explains electrical safety for the human body in detail.
+schreier | gives the delta-sigma converter of every ECG.
+differ: Elsewhere an error costs money. Here the first question isn't "does it work?" but "what happens if this part fails?"

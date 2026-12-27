@@ -506,7 +506,7 @@ def sidebar(modules: list[dict], active: str, depth: str) -> str:
                      f'<span class="mprog" data-mod="{m["id"]}"></span></a></li>')
     return (f'<div class="side-head">Course modules</div><ol class="modlist">{"".join(items)}</ol>'
             f'<div class="side-foot"><a href="{depth}index.html#plan">Study plan</a> · '
-            f'<a href="{depth}cheatsheet.html">Cheat sheet</a> · <a href="{depth}book-map.html">Book map</a> · <a href="{depth}glossary.html">Glossary</a> <br><a href="{depth}computer.html">Maps: computer, GPU, phone</a> <br>Studios: <a href="{depth}schematic.html">Schematic</a> · <a href="{depth}spice.html">SPICE</a> · <a href="{depth}verilog.html">Verilog</a> · <a href="{depth}vlsi.html">VLSI House</a> · <a href="{depth}lab.html">Python lab</a></div>')
+            f'<a href="{depth}cheatsheet.html">Cheat sheet</a> · <a href="{depth}book-map.html">Book map</a> · <a href="{depth}glossary.html">Glossary</a> <br><a href="{depth}computer.html">Maps of seven machines</a> <br>Studios: <a href="{depth}schematic.html">Schematic</a> · <a href="{depth}spice.html">SPICE</a> · <a href="{depth}verilog.html">Verilog</a> · <a href="{depth}vlsi.html">VLSI House</a> · <a href="{depth}lab.html">Python lab</a></div>')
 
 
 def card_html(m: dict) -> str:
@@ -550,8 +550,8 @@ print(f"corner frequency {bandwidth(f, r['out']):.0f} Hz")
 plot(np.log10(f), db(r["out"]), title="gain in dB over log10(f)")'''
 
 STUDIOS = {
-    "computer": ("Device maps", """<h1>Inside a computer, a graphics chip and a phone</h1>
-<p class="lede">Every part, and the circuits inside it. Click a part, or follow a key press, a triangle or a photo from station to station.</p>
+    "computer": ("Device maps", """<h1>Look inside seven machines</h1>
+<p class="lede">Every part, and the circuits inside it. Click a part, or follow a signal from station to station. Many parts have a circuit that you can run.</p>
 <div class="computer-map"></div>
 <p class="small muted">Numbers are typical values for devices around 2026, rounded. The arrangement is simplified.</p>"""),
     "schematic": ("Schematic Studio", """<h1>Schematic Studio</h1>
@@ -721,7 +721,7 @@ def build() -> None:
   <a href="schematic.html"><b>✏️ Schematic Studio</b><span>Draw a circuit and watch currents and voltages live, with an oscilloscope.</span></a>
   <a href="spice.html"><b>📈 SPICE Studio</b><span>Netlists with DC, AC, transient, noise, parameter sweeps and tolerances.</span></a>
   <a href="verilog.html"><b>🧮 Verilog Studio</b><span>Hardware, test benches and waveforms.</span></a>
-  <a href="computer.html"><b>🖥️ Computer, GPU and phone maps</b><span>Click any part and see the circuits inside it.</span></a>
+  <a href="computer.html"><b>🖥️ Maps of seven machines</b><span>Computer, GPU, phone, electric car, TV, router, medical devices: click a part and see its circuits.</span></a>
   <a href="vlsi.html"><b>🏭 VLSI House</b><span>From Verilog to a checked chip layout and its GDSII file.</span></a>
 </section>
 <div class="schematic" data-preset="RLC: ringing"></div>

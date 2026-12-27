@@ -16,17 +16,18 @@
       case "dff":                                                 // [D, clock, Q]
         return [[x1 - px, y1 - py], [x1 + px, y1 + py], [x2, y2]];
       case "pot": { const mx = Math.round((x1 + x2) / 2), my = Math.round((y1 + y2) / 2); return [[x1, y1], [x2, y2], [mx - f * px * 2, my - f * py * 2]]; }
+      case "xfmr": { const q = 3 * f; return [[x1, y1], [x2, y2], [x1 + q * px, y1 + q * py], [x2 + q * px, y2 + q * py]]; }   // [primary start, end, secondary start, end]
       case "gnd": case "probe": return [[x1, y1]];
       default: return [[x1, y1], [x2, y2]];
     }
   }
   const DEF = {
-    r: { R: 1000 }, c: { C: 1e-6 }, l: { L: 0.01 }, v: { V: 5 }, sine: { V: 5, f: 50 }, square: { V: 5, f: 100, duty: 50, ph: 0 }, i: { I: 0.001 },
+    r: { R: 1000 }, c: { C: 1e-6 }, l: { L: 0.01 }, xfmr: { L: 0.01, L2: 0.01, K: 0.98 }, v: { V: 5 }, sine: { V: 5, f: 50 }, square: { V: 5, f: 100, duty: 50, ph: 0 }, i: { I: 0.001 },
     sw: { on: false }, push: { on: false }, d: { Is: 1e-14, n: 1.05 }, led: { Is: 1e-18, n: 1.9 }, zener: { Is: 1e-14, n: 1.05, Vz: 5.1 }, lamp: { R: 100 },
     npn: { beta: 100, Is: 1e-15 }, pnp: { beta: 100, Is: 1e-15 }, nmos: { Vt: 1.5, k: 0.02 }, pmos: { Vt: 1.5, k: 0.02 },
     opamp: { Vmax: 12, A: 1e5 }, comp: { Vmax: 5 }, pot: { R: 10000, k: 0.5 }, clock: { V: 5, f: 2 }, not: {}, and: {}, or: {}, nand: {}, nor: {}, xor: {}, dff: {}, gnd: {}, wire: {}, probe: {},
   };
-  const SOURCES = new Set(["v", "sine", "square", "clock", "opamp", "comp", "not", "and", "or", "nand", "nor", "xor", "dff", "l"]);
+  const SOURCES = new Set(["v", "sine", "square", "clock", "opamp", "comp", "not", "and", "or", "nand", "nor", "xor", "dff", "l", "xfmr"]);
   const LOGIC = new Set(["not", "and", "or", "nand", "nor", "xor", "dff"]);
 
   class Live {
@@ -57,6 +58,7 @@
       this.st = this.parts.map((c, i) => {
         const s = { v: 0, i: 0, g: 0, br: -1, d: 0, q: 0, dq: 0, ck: 0, old: (this.st && this.st[i] && this.keep) ? this.st[i].old : null };
         if (SOURCES.has(c.t)) s.br = n++;
+        if (c.t === "xfmr") { n++; s.i2 = s.v2 = 0; }
         return s;
       });
       this.n = n; this.x = new Float64Array(n + 1); this.A = Array.from({ length: n }, () => new Float64Array(n + 1));
@@ -92,6 +94,11 @@
           case "sw": case "push": this.G(n[0], n[1], c.on ? 1e3 : 1e-9); break;
           case "c": { const g = f * c.C / dt; this.G(n[0], n[1], g); this.J(n[0], n[1], -(g * s.v + (trap ? s.i : 0))); break; }
           case "l": { const r = f * c.L / dt; this.E(s.br, n[0], n[1], -(r * s.i + (trap ? s.v : 0))); this.A[s.br][s.br] -= r; break; }
+          case "xfmr": {                                             // two coupled coils: v1 = L di1/dt + M di2/dt, v2 = M di1/dt + L2 di2/dt
+            const a = f / dt, M = Math.min(Math.max(c.K, 0), 0.9999) * Math.sqrt(c.L * c.L2), b = s.br, A = this.A;
+            this.E(b, n[0], n[1], -a * (c.L * s.i + M * s.i2) - (trap ? s.v : 0)); this.E(b + 1, n[2], n[3], -a * (M * s.i + c.L2 * s.i2) - (trap ? s.v2 : 0));
+            A[b][b] -= a * c.L; A[b][b + 1] -= a * M; A[b + 1][b] -= a * M; A[b + 1][b + 1] -= a * c.L2; this.G(n[1], n[3], 1e-9); break;
+          }
           case "v": this.E(s.br, n[1], n[0], c.V); break;         // the second point is the plus pole
           case "sine": this.E(s.br, n[1], n[0], c.V * Math.sin(2 * Math.PI * c.f * t)); break;
           case "square": this.E(s.br, n[1], n[0], (t * c.f + 1 - ((c.ph || 0) / 360) % 1) % 1 < c.duty / 100 ? c.V : 0); break;
@@ -188,13 +195,14 @@
         this.x = y;
         if (!this.nonlin || (e < 1e-5 && this.settled && it)) { ok = true; break; }
       }
+      if (!ok && dt <= this.dt / 4096 && (this.bad = (this.bad || 0) + 1) > 40) { this.error = "The simulation finds no solution. Try a smaller time step, or a small capacitor at the output of an amplifier with feedback."; return false; }
       if (!ok && dt > this.dt / 4096) {                            // halve the step where Newton fails
         this.x = old; this.smooth = false; return this.step(dt / 4) && this.step(dt / 4) && this.step(dt / 4) && this.step(dt / 4);
       }
       this.parts.forEach((c, k) => {
         const s = this.st[k], n = this.nodes[k];
         if (c.t === "c") { const u = this.V(n[0]) - this.V(n[1]), f = trap ? 2 : 1; s.i = f * c.C / dt * (u - s.v) - (trap ? s.i : 0); s.v = u; }
-        else if (c.t === "l") { s.i = this.x[s.br]; s.v = this.V(n[0]) - this.V(n[1]); }
+        else if (c.t === "l" || c.t === "xfmr") { s.i = this.x[s.br]; s.v = this.V(n[0]) - this.V(n[1]); if (c.t === "xfmr") { s.i2 = this.x[s.br + 1]; s.v2 = this.V(n[2]) - this.V(n[3]); } }
       });
       this.t = t; this.smooth = true; this.logic(); this.error = null;
       if (!isFinite(this.x[0]) && this.n) { this.error = "The simulation ran away. Try a smaller time step."; return false; }
@@ -207,7 +215,7 @@
         case "r": case "lamp": return (this.V(n[0]) - this.V(n[1])) / c.R;
         case "sw": case "push": return (this.V(n[0]) - this.V(n[1])) * (c.on ? 1e3 : 1e-9);
         case "pot": return (this.V(n[0]) - this.V(n[2])) / Math.max(c.R * c.k, 1e-3);
-        case "c": case "l": return s.i;
+        case "c": case "l": case "xfmr": return s.i;
         case "v": case "sine": case "square": case "clock": return -this.x[s.br];
         case "i": return c.I;
         case "opamp": case "comp": return -this.x[s.br];
@@ -228,6 +236,7 @@
           case "pot": out.push(`${N("R")} ${n[0]} ${n[2]} ${e(Math.max(c.R * c.k, 1))}`, `${N("R")} ${n[2]} ${n[1]} ${e(Math.max(c.R * (1 - c.k), 1))}`); break;
           case "sw": case "push": out.push(`${N("R")} ${n[0]} ${n[1]} ${c.on ? "1m" : "1000meg"}`); break;
           case "c": out.push(`${N("C")} ${n[0]} ${n[1]} ${e(c.C)}`); break;
+          case "xfmr": { const a = N("L"), b = N("L"); out.push(`${a} ${n[0]} ${n[1]} ${e(c.L)}`, `${b} ${n[2]} ${n[3]} ${e(c.L2)}`, `${N("K")} ${a} ${b} ${c.K}`); break; }
           case "l": out.push(`${N("L")} ${n[0]} ${n[1]} ${e(c.L)}`); break;
           case "v": out.push(`${N("V")} ${n[1]} ${n[0]} ${c.V}`); break;
           case "sine": out.push(`${N("V")} ${n[1]} ${n[0]} sin(0 ${c.V} ${c.f}) ac 1`); break;

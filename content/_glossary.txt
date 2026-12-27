@@ -333,3 +333,25 @@ demosaicing :: Interpolating the two colours that each camera pixel hasn't measu
 MEMS :: Tiny mechanical parts etched from silicon.
 load modulation :: Sending by changing the load on the other side's field.
 NFC :: Radio over a few centimetres with coupled coils at 13.56 MHz.
+power inverter :: A circuit that makes alternating current out of direct current.
+precharge :: Charging a large capacitor gently through a resistor before the main switch closes.
+cell balancing :: Bringing all cells of a battery to the same charge.
+dead time :: The pause in which both transistors of a half bridge are off.
+silicon carbide, SiC :: A semiconductor for high voltages with low losses.
+field-oriented control :: Controlling motor currents in a coordinate system that turns with the rotor.
+recuperation :: Braking with the motor as a generator.
+space vector modulation :: Shifting all three phases together to get more voltage out of an inverter.
+local dimming :: Making each zone of the backlight only as bright as necessary.
+OFDM :: Dividing data onto many slow carriers that don't disturb each other.
+guard interval, cyclic prefix :: The copied end of a symbol that swallows the echoes.
+TCAM :: A search memory whose cells can also store "don't care".
+longest prefix match :: The rule that the most precise entry of a routing table wins.
+NAT :: Translating many inner addresses into one outer address.
+transimpedance amplifier :: An amplifier that turns a current into a voltage.
+common-mode rejection, CMRR :: How well an amplifier ignores what both inputs have in common.
+driven right leg :: Feeding the inverted hum back to the body.
+pulse oximeter :: The device that measures oxygen in the blood with two colours of light.
+beamforming :: Steering waves by the phases of many senders or receivers.
+gradient :: A magnetic field that rises linearly with the place.
+isolation barrier :: A gap that energy and data may cross, but no current.
+leakage current :: The small current that flows where none should.

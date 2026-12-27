@@ -4,11 +4,11 @@
 2 | Bipolar Transistors | 8.1 8.2 8.3 8.4
 3 | Field-Effect Transistors | 9.1 9.2 11.2
 4 | Operational Amplifiers | 13.1 13.2 13.5
-5 | Precision Circuits | 13.3 13.5
+5 | Precision Circuits | 13.3 13.5 52.1
 6 | Filters | 6.4 13.4
 7 | Oscillators and Timers | 16.1 38.5
-8 | Low-Noise Techniques | 15.1 15.2 15.3 49.4
-9 | Voltage Regulation and Power Conversion | 17.1 17.2 17.3 38.1 38.2 48.5
+8 | Low-Noise Techniques | 15.1 15.2 15.3 49.4 52.1
+9 | Voltage Regulation and Power Conversion | 17.1 17.2 17.3 38.1 38.2 48.5 50.1
 10 | Digital Logic | 20.4 21.1 21.2
 11 | Programmable Logic Devices | 20.4 24.3
 12 | Logic Interfacing | 35.2 35.3
@@ -66,7 +66,7 @@
 = razavirf | Razavi, RF | RF Microelectronics | Behzad Razavi | 2nd, 2011 | radio circuits on a chip. | https://openlibrary.org/search?q=RF+Microelectronics+Razavi
 2 | Basic Concepts in RF Design | 15.4 36.3
 3 | Communication Concepts | 36.2
-4 | Transceiver Architectures | 36.1 49.1
+4 | Transceiver Architectures | 36.1 49.1 51.3
 5 | Low-Noise Amplifiers | 36.4
 6 | Mixers | 36.1
 7 | Passive Devices | 32.2
@@ -130,7 +130,7 @@
 5 | Digital Building Blocks | 22.1 23.1
 6 | Architecture | 25.1 47.1
 7 | Microarchitecture | 25.2 25.3 39.2
-8 | Memory Systems | 23.5 25.4 39.3 39.4 45.3 47.4
+8 | Memory Systems | 23.5 25.4 39.3 39.4 45.3 47.4 51.4
 9 | Embedded I/O Systems | 37.2 37.3 44.3 45.1 45.2
 = patterson | Patterson & Hennessy | Computer Organization and Design, RISC-V Edition | David A. Patterson, John L. Hennessy | 2nd, 2020 | how processors work, and how one measures them. | https://openlibrary.org/search?q=Computer+Organization+and+Design+RISC-V+Edition+Patterson
 = riscv | RISC-V specification | The RISC-V Instruction Set Manual | RISC-V International | ongoing | the exact definition of the instructions. | free https://riscv.org/specifications/
