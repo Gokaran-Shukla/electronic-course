@@ -21,7 +21,7 @@
     }
   }
   const DEF = {
-    r: { R: 1000 }, c: { C: 1e-6 }, l: { L: 0.01 }, v: { V: 5 }, sine: { V: 5, f: 50 }, square: { V: 5, f: 100, duty: 50 }, i: { I: 0.001 },
+    r: { R: 1000 }, c: { C: 1e-6 }, l: { L: 0.01 }, v: { V: 5 }, sine: { V: 5, f: 50 }, square: { V: 5, f: 100, duty: 50, ph: 0 }, i: { I: 0.001 },
     sw: { on: false }, push: { on: false }, d: { Is: 1e-14, n: 1.05 }, led: { Is: 1e-18, n: 1.9 }, zener: { Is: 1e-14, n: 1.05, Vz: 5.1 }, lamp: { R: 100 },
     npn: { beta: 100, Is: 1e-15 }, pnp: { beta: 100, Is: 1e-15 }, nmos: { Vt: 1.5, k: 0.02 }, pmos: { Vt: 1.5, k: 0.02 },
     opamp: { Vmax: 12, A: 1e5 }, comp: { Vmax: 5 }, pot: { R: 10000, k: 0.5 }, clock: { V: 5, f: 2 }, not: {}, and: {}, or: {}, nand: {}, nor: {}, xor: {}, dff: {}, gnd: {}, wire: {}, probe: {},
@@ -94,7 +94,7 @@
           case "l": { const r = f * c.L / dt; this.E(s.br, n[0], n[1], -(r * s.i + (trap ? s.v : 0))); this.A[s.br][s.br] -= r; break; }
           case "v": this.E(s.br, n[1], n[0], c.V); break;         // the second point is the plus pole
           case "sine": this.E(s.br, n[1], n[0], c.V * Math.sin(2 * Math.PI * c.f * t)); break;
-          case "square": this.E(s.br, n[1], n[0], (t * c.f) % 1 < c.duty / 100 ? c.V : 0); break;
+          case "square": this.E(s.br, n[1], n[0], (t * c.f + 1 - ((c.ph || 0) / 360) % 1) % 1 < c.duty / 100 ? c.V : 0); break;
           case "clock": this.E(s.br, n[1], n[0], (t * c.f) % 1 < 0.5 ? c.V : 0); break;
           case "i": this.J(n[0], n[1], c.I); break;
           case "d": case "led": s.cur = this.diode(n[0], n[1], c.Is, c.n * VT, s, 0); break;
@@ -171,7 +171,11 @@
     }
 
     step(dt) {
-      dt = dt || this.dt; const t = this.t + dt, trap = this.t > 0 && this.smooth, old = this.x;
+      dt = dt || this.dt;
+      // after a switch has moved, two steps of backward Euler: the trapezoidal rule would ring in very fast circuits
+      let sw = ""; for (const c of this.parts) if (c.on !== undefined) sw += c.on ? 1 : 0;
+      if (sw !== this.sw) { this.sw = sw; this.euler = 2; }
+      const t = this.t + dt, trap = this.t > 0 && this.smooth && !this.euler, old = this.x; if (this.euler) this.euler--;
       let ok = false;
       for (let it = 0; it < 80; it++) {
         for (const r of this.A) r.fill(0);
@@ -227,7 +231,7 @@
           case "l": out.push(`${N("L")} ${n[0]} ${n[1]} ${e(c.L)}`); break;
           case "v": out.push(`${N("V")} ${n[1]} ${n[0]} ${c.V}`); break;
           case "sine": out.push(`${N("V")} ${n[1]} ${n[0]} sin(0 ${c.V} ${c.f}) ac 1`); break;
-          case "square": case "clock": { const T = 1 / c.f, w = T * (c.t === "clock" ? 0.5 : c.duty / 100); out.push(`${N("V")} ${n[1]} ${n[0]} pulse(0 ${c.V} 0 ${e(T / 1000)} ${e(T / 1000)} ${e(w)} ${e(T)})`); break; }
+          case "square": case "clock": { const T = 1 / c.f, w = T * (c.t === "clock" ? 0.5 : c.duty / 100); out.push(`${N("V")} ${n[1]} ${n[0]} pulse(0 ${c.V} ${e(T * (c.ph || 0) / 360)} ${e(T / 1000)} ${e(T / 1000)} ${e(w)} ${e(T)})`); break; }
           case "i": out.push(`${N("I")} ${n[0]} ${n[1]} ${e(c.I)}`); break;
           case "d": case "led": case "zener": { const m = c.t === "d" ? "DX" : c.t === "led" ? "DLED" : "DZ" + String(c.Vz).replace(".", "V"); models.add(`.model ${m} D(is=${c.Is} n=${c.n}${c.t === "zener" ? " bv=" + c.Vz : ""})`); out.push(`${N("D")} ${n[0]} ${n[1]} ${m}`); break; }
           case "npn": case "pnp": models.add(`.model Q${c.t.toUpperCase()} ${c.t.toUpperCase()}(is=${c.Is} bf=${c.beta} br=2 vaf=100)`); out.push(`${N("Q")} ${n[0]} ${n[1]} ${n[2]} Q${c.t.toUpperCase()}`); break;

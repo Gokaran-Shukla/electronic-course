@@ -6,7 +6,7 @@ time: 8 h
 summary: Bringing it all together. Sensors for light, temperature, force and motion; buses that connect chips with two or three wires; registers, interrupts and timers, the border between software and hardware; control loops; how to live for years on a coin cell; and the plan with which to approach any circuit. Project - a thermostat from the sensor to the heater, everything simulated together.
 ---
 
-A device senses something, thinks, and acts. You now have all the pieces: analog circuits for the first, digital ones for the second, power electronics for the third. This last module joins them.
+A device senses something, thinks, and acts. You now have all the pieces: analog circuits for the first, digital ones for the second, power electronics for the third. This module joins them.
 
 ## 37.1 Sensing
 
@@ -153,7 +153,7 @@ Which statements are correct?
 
 ## 37.6 How to approach any circuit
 
-You've reached the end of the path. What remains is the method. For **reading** an unknown circuit:
+You now know all the building blocks. The last two parts of the course walk through a computer, a graphics chip and a phone with them. For that you need the method. For **reading** an unknown circuit:
 
 1. Find supply, ground, inputs, outputs.
 2. Divide into blocks: what's a mirror, a differential pair, a filter, a register?

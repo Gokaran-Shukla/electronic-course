@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Complete GPU II: Shader Cores, Memory and Power · Electronics Mastery</title>
+<meta name="description" content="From Ohm's law to a finished chip: circuits, semiconductors, analog and digital design, Verilog, processors, layout, timing, boards and radio. With four simulators that run in your browser">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text x='50' y='68' text-anchor='middle' fill='white' font-family='serif' font-weight='bold' font-size='54'>E</text></svg>">
+<script>try{var t=localStorage.getItem('electronics-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/katex/katex.min.css?v=d8f2dd5a60">
+<link rel="stylesheet" href="../assets/style.css?v=d8f2dd5a60">
+<link rel="stylesheet" href="../assets/pygments.css?v=d8f2dd5a60">
+<link rel="stylesheet" href="../assets/booklayer.css?v=d8f2dd5a60">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html"><span class="logo">E</span> <span>Electronics Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../book-map.html">Book Map</a>
+    <a href="../glossary.html">Glossary</a>
+    <a href="../schematic.html">Schematic</a>
+    <a href="../spice.html">SPICE</a>
+    <a href="../verilog.html">Verilog</a>
+    <a href="../vlsi.html">VLSI House</a>
+    <a href="../computer.html">Devices</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class="side-part">Part I · Circuits</li><li class=""><a href="../modules/01-voltage-current-power.html" data-mod="01-voltage-current-power"><span class="mnum">1</span><span class="mtitle">Voltage, Current, Resistance, Power</span><span class="mprog" data-mod="01-voltage-current-power"></span></a></li><li class=""><a href="../modules/02-kirchhoff.html" data-mod="02-kirchhoff"><span class="mnum">2</span><span class="mtitle">Kirchhoff&#x27;s Laws and How to Solve Any Circuit</span><span class="mprog" data-mod="02-kirchhoff"></span></a></li><li class=""><a href="../modules/03-theorems.html" data-mod="03-theorems"><span class="mnum">3</span><span class="mtitle">Thinking in Equivalents: Thévenin, Superposition, Controlled Sources</span><span class="mprog" data-mod="03-theorems"></span></a></li><li class=""><a href="../modules/04-transients.html" data-mod="04-transients"><span class="mnum">4</span><span class="mtitle">Capacitors, Inductors and Time</span><span class="mprog" data-mod="04-transients"></span></a></li><li class=""><a href="../modules/05-ac.html" data-mod="05-ac"><span class="mnum">5</span><span class="mtitle">Alternating Current and Phasors</span><span class="mprog" data-mod="05-ac"></span></a></li><li class=""><a href="../modules/06-filters.html" data-mod="06-filters"><span class="mnum">6</span><span class="mtitle">Frequency Response and Filters</span><span class="mprog" data-mod="06-filters"></span></a></li><li class="side-part">Part II · Devices</li><li class=""><a href="../modules/07-diode.html" data-mod="07-diode"><span class="mnum">7</span><span class="mtitle">Semiconductors and the Diode</span><span class="mprog" data-mod="07-diode"></span></a></li><li class=""><a href="../modules/08-bjt.html" data-mod="08-bjt"><span class="mnum">8</span><span class="mtitle">The Bipolar Transistor</span><span class="mprog" data-mod="08-bjt"></span></a></li><li class=""><a href="../modules/09-mosfet.html" data-mod="09-mosfet"><span class="mnum">9</span><span class="mtitle">The MOSFET</span><span class="mprog" data-mod="09-mosfet"></span></a></li><li class=""><a href="../modules/10-simulator.html" data-mod="10-simulator"><span class="mnum">10</span><span class="mtitle">How a Circuit Simulator Works</span><span class="mprog" data-mod="10-simulator"></span></a></li><li class="side-part">Part III · Analog</li><li class=""><a href="../modules/11-amplifiers.html" data-mod="11-amplifiers"><span class="mnum">11</span><span class="mtitle">Single-Stage Amplifiers</span><span class="mprog" data-mod="11-amplifiers"></span></a></li><li class=""><a href="../modules/12-opamp-design.html" data-mod="12-opamp-design"><span class="mnum">12</span><span class="mtitle">Differential Pairs, Current Mirrors, and an Op-Amp Inside</span><span class="mprog" data-mod="12-opamp-design"></span></a></li><li class=""><a href="../modules/13-opamps.html" data-mod="13-opamps"><span class="mnum">13</span><span class="mtitle">Circuits with Operational Amplifiers</span><span class="mprog" data-mod="13-opamps"></span></a></li><li class=""><a href="../modules/14-feedback.html" data-mod="14-feedback"><span class="mnum">14</span><span class="mtitle">Feedback and Stability</span><span class="mprog" data-mod="14-feedback"></span></a></li><li class=""><a href="../modules/15-noise.html" data-mod="15-noise"><span class="mnum">15</span><span class="mtitle">Noise and Distortion</span><span class="mprog" data-mod="15-noise"></span></a></li><li class=""><a href="../modules/16-oscillators.html" data-mod="16-oscillators"><span class="mnum">16</span><span class="mtitle">Oscillators, Clocks and Phase-Locked Loops</span><span class="mprog" data-mod="16-oscillators"></span></a></li><li class=""><a href="../modules/17-power.html" data-mod="17-power"><span class="mnum">17</span><span class="mtitle">Power Supplies and Converters</span><span class="mprog" data-mod="17-power"></span></a></li><li class=""><a href="../modules/18-converters.html" data-mod="18-converters"><span class="mnum">18</span><span class="mtitle">Between Analog and Digital: Data Converters</span><span class="mprog" data-mod="18-converters"></span></a></li><li class="side-part">Part IV · Digital</li><li class=""><a href="../modules/19-cmos-gates.html" data-mod="19-cmos-gates"><span class="mnum">19</span><span class="mtitle">CMOS Gates: Delay, Power, Size</span><span class="mprog" data-mod="19-cmos-gates"></span></a></li><li class=""><a href="../modules/20-boolean.html" data-mod="20-boolean"><span class="mnum">20</span><span class="mtitle">Boolean Algebra and Combinational Logic</span><span class="mprog" data-mod="20-boolean"></span></a></li><li class=""><a href="../modules/21-sequential.html" data-mod="21-sequential"><span class="mnum">21</span><span class="mtitle">Flip-Flops, State Machines and Timing</span><span class="mprog" data-mod="21-sequential"></span></a></li><li class=""><a href="../modules/22-arithmetic.html" data-mod="22-arithmetic"><span class="mnum">22</span><span class="mtitle">Arithmetic Circuits</span><span class="mprog" data-mod="22-arithmetic"></span></a></li><li class=""><a href="../modules/23-memories.html" data-mod="23-memories"><span class="mnum">23</span><span class="mtitle">Memories</span><span class="mprog" data-mod="23-memories"></span></a></li><li class=""><a href="../modules/24-verilog.html" data-mod="24-verilog"><span class="mnum">24</span><span class="mtitle">Verilog and Test Benches</span><span class="mprog" data-mod="24-verilog"></span></a></li><li class=""><a href="../modules/25-processor.html" data-mod="25-processor"><span class="mnum">25</span><span class="mtitle">Build a Processor</span><span class="mprog" data-mod="25-processor"></span></a></li><li class="side-part">Part V · The Chip</li><li class=""><a href="../modules/26-fabrication.html" data-mod="26-fabrication"><span class="mnum">26</span><span class="mtitle">How a Chip Is Made, and How It&#x27;s Drawn</span><span class="mprog" data-mod="26-fabrication"></span></a></li><li class=""><a href="../modules/27-synthesis.html" data-mod="27-synthesis"><span class="mnum">27</span><span class="mtitle">Synthesis: From Verilog to Gates</span><span class="mprog" data-mod="27-synthesis"></span></a></li><li class=""><a href="../modules/28-place-route.html" data-mod="28-place-route"><span class="mnum">28</span><span class="mtitle">Placement and Routing</span><span class="mprog" data-mod="28-place-route"></span></a></li><li class=""><a href="../modules/29-timing.html" data-mod="29-timing"><span class="mnum">29</span><span class="mtitle">Timing Closure and the Clock</span><span class="mprog" data-mod="29-timing"></span></a></li><li class=""><a href="../modules/30-verification.html" data-mod="30-verification"><span class="mnum">30</span><span class="mtitle">Verification and Test</span><span class="mprog" data-mod="30-verification"></span></a></li><li class=""><a href="../modules/31-power.html" data-mod="31-power"><span class="mnum">31</span><span class="mtitle">Low Power and the Power Grid</span><span class="mprog" data-mod="31-power"></span></a></li><li class=""><a href="../modules/32-analog-layout.html" data-mod="32-analog-layout"><span class="mnum">32</span><span class="mtitle">Analog Layout and Matching</span><span class="mprog" data-mod="32-analog-layout"></span></a></li><li class=""><a href="../modules/33-capstone.html" data-mod="33-capstone"><span class="mnum">33</span><span class="mtitle">Capstone: Your Own Chip, from the Idea to the GDS File</span><span class="mprog" data-mod="33-capstone"></span></a></li><li class=""><a href="../modules/34-real-silicon.html" data-mod="34-real-silicon"><span class="mnum">34</span><span class="mtitle">Real Silicon: Open Tools, Shared Wafers, First Light</span><span class="mprog" data-mod="34-real-silicon"></span></a></li><li class="side-part">Part VI · Systems</li><li class=""><a href="../modules/35-signal-integrity.html" data-mod="35-signal-integrity"><span class="mnum">35</span><span class="mtitle">Boards, Cables and Signal Integrity</span><span class="mprog" data-mod="35-signal-integrity"></span></a></li><li class=""><a href="../modules/36-radio.html" data-mod="36-radio"><span class="mnum">36</span><span class="mtitle">Radio: Circuits at Gigahertz</span><span class="mprog" data-mod="36-radio"></span></a></li><li class=""><a href="../modules/37-embedded.html" data-mod="37-embedded"><span class="mnum">37</span><span class="mtitle">Sensors, Microcontrollers and a Complete Device</span><span class="mprog" data-mod="37-embedded"></span></a></li><li class="side-part">Part VII · Inside a Computer</li><li class=""><a href="../modules/38-motherboard.html" data-mod="38-motherboard"><span class="mnum">38</span><span class="mtitle">The Motherboard: Power, Reset and Clock</span><span class="mprog" data-mod="38-motherboard"></span></a></li><li class=""><a href="../modules/39-cpu-circuits.html" data-mod="39-cpu-circuits"><span class="mnum">39</span><span class="mtitle">Inside the Processor: Registers, Pipeline, Cache</span><span class="mprog" data-mod="39-cpu-circuits"></span></a></li><li class=""><a href="../modules/40-main-memory.html" data-mod="40-main-memory"><span class="mnum">40</span><span class="mtitle">Main Memory: From the Cell to the DDR Module</span><span class="mprog" data-mod="40-main-memory"></span></a></li><li class=""><a href="../modules/41-links.html" data-mod="41-links"><span class="mnum">41</span><span class="mtitle">Fast Links: PCI Express, USB, SATA and Ethernet</span><span class="mprog" data-mod="41-links"></span></a></li><li class=""><a href="../modules/42-gpu-ai.html" data-mod="42-gpu-ai"><span class="mnum">42</span><span class="mtitle">Graphics Chips and AI Accelerators</span><span class="mprog" data-mod="42-gpu-ai"></span></a></li><li class=""><a href="../modules/43-storage.html" data-mod="43-storage"><span class="mnum">43</span><span class="mtitle">Storage: SSD and Hard Disk</span><span class="mprog" data-mod="43-storage"></span></a></li><li class=""><a href="../modules/44-input-output.html" data-mod="44-input-output"><span class="mnum">44</span><span class="mtitle">Keyboard, Mouse, Display, Sound, Network</span><span class="mprog" data-mod="44-input-output"></span></a></li><li class=""><a href="../modules/45-whole-computer.html" data-mod="45-whole-computer"><span class="mnum">45</span><span class="mtitle">The Whole Computer: From the Button to the Answer</span><span class="mprog" data-mod="45-whole-computer"></span></a></li><li class=""><a href="../modules/46-gpu-graphics.html" data-mod="46-gpu-graphics"><span class="mnum">46</span><span class="mtitle">A Complete GPU I: The Graphics Pipeline</span><span class="mprog" data-mod="46-gpu-graphics"></span></a></li><li class="active"><a href="../modules/47-gpu-compute.html" data-mod="47-gpu-compute"><span class="mnum">47</span><span class="mtitle">A Complete GPU II: Shader Cores, Memory and Power</span><span class="mprog" data-mod="47-gpu-compute"></span></a></li><li class="side-part">Part VIII · Inside a Mobile Phone</li><li class=""><a href="../modules/48-phone-power.html" data-mod="48-phone-power"><span class="mnum">48</span><span class="mtitle">Inside a Mobile Phone I: System, Battery and Charging</span><span class="mprog" data-mod="48-phone-power"></span></a></li><li class=""><a href="../modules/49-phone-radio.html" data-mod="49-phone-radio"><span class="mnum">49</span><span class="mtitle">Inside a Mobile Phone II: Radio, Camera, Sensors, NFC</span><span class="mprog" data-mod="49-phone-radio"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a> · <a href="../book-map.html">Book map</a> · <a href="../glossary.html">Glossary</a> <br><a href="../computer.html">Maps: computer, GPU, phone</a> <br>Studios: <a href="../schematic.html">Schematic</a> · <a href="../spice.html">SPICE</a> · <a href="../verilog.html">Verilog</a> · <a href="../vlsi.html">VLSI House</a> · <a href="../lab.html">Python lab</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="47-gpu-compute">
+  <div class="module-hero">
+    <div class="kicker">Module 47 <span class="pill focus">★★★ Essential</span><span class="pill">⏱ 9 h</span><span class="pill">2 quizzes</span><span class="pill">2 exercises</span><span class="pill">0 interactive</span></div>
+    <h1>A Complete GPU II: Shader Cores, Memory and Power</h1>
+    <p class="lede">The other half of a graphics chip, the half that calculates. Inside a processing block with its warps, scheduler, register banks and mask stack; matrix units; shared memory and atomic operations; crossbar, L2 and stacked memory; many chips joined to one; what the graphics card around the chip has to do. Project - a small shader core in Verilog with eight lanes and four warps that draws the Mandelbrot set.</p>
+    <div class="mod-score" data-mod="47-gpu-compute"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#47-1-a-processing-block">47.1 A processing block</a></li><li><a href="#47-2-registers-in-banks">47.2 Registers in banks</a></li><li><a href="#47-3-branches-the-mask-stack">47.3 Branches: the mask stack</a></li><li><a href="#47-4-memory">47.4 Memory</a></li><li><a href="#47-5-the-card">47.5 The card</a></li><li><a href="#challenge-questions">Challenge questions</a></li><li><a href="#plan-your-project-a-shader-core-of-your-own">Plan your project: a shader core of your own</a></li><li><a href="#fifty-sources-one-chapter">Fifty sources, one chapter</a></li></ol></details>
+  <p>This module opens one of the hundred processing blocks of a GPU. At the end you'll have built one yourself that runs real programs on 32 threads.</p>
+<div class="startcard" data-second="47.2"><div class="sc-h">In plain words</div><p>Thirty-two workers, one foreman. Everyone does the same step, and who isn't concerned waits. Thousands of such groups make a graphics chip.</p><div class="sc-h">When you finish, you can</div><ul><li>explain warps, masks, register banks and why threads wait for each other</li><li>build a shader core and run a program on it</li><li>judge whether a program suits a graphics chip</li></ul><div class="sc-h">Words you will meet <span class="sc-tip">tap one for its meaning</span></div><div class="chips"><button type="button" class="gl chip" data-g="shader-core">shader core</button><button type="button" class="gl chip" data-g="warp">warp</button><button type="button" class="gl chip" data-g="execution-mask">execution mask</button><button type="button" class="gl chip" data-g="operand-collector">operand collector</button><button type="button" class="gl chip" data-g="coalescing">coalescing</button><button type="button" class="gl chip" data-g="simd">SIMD</button><button type="button" class="gl chip" data-g="hbm">HBM</button></div></div>
+
+<h2 id="47-1-a-processing-block"><a class="anchor" href="#47-1-a-processing-block">#</a>47.1 A processing block</h2>
+<p>What a program for a GPU says: "do this for a million elements". The hardware packs 32 of them (<strong>threads</strong>) to a <strong>warp</strong> (AMD: <em>wavefront</em>). A warp has <em>one</em> program counter. The block holds many warps ready:</p>
+<table>
+<thead>
+<tr>
+<th>Unit</th>
+<th>Size (typical)</th>
+<th>Task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>instruction cache, decoder</td>
+<td>128 kB</td>
+<td>one instruction for 32 threads</td>
+</tr>
+<tr>
+<td><strong>warp scheduler</strong></td>
+<td>4 per block, 16 warps each</td>
+<td>choose a warp that isn't waiting, every clock</td>
+</tr>
+<tr>
+<td><strong>scoreboard</strong></td>
+<td>bits per register</td>
+<td>which registers are still awaited?</td>
+</tr>
+<tr>
+<td><strong>register file</strong></td>
+<td>256 kB</td>
+<td>64 registers × 32 threads × 32 bits per warp and more</td>
+</tr>
+<tr>
+<td>arithmetic units</td>
+<td>128 lanes</td>
+<td>add, multiply, FMA with 16/32 bits</td>
+</tr>
+<tr>
+<td>special functions</td>
+<td>16</td>
+<td>1/x, √x, sin, 2ˣ by table and interpolation</td>
+</tr>
+<tr>
+<td><strong>matrix unit</strong></td>
+<td>4</td>
+<td>512–1024 multiplications with 8 bits per clock</td>
+</tr>
+<tr>
+<td>load/store unit</td>
+<td>16–32 addresses</td>
+<td>memory</td>
+</tr>
+<tr>
+<td>L1 cache / shared memory</td>
+<td>128–256 kB</td>
+<td>fast memory of the block</td>
+</tr>
+<tr>
+<td>texture units, ray unit</td>
+<td>4, 1</td>
+<td>Module 46</td>
+</tr>
+</tbody>
+</table>
+<p><strong>No forwarding, no prediction.</strong> After an instruction the warp simply waits, and another one takes its turn. 16 warps ready and 10 clocks of delay: always somebody has work. That's called <strong>fine-grained multithreading</strong>, and it turns <em>delay</em> into nothing, as long as there are enough warps.</p>
+<h2 id="47-2-registers-in-banks"><a class="anchor" href="#47-2-registers-in-banks">#</a>47.2 Registers in banks</h2>
+<p>An instruction like <code>a = b*c + d</code> needs three operands for 32 threads: 3 · 1024 bits per clock. A memory with so many doors would be monstrous (Module 39: area ∝ ports²). So the register file is divided into 4–8 <strong>banks</strong>, each with only <em>one</em> read port. If the three operands lie in different banks: fine. If two lie in the same: <strong>conflict</strong>, one more clock. An <strong>operand collector</strong> gathers them, for several instructions at the same time. The compiler distributes the registers cleverly.</p>
+<div class="exercise" data-eid="47-gpu-compute-ex1"><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Bank conflicts</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>Register r of warp w lies in bank (r + w) mod 4. Write <code>clocks(ops, w)</code>: <code>ops</code> is the list of source registers of one instruction; the number of clocks for reading (the largest number of <em>different</em> registers in one bank; at least 1). And <code>average(prog, warps)</code>: the mean over all instructions and warps.</p></div><textarea class="ex-starter" hidden>def clocks(ops, w):
+    return len(ops)
+
+def average(prog, warps):
+    return sum(clocks(o, 0) for o in prog) / len(prog)</textarea><textarea class="ex-tests" hidden>check(clocks([0, 1, 2], 0) == 1, &quot;three banks at the same time&quot;)
+check(clocks([0, 4, 8], 0) == 3, &quot;all in one bank&quot;)
+check(clocks([5, 5], 1) == 1, &quot;the same register is read only once&quot;)
+check(average([[0, 4, 1], [2, 3, 7], [1, 2, 3]], 4) == 5 / 3, &quot;a program with two conflicts&quot;)
+check(average([[0, 5, 2], [2, 3, 8], [1, 2, 3]], 4) == 1, &quot;the compiler renumbers the registers: no conflicts left&quot;)</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · Python with NumPy and the course simulators runs in your browser · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 5 checks your code must pass</summary><div class="answer-body"><ul><li>three banks at the same time</li><li>all in one bank</li><li>the same register is read only once</li><li>a program with two conflicts</li><li>the compiler renumbers the registers: no conflicts left</li></ul><div class="code" data-lang="python" data-mode="norun"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">check</span><span class="p">(</span><span class="n">clocks</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"three banks at the same time"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">check</span><span class="p">(</span><span class="n">clocks</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">],</span> <span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"all in one bank"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">check</span><span class="p">(</span><span class="n">clocks</span><span class="p">([</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"the same register is read only once"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">check</span><span class="p">(</span><span class="n">average</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">7</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]],</span> <span class="mi">4</span><span class="p">)</span> <span class="o">==</span> <span class="mi">5</span> <span class="o">/</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"a program with two conflicts"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">check</span><span class="p">(</span><span class="n">average</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">8</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]],</span> <span class="mi">4</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"the compiler renumbers the registers: no conflicts left"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>check(clocks([0, 1, 2], 0) == 1, &quot;three banks at the same time&quot;)
+check(clocks([0, 4, 8], 0) == 3, &quot;all in one bank&quot;)
+check(clocks([5, 5], 1) == 1, &quot;the same register is read only once&quot;)
+check(average([[0, 4, 1], [2, 3, 7], [1, 2, 3]], 4) == 5 / 3, &quot;a program with two conflicts&quot;)
+check(average([[0, 5, 2], [2, 3, 8], [1, 2, 3]], 4) == 1, &quot;the compiler renumbers the registers: no conflicts left&quot;)</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="python" data-mode="norun"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">clocks</span><span class="p">(</span><span class="n">ops</span><span class="p">,</span> <span class="n">w</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">c</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">((</span><span class="n">r</span> <span class="o">+</span> <span class="n">w</span><span class="p">)</span> <span class="o">%</span> <span class="mi">4</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">set</span><span class="p">(</span><span class="n">ops</span><span class="p">))</span>
+</span><span class="ln">    <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">values</span><span class="p">(),</span> <span class="n">default</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">average</span><span class="p">(</span><span class="n">prog</span><span class="p">,</span> <span class="n">warps</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">clocks</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">w</span><span class="p">)</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">prog</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">warps</span><span class="p">))</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">prog</span><span class="p">)</span> <span class="o">/</span> <span class="n">warps</span>
+</span></code></pre><textarea class="raw" hidden>from collections import Counter
+
+def clocks(ops, w):
+    c = Counter((r + w) % 4 for r in set(ops))
+    return max(c.values(), default=1)
+
+def average(prog, warps):
+    return sum(clocks(o, w) for o in prog for w in range(warps)) / len(prog) / warps</textarea></div><p><strong>Line by line.</strong> The shift by the warp number doesn't change the number of conflicts within an instruction, but it spreads the load of different warps over the banks: r0 is used by everybody all the time.</p></div></details></div>
+<h2 id="47-3-branches-the-mask-stack"><a class="anchor" href="#47-3-branches-the-mask-stack">#</a>47.3 Branches: the mask stack</h2>
+<p>32 threads, one program counter, and an <code>if</code>: some want to go left, others right.</p>
+<ol>
+<li>Calculate the condition: 32 bits, the <strong>mask</strong>.</li>
+<li>Push the old mask and the meeting point onto a stack.</li>
+<li>Execute one side with the mask, then the other side with the inverse mask.</li>
+<li>At the meeting point fetch the old mask again.</li>
+</ol>
+<p>Loops: whoever has finished falls asleep; the loop runs until the mask is empty. <em>The slowest thread determines the time of all 32.</em></p>
+<p>Newer GPUs give each thread its own program counter, but group equal ones together: more flexible, the same costs.</p>
+<div class="quiz" data-qid="47-gpu-compute-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>A warp has 32 threads. 31 leave a loop after 10 rounds, one needs 1000. How well are the units used?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="47-gpu-compute-q1"><span class="opt-text">97 %</span></label><label class="opt" data-correct="1"><input type="radio" name="47-gpu-compute-q1"><span class="opt-text">About 4 %</span></label><label class="opt" data-correct="0"><input type="radio" name="47-gpu-compute-q1"><span class="opt-text">50 %</span></label><label class="opt" data-correct="0"><input type="radio" name="47-gpu-compute-q1"><span class="opt-text">100 %, since others take over</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>(31·10 + 1000)/(32·1000) = 4 %. Other <em>warps</em> run in between, but the lanes of this warp stay empty.</p></div></div>
+<h2 id="47-4-memory"><a class="anchor" href="#47-4-memory">#</a>47.4 Memory</h2>
+<ul>
+<li><strong>Coalescing</strong>: 32 threads give 32 addresses. If they lie in the same 128-byte line, it becomes <em>one</em> access. If they're scattered, 32. The program decides about a factor of 32.</li>
+<li><strong>Shared memory</strong> within the block: threads of a group exchange data, synchronised by <strong>barriers</strong>.</li>
+<li><strong>Atomic operations</strong> (add, compare and swap) are executed by a small adder <em>at the L2 cache</em>, so that thousands of threads can increase the same counter.</li>
+<li><strong>Crossbar</strong>: connects 100 blocks with 40–100 cache slices: thousands of wires, some 10 mm long. It needs 10–15 % of the area and much energy.</li>
+<li><strong>L2</strong>: 40–100 MB or more; one slice per memory channel, so the data needn't be kept in agreement between them.</li>
+<li><strong>HBM or GDDR</strong> (Module 40), with error correction for data centres.</li>
+</ul>
+<p><strong>Many GPUs</strong> are joined by serial links (NVLink and similar: 100–200 Gbit/s per pair, thousands of pairs), so that a network that's too large for one chip can be distributed.</p>
+<h2 id="47-5-the-card"><a class="anchor" href="#47-5-the-card">#</a>47.5 The card</h2>
+<p>The chip takes 300–1000 W. Around it: a VRM with 12 to 30 phases (Module 38); memory chips in a ring, all within 3 cm; a 16-pin plug with 600 W: 50 A over six pairs of small contacts (if one has bad contact, the others carry too much, and it melts: therefore the load must be measured <em>per wire</em>); fans or water cooling; a vapour chamber on the chip; a flash chip with the firmware; HDMI and DisplayPort drivers.</p>
+<p><strong>Clock and voltage</strong> are adjusted thousands of times per second: up as long as temperature, current and power allow it. The limit is nearly always the power, not the transistors.</p>
+<div class="exercise" data-eid="47-gpu-compute-ex2"><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Where's the limit?</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>Write <code>attainable(peak, bandwidth, ops_per_byte)</code> (roofline; in Tera operations and TB/s) and <code>best_clock(limit_W, leak_W, C, f_max, V_of_f)</code>: the highest clock rate in steps of 50 MHz (from 500 to f_max, in MHz) for which leak + C·V²·f stays within the limit (C in W per V² and MHz); <code>V_of_f</code> is a function.</p></div><textarea class="ex-starter" hidden>def attainable(peak, bandwidth, ops_per_byte):
+    return peak
+
+def best_clock(limit_W, leak_W, C, f_max, V_of_f):
+    return f_max</textarea><textarea class="ex-tests" hidden>check(attainable(60, 3, 0.25) == 0.75, &quot;adding two vectors: a hundredth of the peak, the memory limits&quot;)
+check(attainable(60, 3, 100) == 60, &quot;large matrix products: the full speed&quot;)
+V = lambda f: max(0.7, 0.7 + (f - 1500) / 1000 * 0.35)
+check(best_clock(450, 60, 0.2, 3000, V) == 2150, &quot;at 450 W&quot;)
+check(best_clock(300, 60, 0.2, 3000, V) == 1800, &quot;a third less power: only a sixth less speed&quot;)</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · Python with NumPy and the course simulators runs in your browser · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 4 checks your code must pass</summary><div class="answer-body"><ul><li>adding two vectors: a hundredth of the peak, the memory limits</li><li>large matrix products: the full speed</li><li>at 450 W</li><li>a third less power: only a sixth less speed</li></ul><div class="code" data-lang="python" data-mode="norun"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">check</span><span class="p">(</span><span class="n">attainable</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">)</span> <span class="o">==</span> <span class="mf">0.75</span><span class="p">,</span> <span class="s2">"adding two vectors: a hundredth of the peak, the memory limits"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">check</span><span class="p">(</span><span class="n">attainable</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span> <span class="o">==</span> <span class="mi">60</span><span class="p">,</span> <span class="s2">"large matrix products: the full speed"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">V</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">f</span><span class="p">:</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.7</span> <span class="o">+</span> <span class="p">(</span><span class="n">f</span> <span class="o">-</span> <span class="mi">1500</span><span class="p">)</span> <span class="o">/</span> <span class="mi">1000</span> <span class="o">*</span> <span class="mf">0.35</span><span class="p">)</span>
+</span><span class="ln"><span class="n">check</span><span class="p">(</span><span class="n">best_clock</span><span class="p">(</span><span class="mi">450</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mi">3000</span><span class="p">,</span> <span class="n">V</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2150</span><span class="p">,</span> <span class="s2">"at 450 W"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">check</span><span class="p">(</span><span class="n">best_clock</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mi">3000</span><span class="p">,</span> <span class="n">V</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1800</span><span class="p">,</span> <span class="s2">"a third less power: only a sixth less speed"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>check(attainable(60, 3, 0.25) == 0.75, &quot;adding two vectors: a hundredth of the peak, the memory limits&quot;)
+check(attainable(60, 3, 100) == 60, &quot;large matrix products: the full speed&quot;)
+V = lambda f: max(0.7, 0.7 + (f - 1500) / 1000 * 0.35)
+check(best_clock(450, 60, 0.2, 3000, V) == 2150, &quot;at 450 W&quot;)
+check(best_clock(300, 60, 0.2, 3000, V) == 1800, &quot;a third less power: only a sixth less speed&quot;)</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="python" data-mode="norun"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">attainable</span><span class="p">(</span><span class="n">peak</span><span class="p">,</span> <span class="n">bandwidth</span><span class="p">,</span> <span class="n">ops_per_byte</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">return</span> <span class="nb">min</span><span class="p">(</span><span class="n">peak</span><span class="p">,</span> <span class="n">bandwidth</span> <span class="o">*</span> <span class="n">ops_per_byte</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">best_clock</span><span class="p">(</span><span class="n">limit_W</span><span class="p">,</span> <span class="n">leak_W</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">f_max</span><span class="p">,</span> <span class="n">V_of_f</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">good</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="n">f_max</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span> <span class="k">if</span> <span class="n">leak_W</span> <span class="o">+</span> <span class="n">C</span> <span class="o">*</span> <span class="n">V_of_f</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">f</span> <span class="o">&lt;=</span> <span class="n">limit_W</span><span class="p">]</span>
+</span><span class="ln">    <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="n">good</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>def attainable(peak, bandwidth, ops_per_byte):
+    return min(peak, bandwidth * ops_per_byte)
+
+def best_clock(limit_W, leak_W, C, f_max, V_of_f):
+    good = [f for f in range(500, f_max + 1, 50) if leak_W + C * V_of_f(f) ** 2 * f &lt;= limit_W]
+    return max(good, default=None)</textarea></div><p><strong>Line by line.</strong> Below some frequency the voltage can't fall any further; above it <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>∝</mo><mi>f</mi><mtext> </mtext><mi>V</mi><mo stretchy="false">(</mo><mi>f</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">P\propto f\,V(f)^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∝</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> grows steeply. The last test shows the reason why data centres run their GPUs below the maximum: the last 20 % of speed cost a third of the energy.</p></div></details></div>
+<div class="quiz" data-qid="47-gpu-compute-q2" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements are correct?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="47-gpu-compute-q2"><span class="opt-text">A GPU hides delays by switching between many warps</span></label><label class="opt" data-correct="1"><input type="checkbox" name="47-gpu-compute-q2"><span class="opt-text">Accesses of the 32 threads to the same line are combined to one</span></label><label class="opt" data-correct="0"><input type="checkbox" name="47-gpu-compute-q2"><span class="opt-text">Each thread has its own instruction decoder</span></label><label class="opt" data-correct="1"><input type="checkbox" name="47-gpu-compute-q2"><span class="opt-text">The register file of a GPU is larger than its first-level cache in many designs</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>One decoder for all 32: that's the source of the efficiency.</p></div></div>
+<h2 id="challenge-questions"><a class="anchor" href="#challenge-questions">#</a>Challenge questions</h2>
+<ol>
+<li><strong>How many warps?</strong> A memory access takes 400 clocks, and every 10th instruction is one. How many warps does a scheduler need to stay busy?</li>
+</ol>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>A warp does 10 instructions (10 clocks) and then waits for 400. So one needs <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>400</mn><mi mathvariant="normal">/</mi><mn>10</mn><mo>=</mo><mn>41</mn></mrow><annotation encoding="application/x-tex">1+400/10 = 41</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">400/10</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">41</span></span></span></span> warps. That's more than the usual 16 per scheduler. Consequences: the caches must catch most accesses (with 80 % hits only every 50th instruction waits long: 9 warps are enough), or the program does more calculations per access. <em>Little's law</em>: number in flight = rate × delay. It holds for GPUs, supermarkets and motorways.</p></div></details>
+<ol start="2">
+<li><strong>Random numbers and reproducibility.</strong> The same program gives slightly different sums on a GPU from run to run. A hardware fault?</li>
+</ol>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>No. Floating-point addition isn't associative: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false">)</mo><mo>+</mo><mi>c</mi><mo mathvariant="normal">≠</mo><mi>a</mi><mo>+</mo><mo stretchy="false">(</mo><mi>b</mi><mo>+</mo><mi>c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(a+b)+c\neq a+(b+c)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">b</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel"><span class="mrel"><span class="mord vbox"><span class="thinbox"><span class="rlap"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="inner"><span class="mord"><span class="mrel"></span></span></span><span class="fix"></span></span></span></span></span><span class="mspace nobreak"></span><span class="mrel">=</span></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">c</span><span class="mclose">)</span></span></span></span> in the last digits. The order in which thousands of threads add into the same counter depends on who arrives first. Remedies: a fixed order (tree-shaped summation), integers or fixed point. Real faults exist too: in clusters with ten thousand GPUs there's some defective unit nearly every day; that's why one writes checkpoints.</p></div></details>
+<h2 id="plan-your-project-a-shader-core-of-your-own"><a class="anchor" href="#plan-your-project-a-shader-core-of-your-own">#</a>Plan your project: a shader core of your own</h2>
+<p>Build a core with 8 lanes and 4 warps (32 threads): one instruction per clock, warps take turns, a mask per warp, 8 registers of 16 bits per thread. Write a program for it that calculates the Mandelbrot set in fixed-point numbers, one pixel per thread.</p>
+<p><strong>What to build.</strong> (1) An instruction format. (2) The core with <code>generate</code>. (3) Memory for the result. (4) The program with a loop in which finished threads fall asleep. (5) Comparison with Python, and the use of the lanes.</p>
+<p><strong>Milestones.</strong> The picture is recognisable and agrees with the model pixel by pixel.</p>
+<details class="answer"><summary>Full solution with line-by-line explanation</summary><div class="answer-body"><div class="code runnable" data-lang="python" data-mode=""><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">tinyverilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">Simulator</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">W</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">ROUNDS</span> <span class="o">=</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="mi">20</span>                                   <span class="c1"># 1536 pixels = 48 passes of 32 threads</span>
+</span><span class="ln"><span class="c1"># instruction: [19:16] operation, [15:12] destination, [11:8] a, [7:4] b, or [7:0] constant</span>
+</span><span class="ln"><span class="n">OPS</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">add</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">sub</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">mul</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">addi</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">movi</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">keep_lt</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">store</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">loop</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="nb">all</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">SRC</span> <span class="o">=</span> <span class="s2">"""</span>
+</span><span class="ln"><span class="s2">module lane(input clk, input [1:0] warp, input run, input [3:0] op, input [3:0] rd, input [3:0] ra, input [3:0] rb, input [7:0] imm,</span>
+</span><span class="ln"><span class="s2">            input [15:0] id, output [15:0] a, output less);</span>
+</span><span class="ln"><span class="s2">  reg signed [15:0] r [0:31];                                    // 4 warps with 8 registers each: the warp number is part of the address</span>
+</span><span class="ln"><span class="s2">  wire signed [15:0] x = r[{warp, ra[2:0]}], y = r[{warp, rb[2:0]}], old = r[{warp, rd[2:0]}];</span>
+</span><span class="ln"><span class="s2">  wire signed [31:0] p = x * y;                                  // 4.12 fixed point: 12 fractional bits</span>
+</span><span class="ln"><span class="s2">  wire signed [15:0] c = {{8</span><span class="si">{imm[7]}</span><span class="s2">}, imm};</span>
+</span><span class="ln"><span class="s2">  // saturating arithmetic: results that are too large stay at the limit instead of turning negative</span>
+</span><span class="ln"><span class="s2">  wire signed [31:0] lx = x, ly = y, shifted = p &gt;&gt;&gt; 12;          // lines of their own keep everything signed</span>
+</span><span class="ln"><span class="s2">  wire signed [31:0] big = (op == 4'd2) ? shifted : (op == 4'd1) ? lx - ly : lx + ly;</span>
+</span><span class="ln"><span class="s2">  wire signed [15:0] lim = (big &gt; 32'sd32767) ? 16'h7FFF : (big &lt; -32'sd32768) ? 16'h8000 : big[15:0];</span>
+</span><span class="ln"><span class="s2">  reg signed [15:0] res;</span>
+</span><span class="ln"><span class="s2">  always @*</span>
+</span><span class="ln"><span class="s2">    case (op)</span>
+</span><span class="ln"><span class="s2">      4'd0, 4'd1, 4'd2: res = lim;  4'd3: res = old + c;</span>
+</span><span class="ln"><span class="s2">      4'd4: res = {imm, 8'd0};  4'd5: res = id;  default: res = 16'd0;</span>
+</span><span class="ln"><span class="s2">    endcase</span>
+</span><span class="ln"><span class="s2">  always @(posedge clk) if (run &amp; op &lt; 4'd6) r[{warp, rd[2:0]}] &lt;= res;</span>
+</span><span class="ln"><span class="s2">  assign a = x; assign less = x &lt; y;</span>
+</span><span class="ln"><span class="s2">endmodule</span>
+</span><span class="ln">
+</span><span class="ln"><span class="s2">module shader(input clk, input rst, input [15:0] base, output done, output reg [15:0] issued, output reg [15:0] useful);</span>
+</span><span class="ln"><span class="s2">  reg [19:0] rom [0:63]; reg [15:0] out [0:2047];</span>
+</span><span class="ln"><span class="s2">  reg [5:0] pc [0:3]; reg [7:0] mask [0:3]; reg [7:0] count [0:3]; reg [3:0] stopped;</span>
+</span><span class="ln"><span class="s2">  reg [1:0] w;                                                   // the scheduler: the warps simply take turns</span>
+</span><span class="ln"><span class="s2">  assign done = &amp;stopped;</span>
+</span><span class="ln"><span class="s2">  wire [19:0] ins = rom[pc[w]];</span>
+</span><span class="ln"><span class="s2">  wire [3:0] op = ins[19:16];</span>
+</span><span class="ln"><span class="s2">  wire go = !rst &amp; !stopped[w];</span>
+</span><span class="ln"><span class="s2">  wire [7:0] m = mask[w];</span>
+</span><span class="ln"><span class="s2">  wire [7:0] less; wire [15:0] a [0:7];</span>
+</span><span class="ln"><span class="s2">  genvar g;</span>
+</span><span class="ln"><span class="s2">  generate</span>
+</span><span class="ln"><span class="s2">    for (g = 0; g &lt; 8; g = g + 1) begin : lanes</span>
+</span><span class="ln"><span class="s2">      lane u(.clk(clk), .warp(w), .run(go &amp; m[g]), .op(op), .rd(ins[15:12]), .ra(ins[11:8]), .rb(ins[7:4]), .imm(ins[7:0]),</span>
+</span><span class="ln"><span class="s2">             .id(base + {11'd0, w, 3'd0} + g[15:0]), .a(a[g]), .less(less[g]));</span>
+</span><span class="ln"><span class="s2">    end</span>
+</span><span class="ln"><span class="s2">  endgenerate</span>
+</span><span class="ln"><span class="s2">  wire [7:0] next_mask = m &amp; less;</span>
+</span><span class="ln"><span class="s2">  integer k;</span>
+</span><span class="ln"><span class="s2">  always @(posedge clk)</span>
+</span><span class="ln"><span class="s2">    if (rst) begin</span>
+</span><span class="ln"><span class="s2">      w &lt;= 0; stopped &lt;= 0; issued &lt;= 0; useful &lt;= 0;</span>
+</span><span class="ln"><span class="s2">      for (k = 0; k &lt; 4; k = k + 1) begin pc[k] &lt;= 0; mask[k] &lt;= 8'hFF; count[k] &lt;= 0; end</span>
+</span><span class="ln"><span class="s2">    end</span>
+</span><span class="ln"><span class="s2">    else begin</span>
+</span><span class="ln"><span class="s2">      w &lt;= w + 2'd1;</span>
+</span><span class="ln"><span class="s2">      if (go) begin</span>
+</span><span class="ln"><span class="s2">        issued &lt;= issued + 16'd8;</span>
+</span><span class="ln"><span class="s2">        useful &lt;= useful + m[0] + m[1] + m[2] + m[3] + m[4] + m[5] + m[6] + m[7];</span>
+</span><span class="ln"><span class="s2">        pc[w] &lt;= pc[w] + 6'd1;</span>
+</span><span class="ln"><span class="s2">        case (op)</span>
+</span><span class="ln"><span class="s2">          4'd6: mask[w] &lt;= next_mask;                            // whoever doesn't fulfil a &lt; b falls asleep</span>
+</span><span class="ln"><span class="s2">          4'd7: for (k = 0; k &lt; 8; k = k + 1) if (m[k]) out[base[10:0] + {w, 3'd0} + k] &lt;= a[k];</span>
+</span><span class="ln"><span class="s2">          4'd8: begin                                            // loop: back, as long as somebody is awake and rounds are left</span>
+</span><span class="ln"><span class="s2">                  count[w] &lt;= count[w] + 8'd1;</span>
+</span><span class="ln"><span class="s2">                  if (m != 0 &amp; count[w] + 8'd1 &lt; ins[15:8]) pc[w] &lt;= ins[5:0];</span>
+</span><span class="ln"><span class="s2">                end</span>
+</span><span class="ln"><span class="s2">          4'd9: mask[w] &lt;= 8'hFF;                                // wake everybody up</span>
+</span><span class="ln"><span class="s2">          4'd10: stopped[w] &lt;= 1;</span>
+</span><span class="ln"><span class="s2">          default: ;</span>
+</span><span class="ln"><span class="s2">        endcase</span>
+</span><span class="ln"><span class="s2">      end</span>
+</span><span class="ln"><span class="s2">    end</span>
+</span><span class="ln"><span class="s2">INIT</span>
+</span><span class="ln"><span class="s2">endmodule"""</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">asm</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">words</span><span class="p">,</span> <span class="n">labels</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">{}</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">ln</span> <span class="ow">in</span> <span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">splitlines</span><span class="p">():</span>
+</span><span class="ln">        <span class="n">t</span> <span class="o">=</span> <span class="n">ln</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"#"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">","</span><span class="p">,</span> <span class="s2">" "</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">t</span> <span class="ow">and</span> <span class="n">t</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">":"</span><span class="p">):</span> <span class="n">labels</span><span class="p">[</span><span class="n">t</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="mi">0</span><span class="p">)[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">words</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">if</span> <span class="ow">not</span> <span class="n">t</span><span class="p">:</span> <span class="k">continue</span>
+</span><span class="ln">        <span class="n">op</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="n">t</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span> <span class="k">if</span> <span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"r"</span> <span class="ow">and</span> <span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span> <span class="k">else</span> <span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">t</span><span class="p">[</span><span class="mi">1</span><span class="p">:]]</span>
+</span><span class="ln">        <span class="n">w</span> <span class="o">=</span> <span class="n">OPS</span><span class="p">[</span><span class="n">op</span><span class="p">]</span> <span class="o">&lt;&lt;</span> <span class="mi">16</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">op</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"add"</span><span class="p">,</span> <span class="s2">"sub"</span><span class="p">,</span> <span class="s2">"mul"</span><span class="p">):</span> <span class="n">w</span> <span class="o">|=</span> <span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;&lt;</span> <span class="mi">12</span> <span class="o">|</span> <span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;&lt;</span> <span class="mi">8</span> <span class="o">|</span> <span class="n">a</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">&lt;&lt;</span> <span class="mi">4</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"addi"</span><span class="p">,</span> <span class="s2">"movi"</span><span class="p">):</span> <span class="n">w</span> <span class="o">|=</span> <span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;&lt;</span> <span class="mi">12</span> <span class="o">|</span> <span class="nb">int</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">&amp;</span> <span class="mi">255</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="o">==</span> <span class="s2">"id"</span><span class="p">:</span> <span class="n">w</span> <span class="o">|=</span> <span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;&lt;</span> <span class="mi">12</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="o">==</span> <span class="s2">"keep_lt"</span><span class="p">:</span> <span class="n">w</span> <span class="o">|=</span> <span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;&lt;</span> <span class="mi">8</span> <span class="o">|</span> <span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;&lt;</span> <span class="mi">4</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="o">==</span> <span class="s2">"store"</span><span class="p">:</span> <span class="n">w</span> <span class="o">|=</span> <span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;&lt;</span> <span class="mi">8</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="o">==</span> <span class="s2">"loop"</span><span class="p">:</span> <span class="n">w</span> <span class="o">|=</span> <span class="nb">int</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">&lt;&lt;</span> <span class="mi">8</span> <span class="o">|</span> <span class="n">labels</span><span class="p">[</span><span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span>
+</span><span class="ln">        <span class="n">words</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">words</span>
+</span><span class="ln">
+</span><span class="ln"><span class="c1"># The thread number n has bits yyyyyxxxxxx. x and y are cut out by multiplying (4.12 format: a factor of 1/64 shifts right by 6).</span>
+</span><span class="ln"><span class="n">PROGRAM</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"""</span>
+</span><span class="ln"><span class="s2">        id   r0                 # thread number</span>
+</span><span class="ln"><span class="s2">        movi r1 0</span>
+</span><span class="ln"><span class="s2">        addi r1 64              # 64/4096 = 1/64</span>
+</span><span class="ln"><span class="s2">        mul  r2 r0 r1           # r2 = n / 64 = y</span>
+</span><span class="ln"><span class="s2">        add  r4 r2 r2           # 2 y</span>
+</span><span class="ln"><span class="s2">        add  r4 r4 r4</span>
+</span><span class="ln"><span class="s2">        add  r4 r4 r4</span>
+</span><span class="ln"><span class="s2">        add  r4 r4 r4</span>
+</span><span class="ln"><span class="s2">        add  r4 r4 r4</span>
+</span><span class="ln"><span class="s2">        add  r4 r4 r4           # 64 y</span>
+</span><span class="ln"><span class="s2">        sub  r0 r0 r4           # x = n - 64 y</span>
+</span><span class="ln"><span class="s2">        add  r0 r0 r0           # cr = 192 x - 8960, i.e. -2.19 to 0.77 in units of 1/4096</span>
+</span><span class="ln"><span class="s2">        add  r1 r0 r0</span>
+</span><span class="ln"><span class="s2">        add  r0 r0 r1           # 6 x</span>
+</span><span class="ln"><span class="s2">        add  r0 r0 r0</span>
+</span><span class="ln"><span class="s2">        add  r0 r0 r0</span>
+</span><span class="ln"><span class="s2">        add  r0 r0 r0</span>
+</span><span class="ln"><span class="s2">        add  r0 r0 r0</span>
+</span><span class="ln"><span class="s2">        add  r0 r0 r0           # 192 x</span>
+</span><span class="ln"><span class="s2">        movi r1 -35             # -35 * 256 = -8960</span>
+</span><span class="ln"><span class="s2">        add  r0 r0 r1</span>
+</span><span class="ln"><span class="s2">        add  r1 r4 r4           # ci = 384 y - 4352, i.e. -1.06 to 1.09: first 128 y</span>
+</span><span class="ln"><span class="s2">        add  r4 r1 r1           # 256 y</span>
+</span><span class="ln"><span class="s2">        add  r1 r1 r4           # 384 y</span>
+</span><span class="ln"><span class="s2">        movi r4 -17             # -4352</span>
+</span><span class="ln"><span class="s2">        add  r1 r1 r4</span>
+</span><span class="ln"><span class="s2">        movi r2 0               # zr</span>
+</span><span class="ln"><span class="s2">        movi r3 0               # zi</span>
+</span><span class="ln"><span class="s2">        movi r7 0               # number of rounds</span>
+</span><span class="ln"><span class="s2">again:  mul  r4 r2 r2           # zr²</span>
+</span><span class="ln"><span class="s2">        mul  r5 r3 r3           # zi²</span>
+</span><span class="ln"><span class="s2">        add  r6 r4 r5</span>
+</span><span class="ln"><span class="s2">        sub  r4 r4 r5           # zr² - zi²</span>
+</span><span class="ln"><span class="s2">        movi r5 64              # 4.0 = 16384</span>
+</span><span class="ln"><span class="s2">        keep_lt r6 r5           # whoever has escaped falls asleep</span>
+</span><span class="ln"><span class="s2">        addi r7 1</span>
+</span><span class="ln"><span class="s2">        mul  r3 r2 r3</span>
+</span><span class="ln"><span class="s2">        add  r3 r3 r3</span>
+</span><span class="ln"><span class="s2">        add  r3 r3 r1           # zi = 2 zr zi + ci</span>
+</span><span class="ln"><span class="s2">        add  r2 r4 r0           # zr = zr² - zi² + cr</span>
+</span><span class="ln"><span class="s2">        loop </span><span class="si">{</span><span class="n">ROUNDS</span><span class="si">}</span><span class="s2"> again</span>
+</span><span class="ln"><span class="s2">        all                     # everybody awake again</span>
+</span><span class="ln"><span class="s2">        store r7</span>
+</span><span class="ln"><span class="s2">        end</span>
+</span><span class="ln"><span class="s2">"""</span>
+</span><span class="ln"><span class="n">words</span> <span class="o">=</span> <span class="n">asm</span><span class="p">(</span><span class="n">PROGRAM</span><span class="p">)</span>
+</span><span class="ln"><span class="n">init</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  initial rom[</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">] = 20'h</span><span class="si">{</span><span class="n">w</span><span class="si">:</span><span class="s2">05x</span><span class="si">}</span><span class="s2">;</span><span class="se">\n</span><span class="s2">"</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">w</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">words</span><span class="p">))</span>
+</span><span class="ln"><span class="n">sim</span> <span class="o">=</span> <span class="n">Simulator</span><span class="p">(</span><span class="n">SRC</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"INIT"</span><span class="p">,</span> <span class="n">init</span><span class="p">),</span> <span class="n">top</span><span class="o">=</span><span class="s2">"shader"</span><span class="p">,</span> <span class="n">trace</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">max_events</span><span class="o">=</span><span class="mi">10</span> <span class="o">**</span> <span class="mi">9</span><span class="p">)</span>
+</span><span class="ln"><span class="n">sim</span><span class="p">[</span><span class="s2">"clk"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span class="ln"><span class="n">clocks</span> <span class="o">=</span> <span class="n">issued</span> <span class="o">=</span> <span class="n">useful</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">base</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">W</span> <span class="o">*</span> <span class="n">H</span><span class="p">,</span> <span class="mi">32</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">sim</span><span class="p">[</span><span class="s2">"base"</span><span class="p">],</span> <span class="n">sim</span><span class="p">[</span><span class="s2">"rst"</span><span class="p">]</span> <span class="o">=</span> <span class="n">base</span><span class="p">,</span> <span class="mi">1</span>
+</span><span class="ln">    <span class="n">sim</span><span class="o">.</span><span class="n">clock</span><span class="p">(</span><span class="s2">"clk"</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">sim</span><span class="p">[</span><span class="s2">"rst"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span class="ln">    <span class="k">while</span> <span class="ow">not</span> <span class="n">sim</span><span class="p">[</span><span class="s2">"done"</span><span class="p">]:</span>
+</span><span class="ln">        <span class="n">sim</span><span class="o">.</span><span class="n">clock</span><span class="p">(</span><span class="s2">"clk"</span><span class="p">);</span> <span class="n">clocks</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span class="ln">    <span class="n">issued</span> <span class="o">+=</span> <span class="n">sim</span><span class="p">[</span><span class="s2">"issued"</span><span class="p">];</span> <span class="n">useful</span> <span class="o">+=</span> <span class="n">sim</span><span class="p">[</span><span class="s2">"useful"</span><span class="p">]</span>
+</span><span class="ln"><span class="n">out</span> <span class="o">=</span> <span class="n">sim</span><span class="p">[</span><span class="s2">"out"</span><span class="p">]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">s16</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="nb">max</span><span class="p">(</span><span class="o">-</span><span class="mi">32768</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="mi">32767</span><span class="p">,</span> <span class="n">v</span><span class="p">))</span>                    <span class="c1"># saturate</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">model</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">64</span><span class="p">,</span> <span class="n">n</span> <span class="o">//</span> <span class="mi">64</span>
+</span><span class="ln">    <span class="n">cr</span><span class="p">,</span> <span class="n">ci</span> <span class="o">=</span> <span class="n">s16</span><span class="p">(</span><span class="mi">192</span> <span class="o">*</span> <span class="n">x</span> <span class="o">-</span> <span class="mi">8960</span><span class="p">),</span> <span class="n">s16</span><span class="p">(</span><span class="mi">384</span> <span class="o">*</span> <span class="n">y</span> <span class="o">-</span> <span class="mi">4352</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">zr</span> <span class="o">=</span> <span class="n">zi</span> <span class="o">=</span> <span class="n">k</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">ROUNDS</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">s16</span><span class="p">(</span><span class="n">zr</span> <span class="o">*</span> <span class="n">zr</span> <span class="o">&gt;&gt;</span> <span class="mi">12</span><span class="p">),</span> <span class="n">s16</span><span class="p">(</span><span class="n">zi</span> <span class="o">*</span> <span class="n">zi</span> <span class="o">&gt;&gt;</span> <span class="mi">12</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">if</span> <span class="ow">not</span> <span class="n">s16</span><span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">16384</span><span class="p">:</span> <span class="k">break</span>
+</span><span class="ln">        <span class="n">k</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span class="ln">        <span class="n">zr</span><span class="p">,</span> <span class="n">zi</span> <span class="o">=</span> <span class="n">s16</span><span class="p">(</span><span class="n">a</span> <span class="o">-</span> <span class="n">b</span> <span class="o">+</span> <span class="n">cr</span><span class="p">),</span> <span class="n">s16</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">s16</span><span class="p">(</span><span class="n">zr</span> <span class="o">*</span> <span class="n">zi</span> <span class="o">&gt;&gt;</span> <span class="mi">12</span><span class="p">)</span> <span class="o">+</span> <span class="n">ci</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">k</span>
+</span><span class="ln"><span class="n">wrong</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">out</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">!=</span> <span class="n">model</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">W</span> <span class="o">*</span> <span class="n">H</span><span class="p">))</span>
+</span><span class="ln"><span class="n">shade</span> <span class="o">=</span> <span class="s2">" .,:;-=+*oxOX%$&amp;@#"</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">H</span><span class="p">):</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"   "</span> <span class="o">+</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s2">"#"</span> <span class="k">if</span> <span class="n">out</span><span class="p">[</span><span class="mi">64</span> <span class="o">*</span> <span class="n">y</span> <span class="o">+</span> <span class="n">x</span><span class="p">]</span> <span class="o">==</span> <span class="n">ROUNDS</span> <span class="k">else</span> <span class="n">shade</span><span class="p">[</span><span class="nb">min</span><span class="p">(</span><span class="n">out</span><span class="p">[</span><span class="mi">64</span> <span class="o">*</span> <span class="n">y</span> <span class="o">+</span> <span class="n">x</span><span class="p">],</span> <span class="mi">16</span><span class="p">)]</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">W</span><span class="p">)))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">words</span><span class="p">)</span><span class="si">}</span><span class="s2"> instructions of program; </span><span class="si">{</span><span class="n">wrong</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="n">W</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">H</span><span class="si">}</span><span class="s2"> pixels differ from the model"</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">clocks</span><span class="si">}</span><span class="s2"> clocks, </span><span class="si">{</span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">useful</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">issued</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> % of the lane time did useful work"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>from tinyverilog import Simulator
+
+W, H, ROUNDS = 64, 24, 20                                   # 1536 pixels = 48 passes of 32 threads
+# instruction: [19:16] operation, [15:12] destination, [11:8] a, [7:4] b, or [7:0] constant
+OPS = dict(add=0, sub=1, mul=2, addi=3, movi=4, id=5, keep_lt=6, store=7, loop=8, all=9, end=10)
+
+SRC = &quot;&quot;&quot;
+module lane(input clk, input [1:0] warp, input run, input [3:0] op, input [3:0] rd, input [3:0] ra, input [3:0] rb, input [7:0] imm,
+            input [15:0] id, output [15:0] a, output less);
+  reg signed [15:0] r [0:31];                                    // 4 warps with 8 registers each: the warp number is part of the address
+  wire signed [15:0] x = r[{warp, ra[2:0]}], y = r[{warp, rb[2:0]}], old = r[{warp, rd[2:0]}];
+  wire signed [31:0] p = x * y;                                  // 4.12 fixed point: 12 fractional bits
+  wire signed [15:0] c = {{8{imm[7]}}, imm};
+  // saturating arithmetic: results that are too large stay at the limit instead of turning negative
+  wire signed [31:0] lx = x, ly = y, shifted = p &gt;&gt;&gt; 12;          // lines of their own keep everything signed
+  wire signed [31:0] big = (op == 4&#x27;d2) ? shifted : (op == 4&#x27;d1) ? lx - ly : lx + ly;
+  wire signed [15:0] lim = (big &gt; 32&#x27;sd32767) ? 16&#x27;h7FFF : (big &lt; -32&#x27;sd32768) ? 16&#x27;h8000 : big[15:0];
+  reg signed [15:0] res;
+  always @*
+    case (op)
+      4&#x27;d0, 4&#x27;d1, 4&#x27;d2: res = lim;  4&#x27;d3: res = old + c;
+      4&#x27;d4: res = {imm, 8&#x27;d0};  4&#x27;d5: res = id;  default: res = 16&#x27;d0;
+    endcase
+  always @(posedge clk) if (run &amp; op &lt; 4&#x27;d6) r[{warp, rd[2:0]}] &lt;= res;
+  assign a = x; assign less = x &lt; y;
+endmodule
+
+module shader(input clk, input rst, input [15:0] base, output done, output reg [15:0] issued, output reg [15:0] useful);
+  reg [19:0] rom [0:63]; reg [15:0] out [0:2047];
+  reg [5:0] pc [0:3]; reg [7:0] mask [0:3]; reg [7:0] count [0:3]; reg [3:0] stopped;
+  reg [1:0] w;                                                   // the scheduler: the warps simply take turns
+  assign done = &amp;stopped;
+  wire [19:0] ins = rom[pc[w]];
+  wire [3:0] op = ins[19:16];
+  wire go = !rst &amp; !stopped[w];
+  wire [7:0] m = mask[w];
+  wire [7:0] less; wire [15:0] a [0:7];
+  genvar g;
+  generate
+    for (g = 0; g &lt; 8; g = g + 1) begin : lanes
+      lane u(.clk(clk), .warp(w), .run(go &amp; m[g]), .op(op), .rd(ins[15:12]), .ra(ins[11:8]), .rb(ins[7:4]), .imm(ins[7:0]),
+             .id(base + {11&#x27;d0, w, 3&#x27;d0} + g[15:0]), .a(a[g]), .less(less[g]));
+    end
+  endgenerate
+  wire [7:0] next_mask = m &amp; less;
+  integer k;
+  always @(posedge clk)
+    if (rst) begin
+      w &lt;= 0; stopped &lt;= 0; issued &lt;= 0; useful &lt;= 0;
+      for (k = 0; k &lt; 4; k = k + 1) begin pc[k] &lt;= 0; mask[k] &lt;= 8&#x27;hFF; count[k] &lt;= 0; end
+    end
+    else begin
+      w &lt;= w + 2&#x27;d1;
+      if (go) begin
+        issued &lt;= issued + 16&#x27;d8;
+        useful &lt;= useful + m[0] + m[1] + m[2] + m[3] + m[4] + m[5] + m[6] + m[7];
+        pc[w] &lt;= pc[w] + 6&#x27;d1;
+        case (op)
+          4&#x27;d6: mask[w] &lt;= next_mask;                            // whoever doesn&#x27;t fulfil a &lt; b falls asleep
+          4&#x27;d7: for (k = 0; k &lt; 8; k = k + 1) if (m[k]) out[base[10:0] + {w, 3&#x27;d0} + k] &lt;= a[k];
+          4&#x27;d8: begin                                            // loop: back, as long as somebody is awake and rounds are left
+                  count[w] &lt;= count[w] + 8&#x27;d1;
+                  if (m != 0 &amp; count[w] + 8&#x27;d1 &lt; ins[15:8]) pc[w] &lt;= ins[5:0];
+                end
+          4&#x27;d9: mask[w] &lt;= 8&#x27;hFF;                                // wake everybody up
+          4&#x27;d10: stopped[w] &lt;= 1;
+          default: ;
+        endcase
+      end
+    end
+INIT
+endmodule&quot;&quot;&quot;
+
+def asm(text):
+    words, labels = [], {}
+    for ln in text.strip().splitlines():
+        t = ln.split(&quot;#&quot;)[0].replace(&quot;,&quot;, &quot; &quot;).split()
+        if t and t[0].endswith(&quot;:&quot;): labels[t.pop(0)[:-1]] = len(words)
+        if not t: continue
+        op, a = t[0], [int(x[1:]) if x[0] == &quot;r&quot; and x[1:].isdigit() else x for x in t[1:]]
+        w = OPS[op] &lt;&lt; 16
+        if op in (&quot;add&quot;, &quot;sub&quot;, &quot;mul&quot;): w |= a[0] &lt;&lt; 12 | a[1] &lt;&lt; 8 | a[2] &lt;&lt; 4
+        elif op in (&quot;addi&quot;, &quot;movi&quot;): w |= a[0] &lt;&lt; 12 | int(a[1]) &amp; 255
+        elif op == &quot;id&quot;: w |= a[0] &lt;&lt; 12
+        elif op == &quot;keep_lt&quot;: w |= a[0] &lt;&lt; 8 | a[1] &lt;&lt; 4
+        elif op == &quot;store&quot;: w |= a[0] &lt;&lt; 8
+        elif op == &quot;loop&quot;: w |= int(a[0]) &lt;&lt; 8 | labels[a[1]]
+        words.append(w)
+    return words
+
+# The thread number n has bits yyyyyxxxxxx. x and y are cut out by multiplying (4.12 format: a factor of 1/64 shifts right by 6).
+PROGRAM = f&quot;&quot;&quot;
+        id   r0                 # thread number
+        movi r1 0
+        addi r1 64              # 64/4096 = 1/64
+        mul  r2 r0 r1           # r2 = n / 64 = y
+        add  r4 r2 r2           # 2 y
+        add  r4 r4 r4
+        add  r4 r4 r4
+        add  r4 r4 r4
+        add  r4 r4 r4
+        add  r4 r4 r4           # 64 y
+        sub  r0 r0 r4           # x = n - 64 y
+        add  r0 r0 r0           # cr = 192 x - 8960, i.e. -2.19 to 0.77 in units of 1/4096
+        add  r1 r0 r0
+        add  r0 r0 r1           # 6 x
+        add  r0 r0 r0
+        add  r0 r0 r0
+        add  r0 r0 r0
+        add  r0 r0 r0
+        add  r0 r0 r0           # 192 x
+        movi r1 -35             # -35 * 256 = -8960
+        add  r0 r0 r1
+        add  r1 r4 r4           # ci = 384 y - 4352, i.e. -1.06 to 1.09: first 128 y
+        add  r4 r1 r1           # 256 y
+        add  r1 r1 r4           # 384 y
+        movi r4 -17             # -4352
+        add  r1 r1 r4
+        movi r2 0               # zr
+        movi r3 0               # zi
+        movi r7 0               # number of rounds
+again:  mul  r4 r2 r2           # zr²
+        mul  r5 r3 r3           # zi²
+        add  r6 r4 r5
+        sub  r4 r4 r5           # zr² - zi²
+        movi r5 64              # 4.0 = 16384
+        keep_lt r6 r5           # whoever has escaped falls asleep
+        addi r7 1
+        mul  r3 r2 r3
+        add  r3 r3 r3
+        add  r3 r3 r1           # zi = 2 zr zi + ci
+        add  r2 r4 r0           # zr = zr² - zi² + cr
+        loop {ROUNDS} again
+        all                     # everybody awake again
+        store r7
+        end
+&quot;&quot;&quot;
+words = asm(PROGRAM)
+init = &quot;&quot;.join(f&quot;  initial rom[{k}] = 20&#x27;h{w:05x};\n&quot; for k, w in enumerate(words))
+sim = Simulator(SRC.replace(&quot;INIT&quot;, init), top=&quot;shader&quot;, trace=False, max_events=10 ** 9)
+sim[&quot;clk&quot;] = 0
+clocks = issued = useful = 0
+for base in range(0, W * H, 32):
+    sim[&quot;base&quot;], sim[&quot;rst&quot;] = base, 1
+    sim.clock(&quot;clk&quot;)
+    sim[&quot;rst&quot;] = 0
+    while not sim[&quot;done&quot;]:
+        sim.clock(&quot;clk&quot;); clocks += 1
+    issued += sim[&quot;issued&quot;]; useful += sim[&quot;useful&quot;]
+out = sim[&quot;out&quot;]
+
+s16 = lambda v: max(-32768, min(32767, v))                    # saturate
+def model(n):
+    x, y = n % 64, n // 64
+    cr, ci = s16(192 * x - 8960), s16(384 * y - 4352)
+    zr = zi = k = 0
+    for _ in range(ROUNDS):
+        a, b = s16(zr * zr &gt;&gt; 12), s16(zi * zi &gt;&gt; 12)
+        if not s16(a + b) &lt; 16384: break
+        k += 1
+        zr, zi = s16(a - b + cr), s16(2 * s16(zr * zi &gt;&gt; 12) + ci)
+    return k
+wrong = sum(out[n] != model(n) for n in range(W * H))
+shade = &quot; .,:;-=+*oxOX%$&amp;@#&quot;
+for y in range(H):
+    print(&quot;   &quot; + &quot;&quot;.join(&quot;#&quot; if out[64 * y + x] == ROUNDS else shade[min(out[64 * y + x], 16)] for x in range(W)))
+print(f&quot;{len(words)} instructions of program; {wrong} of {W * H} pixels differ from the model&quot;)
+print(f&quot;{clocks} clocks, {100 * useful / issued:.0f} % of the lane time did useful work&quot;)</textarea></div>
+<p><strong>The register file</strong>: <code>r[{warp, ra}]</code>. Changing the warp costs nothing: it's just two address bits. That's the secret of switching threads in every clock.</p>
+<p><strong><code>keep_lt</code></strong> shrinks the mask, <code>loop</code> checks whether anybody is still awake, <code>all</code> wakes everybody up. For this program that's enough. A stack of masks would allow nested branches.</p>
+<p><strong>Saturation</strong> (<code>lim</code>): <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">z^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> of an escaping thread can leave the range of 16 bits. Without the limit the number would turn negative, and the thread would seem to have come back. Graphics chips can do this in every instruction at no extra cost.</p>
+<p><strong>One instruction, eight results</strong>: the decoder exists once, <code>lane</code> eight times. For 32 lanes you'd change <em>one number</em>.</p>
+<p><strong>The program</strong> begins with arithmetic: getting x and y from the thread number, without division or shift instructions, only by adding and multiplying by 1/64. Then follows the well-known iteration <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>←</mo><msup><mi>z</mi><mn>2</mn></msup><mo>+</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">z\leftarrow z^2+c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">←</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span>.</p>
+<p><strong>Reading the results.</strong> The Mandelbrot set, drawn by a GPU that you've written yourself. The lane use is below 100 %: at the edge of the set, some threads wait for their neighbours. In real GPUs that's the main loss with irregular programs. The difference between yours and a big one: 100 000 times more lanes, floating point, and fifteen years of work on the compiler. The principle is complete.</p></div></details>
+<h2 id="fifty-sources-one-chapter"><a class="anchor" href="#fifty-sources-one-chapter">#</a>Fifty sources, one chapter</h2>
+<div class="mergebox"><div class="sc-h">What they agree on</div><p>One instruction for many saves control; memory must keep up.</p><div class="sc-h">What each source adds</div><ul class="mergelist"><li><a href="../book-map.html#book-patterson"><b>Patterson &amp; Hennessy</b></a> explains multithreading and vector machines.<div class="chaps"></div></li><li><a href="../book-map.html#book-harris"><b>Harris &amp; Harris</b></a> gives the simple processor that is extended here.<div class="chaps"><span class="chap">Ch. 6: Architecture <span class="muted">→ 47.1</span></span><span class="chap">Ch. 8: Memory Systems <span class="muted">→ 47.4</span></span></div></li><li><a href="../book-map.html#book-parhami"><b>Parhami</b></a> covers multiply-add units with one rounding.<div class="chaps"></div></li><li><a href="../book-map.html#book-weste"><b>Weste &amp; Harris</b></a> shows register files with many ports, and what they cost.<div class="chaps"></div></li><li><a href="../book-map.html#book-rabaey"><b>Rabaey, Chandrakasan &amp; Nikolić</b></a> explains the energy of moving data.<div class="chaps"></div></li><li><a href="../book-map.html#book-bogatin"><b>Bogatin</b></a> explains the supply of loads with hundreds of amperes.<div class="chaps"></div></li></ul><div class="sc-h">Where they differ</div><p>A processor hides waiting with clever prediction; a graphics chip simply calculates something else in the meantime. Two answers to the same slow memory.</p><p class="small muted">"Ch. 3 → 5.1" means: the main topics of Chapter 3 of that source are taught in section 5.1 here.</p></div>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="47-gpu-compute">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="46-gpu-graphics.html">← 46. A Complete GPU I: The Graphics Pipeline</a><a class="next" href="48-phone-power.html">48. Inside a Mobile Phone I: System, Battery and Charging →</a></nav>
+</article><footer class="tenfoot"><details><summary><b>The fifty sources behind this course</b></summary><ol><li><a href="../book-map.html#book-horowitz">The Art of Electronics</a> <span class="muted">Paul Horowitz, Winfield Hill</span></li><li><a href="../book-map.html#book-sedra">Microelectronic Circuits</a> <span class="muted">Adel S. Sedra, Kenneth C. Smith</span></li><li><a href="../book-map.html#book-razavi">Design of Analog CMOS Integrated Circuits</a> <span class="muted">Behzad Razavi</span></li><li><a href="../book-map.html#book-razavimicro">Fundamentals of Microelectronics</a> <span class="muted">Behzad Razavi</span></li><li><a href="../book-map.html#book-razavirf">RF Microelectronics</a> <span class="muted">Behzad Razavi</span></li><li><a href="../book-map.html#book-gray">Analysis and Design of Analog Integrated Circuits</a> <span class="muted">Paul R. Gray, Paul J. Hurst, Stephen H. Lewis, Robert G. Meyer</span></li><li><a href="../book-map.html#book-allen">CMOS Analog Circuit Design</a> <span class="muted">Phillip E. Allen, Douglas R. Holberg</span></li><li><a href="../book-map.html#book-carusone">Analog Integrated Circuit Design</a> <span class="muted">Tony Chan Carusone, David A. Johns, Kenneth W. Martin</span></li><li><a href="../book-map.html#book-baker">CMOS: Circuit Design, Layout, and Simulation</a> <span class="muted">R. Jacob Baker</span></li><li><a href="../book-map.html#book-weste">CMOS VLSI Design</a> <span class="muted">Neil H. E. Weste, David Money Harris</span></li><li><a href="../book-map.html#book-rabaey">Digital Integrated Circuits</a> <span class="muted">Jan M. Rabaey, Anantha Chandrakasan, Borivoje Nikolić</span></li><li><a href="../book-map.html#book-meadconway">Introduction to VLSI Systems</a> <span class="muted">Carver Mead, Lynn Conway</span></li><li><a href="../book-map.html#book-sutherland">Logical Effort: Designing Fast CMOS Circuits</a> <span class="muted">Ivan Sutherland, Bob Sproull, David Harris</span></li><li><a href="../book-map.html#book-harris">Digital Design and Computer Architecture, RISC-V Edition</a> <span class="muted">Sarah L. Harris, David Harris</span></li><li><a href="../book-map.html#book-patterson">Computer Organization and Design, RISC-V Edition</a> <span class="muted">David A. Patterson, John L. Hennessy</span></li><li><a href="../book-map.html#book-riscv">The RISC-V Instruction Set Manual</a> <span class="muted">RISC-V International</span></li><li><a href="../book-map.html#book-mano">Digital Design</a> <span class="muted">M. Morris Mano, Michael D. Ciletti</span></li><li><a href="../book-map.html#book-palnitkar">Verilog HDL: A Guide to Digital Design and Synthesis</a> <span class="muted">Samir Palnitkar</span></li><li><a href="../book-map.html#book-parhami">Computer Arithmetic: Algorithms and Hardware Designs</a> <span class="muted">Behrooz Parhami</span></li><li><a href="../book-map.html#book-agarwal">Foundations of Analog and Digital Electronic Circuits</a> <span class="muted">Anant Agarwal, Jeffrey H. Lang</span></li><li><a href="../book-map.html#book-nilsson">Electric Circuits</a> <span class="muted">James W. Nilsson, Susan A. Riedel</span></li><li><a href="../book-map.html#book-alexander">Fundamentals of Electric Circuits</a> <span class="muted">Charles K. Alexander, Matthew N. O. Sadiku</span></li><li><a href="../book-map.html#book-kuphaldt">Lessons in Electric Circuits</a> <span class="muted">Tony R. Kuphaldt</span></li><li><a href="../book-map.html#book-scherz">Practical Electronics for Inventors</a> <span class="muted">Paul Scherz, Simon Monk</span></li><li><a href="../book-map.html#book-streetman">Solid State Electronic Devices</a> <span class="muted">Ben G. Streetman, Sanjay Kumar Banerjee</span></li><li><a href="../book-map.html#book-sze">Physics of Semiconductor Devices</a> <span class="muted">Simon M. Sze, Kwok K. Ng</span></li><li><a href="../book-map.html#book-neamen">Semiconductor Physics and Devices</a> <span class="muted">Donald A. Neamen</span></li><li><a href="../book-map.html#book-hu">Modern Semiconductor Devices for Integrated Circuits</a> <span class="muted">Chenming Calvin Hu</span></li><li><a href="../book-map.html#book-tsividis">Operation and Modeling of the MOS Transistor</a> <span class="muted">Yannis Tsividis, Colin McAndrew</span></li><li><a href="../book-map.html#book-nagel">SPICE2: A Computer Program to Simulate Semiconductor Circuits</a> <span class="muted">Laurence W. Nagel</span></li><li><a href="../book-map.html#book-najm">Circuit Simulation</a> <span class="muted">Farid N. Najm</span></li><li><a href="../book-map.html#book-erickson">Fundamentals of Power Electronics</a> <span class="muted">Robert W. Erickson, Dragan Maksimović</span></li><li><a href="../book-map.html#book-pelgrom">Analog-to-Digital Conversion</a> <span class="muted">Marcel J. M. Pelgrom</span></li><li><a href="../book-map.html#book-schreier">Understanding Delta-Sigma Data Converters</a> <span class="muted">Shanthi Pavan, Richard Schreier, Gabor C. Temes</span></li><li><a href="../book-map.html#book-carter">Op Amps for Everyone</a> <span class="muted">Bruce Carter, Ron Mancini</span></li><li><a href="../book-map.html#book-gardner">Phaselock Techniques</a> <span class="muted">Floyd M. Gardner</span></li><li><a href="../book-map.html#book-lee">The Design of CMOS Radio-Frequency Integrated Circuits</a> <span class="muted">Thomas H. Lee</span></li><li><a href="../book-map.html#book-pozar">Microwave Engineering</a> <span class="muted">David M. Pozar</span></li><li><a href="../book-map.html#book-demicheli">Synthesis and Optimization of Digital Circuits</a> <span class="muted">Giovanni De Micheli</span></li><li><a href="../book-map.html#book-kahng">VLSI Physical Design: From Graph Partitioning to Timing Closure</a> <span class="muted">Andrew B. Kahng, Jens Lienig, Igor L. Markov, Jin Hu</span></li><li><a href="../book-map.html#book-bhasker">Static Timing Analysis for Nanometer Designs</a> <span class="muted">J. Bhasker, Rakesh Chadha</span></li><li><a href="../book-map.html#book-bushnell">Essentials of Electronic Testing</a> <span class="muted">Michael L. Bushnell, Vishwani D. Agrawal</span></li><li><a href="../book-map.html#book-spear">SystemVerilog for Verification</a> <span class="muted">Chris Spear, Greg Tumbush</span></li><li><a href="../book-map.html#book-hastings">The Art of Analog Layout</a> <span class="muted">Alan Hastings</span></li><li><a href="../book-map.html#book-plummer">Silicon VLSI Technology</a> <span class="muted">James D. Plummer, Michael D. Deal, Peter B. Griffin</span></li><li><a href="../book-map.html#book-openroad">OpenROAD documentation</a> <span class="muted">The OpenROAD Project</span></li><li><a href="../book-map.html#book-bogatin">Signal and Power Integrity – Simplified</a> <span class="muted">Eric Bogatin</span></li><li><a href="../book-map.html#book-johnson">High-Speed Digital Design: A Handbook of Black Magic</a> <span class="muted">Howard Johnson, Martin Graham</span></li><li><a href="../book-map.html#book-ott">Electromagnetic Compatibility Engineering</a> <span class="muted">Henry W. Ott</span></li><li><a href="../book-map.html#book-white">Making Embedded Systems</a> <span class="muted">Elecia White</span></li></ol></details></footer></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js?v=d8f2dd5a60" defer></script>
+<script src="../assets/widgets.js?v=d8f2dd5a60" defer></script>
+<script src="../assets/livesim.js?v=d8f2dd5a60" defer></script>
+<script src="../assets/schematic.js?v=d8f2dd5a60" defer></script>
+<script src="../assets/studios.js?v=d8f2dd5a60" defer></script>
+<script src="../assets/computer.js?v=d8f2dd5a60" defer></script>
+<script src="../assets/app.js?v=d8f2dd5a60" defer></script>
+<script src="../assets/glossary.js?v=d8f2dd5a60" defer></script>
+<script src="../assets/booklayer.js?v=d8f2dd5a60" defer></script>
+</body>
+</html>

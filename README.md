@@ -1,8 +1,12 @@
 # Electronics Mastery: from Ohm's law to your own chip
 
-An interactive, open course in **37 modules (~270 hours)** with **four simulators in the browser**. You begin with a battery and a resistor. You end with a processor that you've designed yourself, as a chip layout with timing, power and design rules checked.
+An interactive, open course in **49 modules (~360 hours)** with **four simulators in the browser**. You begin with a battery and a resistor. You end with a processor that you've designed yourself, as a chip layout with timing, power and design rules checked. Then you look inside a computer, a graphics chip and a mobile phone, circuit by circuit.
 
 **▶ Open the course website: https://gokaran-shukla.github.io/electronic-course/**
+
+## The three maps
+
+Clickable maps of a **computer**, a **graphics chip** and a **mobile phone**: every part, the circuits inside it, typical numbers, and the module that explains it.
 
 ## The four studios
 
@@ -71,6 +75,24 @@ The simulators are plain Python and JavaScript, small enough to be read: [`tinys
 - 35 Boards, Cables and Signal Integrity
 - 36 Radio: Circuits at Gigahertz
 - 37 Sensors, Microcontrollers and a Complete Device
+
+**Part VII · Inside a Computer**
+
+- 38 The Motherboard: Power, Reset and Clock
+- 39 Inside the Processor: Registers, Pipeline, Cache
+- 40 Main Memory: From the Cell to the DDR Module
+- 41 Fast Links: PCI Express, USB, SATA and Ethernet
+- 42 Graphics Chips and AI Accelerators
+- 43 Storage: SSD and Hard Disk
+- 44 Keyboard, Mouse, Display, Sound, Network
+- 45 The Whole Computer: From the Button to the Answer
+- 46 A Complete GPU I: The Graphics Pipeline
+- 47 A Complete GPU II: Shader Cores, Memory and Power
+
+**Part VIII · Inside a Mobile Phone**
+
+- 48 Inside a Mobile Phone I: System, Battery and Charging
+- 49 Inside a Mobile Phone II: Radio, Camera, Sensors, NFC
 
 ## In every module
 

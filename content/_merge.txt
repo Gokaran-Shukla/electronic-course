@@ -557,3 +557,186 @@ patterson | shows interrupts from the processor's side.
 ott | keeps the disturbances out.
 kuphaldt | explains the sensors simply.
 differ: Hardware people distrust the software, and the other way round. The best devices come from people who can read both.
+@ 38
+plain: Before a computer can calculate, somebody must feed it, wake it and give it a beat. These three jobs fill most of the motherboard.
+can: explain the chain from the socket to the processor's supply
+can: calculate the ripple of a converter with several phases
+can: design a reset circuit and explain the clocks of a board
+second: 38.2
+words: VRM, phase, load line, power good, reset, real-time clock, buck converter
+all: First the voltages in the right order, then the clock, then the end of the reset.
+erickson | explains converters, isolation and power factor correction.
+horowitz | shows supplies, supervisors and quartz oscillators that work.
+bogatin | follows the current from the converter into the chip.
+ott | explains why the clock is spread on purpose.
+scherz | helps to recognise the parts on a board.
+patterson | shows what the processor does with all this power.
+differ: Power engineers begin at the socket, chip designers at the last millimetre. The computer needs both, and the trouble usually sits in between.
+@ 39
+plain: A fast processor spends hardly any effort on calculating. It spends it on having the right data at the right place in time.
+can: explain register files, bypasses, caches and search memories as circuits
+can: build a pipeline with forwarding and prove it with random programs
+can: say what limits the clock rate and the number of instructions per clock
+second: 39.2 39.3
+words: port, bypass network, forwarding, set-associative cache, LRU, CAM, TLB, scheduler, pipeline
+all: Remember what was used last, and hand over results before they're filed away.
+harris | builds the pipeline with all its hazards step by step.
+patterson | is the classic on caches and virtual memory.
+weste | shows register files, CAMs and caches as transistors.
+rabaey | explains why large arrays are slow.
+riscv | defines what the pipeline must look like from outside.
+baker | simulates memory cells and sense amplifiers.
+differ: Architects see tables and arrows, circuit designers see long lines with too much capacitance. The clock rate is decided by the second view.
+@ 40
+plain: Main memory is large, slow and forgetful. A clever order of the requests makes it fast nevertheless.
+can: explain the way of a read command down to the cell
+can: calculate waiting times from the state of the banks
+can: write a controller that sorts its orders
+second: 40.2
+words: DRAM, bank, row buffer, DDR, strobe, refresh, ECC, HBM, sense amplifier
+all: Opening a row is expensive, reading from it is cheap.
+weste | describes the array and the sense amplifiers.
+rabaey | derives the signal from the charge sharing.
+harris | puts it into the hierarchy.
+patterson | calculates its influence on programs.
+bogatin | treats the lines between memory and processor.
+johnson | gives rules for fast parallel buses.
+differ: Data sheets count in clocks, physics in nanoseconds. Convert to nanoseconds first, then you can compare generations.
+@ 41
+plain: Two wires can carry more than eighty, if one sends fast, corrects what the line spoils, and checks everything.
+can: explain a serial link from the multiplexer to the checksum
+can: recover a clock from data
+can: open a closed eye with equalisers
+second: 41.2 41.4
+words: SerDes, lane, clock recovery, 8b/10b, scrambler, eye diagram, equaliser, CRC, differential signal
+all: No common clock: the data bring their own.
+bogatin | explains losses, eyes and differential pairs.
+razavi | builds the amplifiers and the phase-locked loop.
+gardner | is the authority on clock recovery.
+johnson | shows how to measure on fast lines.
+pozar | gives the theory of lossy lines.
+weste | has a chapter on inputs and outputs of chips.
+horowitz | compares the usual buses in practice.
+differ: Digital people see packets, analog people see a smeared voltage. A link works because each side hides its problem from the other.
+@ 42
+plain: If the same thing has to be done a million times, one command for all is enough. The rest of the chip may calculate.
+can: compare a processor with a graphics chip
+can: build a systolic array and show that it calculates correctly
+can: find out whether memory or calculation is the limit
+second: 42.3
+words: SIMD, rasteriser, framebuffer, systolic array, MAC, bfloat16, roofline, HBM
+all: Much work per instruction, much use per byte fetched.
+patterson | explains vector machines, graphics chips and the roofline.
+harris | introduces parallelism simply.
+parhami | shows systolic multipliers and adder trees.
+weste | gives the data path cells.
+meadconway | had a chapter on highly concurrent arrays in 1980 already.
+rabaey | explains why moving data is so expensive.
+differ: Programmers ask how many operations, chip designers how many picojoules per operation. The second number decides what can be built.
+@ 43
+plain: Trapped electrons and tiny magnets remember for years. Both make mistakes, and a hidden computer in the drive corrects them.
+can: explain how flash cells store several bits
+can: write a controller that hides the peculiarities of flash
+can: explain the head, the motor and the sensor of a hard disk
+second: 43.2
+words: flash memory, charge trap, TLC, FTL, write amplification, wear levelling, TMR, voice coil, ECC
+all: The medium is unreliable; the controller makes it reliable.
+sze | describes floating-gate and charge-trap devices.
+hu | explains the cell in a few pages.
+weste | shows the arrays and the high-voltage circuits.
+streetman | covers the tunnelling through the oxide.
+patterson | compares disks and flash from the system's point of view.
+horowitz | has amplifiers for signals as small as those of a read head.
+differ: Physicists worry about electrons that leak, computer scientists about tables that must never be lost. A drive needs both worries.
+@ 44
+plain: Keys, light and sound are the edges of the machine. Behind each one sits a small circuit with a clever trick.
+can: scan a key matrix without ghosts
+can: generate a picture signal with text
+can: explain touchscreens, displays, amplifiers and cameras as circuits
+second: 44.3
+words: key matrix, debouncing, TFT, blanking, framebuffer, class D amplifier
+all: Scan everything row by row, again and again, faster than anyone notices.
+horowitz | builds amplifiers, sensors and interfaces.
+harris | shows a VGA controller and keyboard connections.
+scherz | explains switches, displays and loudspeakers.
+sedra | treats output stages and crossover distortion.
+white | deals with bouncing keys and displays in software.
+ott | protects the plugs against static electricity.
+kuphaldt | explains the basics of audio and sensors.
+differ: Each of these fields has thick books of its own. Here you find the one circuit idea of each, so that you can read on.
+@ 45
+plain: A processor, some memory, and devices that look like memory: put together, that's a computer. You build one, and it calculates what you type.
+can: connect devices through an address decoder
+can: explain what happens in the first second after switching on
+can: follow a key press through the entire machine
+second: 45.1 45.4
+words: memory-mapped I/O, address decoder, DMA, interrupt, MMU, firmware, chipset, microcontroller
+all: Everything is an address, and everything waits for its turn.
+harris | connects processor, memory and devices.
+patterson | explains interrupts, virtual memory and input/output.
+riscv | defines the modes and exceptions of real systems.
+mano | designs a complete small computer by hand.
+horowitz | shows the buses of a real board.
+white | tells how software wakes up on bare hardware.
+differ: Some books build a computer from the top down, some from the transistor up. After forty-four modules from below you arrive at the top.
+@ 46
+plain: A picture is made of triangles, and a triangle is three rulers: a pixel is inside if it lies on the right side of all three.
+can: follow a triangle from its corners to its pixels
+can: build a rasteriser that needs only additions while running
+can: explain depth, textures, blending and rays as circuits
+second: 46.4 46.5
+words: rasteriser, edge function, depth buffer, bilinear filter, tile-based rendering, framebuffer
+all: Turn every formula into one that needs only an addition per step.
+patterson | explains the graphics pipeline from the software side.
+harris | shows how to split a design into data path and control.
+parhami | gives the incremental arithmetic behind the edge functions.
+mano | designs state machines with data paths, as you need them here.
+weste | explains how to lay out such regular data paths.
+differ: Books on graphics stop at the formula; books on circuits begin at the adder. Between them lies the art of calculating the next pixel from the previous one.
+@ 47
+plain: Thirty-two workers, one foreman. Everyone does the same step, and who isn't concerned waits. Thousands of such groups make a graphics chip.
+can: explain warps, masks, register banks and why threads wait for each other
+can: build a shader core and run a program on it
+can: judge whether a program suits a graphics chip
+second: 47.2
+words: shader core, warp, execution mask, operand collector, coalescing, SIMD, HBM
+all: One instruction for many saves control; memory must keep up.
+patterson | explains multithreading and vector machines.
+harris | gives the simple processor that is extended here.
+parhami | covers multiply-add units with one rounding.
+weste | shows register files with many ports, and what they cost.
+rabaey | explains the energy of moving data.
+bogatin | explains the supply of loads with hundreds of amperes.
+differ: A processor hides waiting with clever prediction; a graphics chip simply calculates something else in the meantime. Two answers to the same slow memory.
+@ 48
+plain: A phone is a budget: 19 watt-hours for a day, and 4 watts of heat at most. Every circuit in it is built around these two numbers.
+can: name the chips of a phone and their tasks
+can: explain charging in stages, charge pumps and wireless charging
+can: build a fuel gauge that corrects its own sensor
+second: 48.4
+words: system on a chip, power domain, PMIC, charge pump, state of charge, Kalman filter, back-to-back switch
+all: Switch off what isn't needed, and convert with as little loss as possible.
+erickson | explains converters, efficiency and resonance.
+horowitz | covers batteries, charging and low-power design.
+weste | explains power domains and sleep transistors.
+rabaey | shows where the energy in digital circuits goes.
+scherz | compares battery types for practical use.
+white | deals with software that sleeps most of the time.
+differ: Power electronics counts per cent, chip design counts leakage currents, battery chemistry counts cycles. A phone needs all three.
+@ 49
+plain: A phone hears the faintest whisper beside its own shout, counts light particles, and feels motion with springs of silicon.
+can: explain the way of a radio signal through a phone
+can: calculate a position from satellite signals
+can: explain camera and motion sensors as circuits
+can: simulate a contactless payment
+second: 49.1
+words: acoustic filter, duplexer, envelope tracking, GNSS, demosaicing, MEMS, load modulation, NFC
+all: The signal is always tiny; what counts is what one keeps away from it.
+razavirf | explains transceivers, front ends and power amplifiers.
+lee | shows radio circuits in CMOS with a sense of history.
+pozar | covers matching, filters and antennas.
+pelgrom | explains the converters in modems and cameras.
+horowitz | builds amplifiers for tiny sensor signals.
+sze | describes photodiodes and image sensors.
+gardner | gives the loops that lock to a weak carrier.
+differ: Radio books think in decibels, sensor books in electrons, software books in matrices. In a phone they sit 5 mm apart.

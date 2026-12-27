@@ -437,3 +437,10 @@ figure.custom svg { max-width: 100%; height: auto; display: block; margin: 0 aut
 @media (max-width: 800px) { .st-main, .sd-two { grid-template-columns: minmax(0, 1fr); } .st-canvas { height: 340px; } .top-links a { font-size: 13px; } }
 
 @media (max-width:700px){.st-g{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.st-g button{white-space:nowrap;flex:none}}
+.cm-bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 8px 0; } .cm-bar i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin: 0 4px 0 10px; }
+.cm-pick { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.cm-scroll { overflow-x: auto; } .cm-scroll svg { width: 100%; min-width: 640px; height: auto; display: block; }
+.cm-board { fill: var(--card); stroke: var(--line); } .cm-chip { fill: none; stroke: var(--muted); stroke-dasharray: 5 4; } .cm-small { font: 11px var(--sans); fill: var(--muted); }
+.cm-line { stroke: var(--muted); stroke-width: 2.5; fill: none; opacity: .55; }
+.cm-part { cursor: pointer; } .cm-part text { font: 600 13px var(--sans); fill: #fff; text-anchor: middle; pointer-events: none; } .cm-part:hover rect, .cm-part:focus rect { filter: brightness(1.15); } .cm-part { outline: none; } .cm-part.on rect { stroke: var(--ink); stroke-width: 4; }
+.cm-info { margin-top: 10px; } .cm-info h2 { margin: 8px 0 4px; } .cm-lead { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); padding: 10px 12px; border-radius: 8px; }

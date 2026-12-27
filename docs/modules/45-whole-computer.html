@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Whole Computer: From the Button to the Answer · Electronics Mastery</title>
+<meta name="description" content="From Ohm's law to a finished chip: circuits, semiconductors, analog and digital design, Verilog, processors, layout, timing, boards and radio. With four simulators that run in your browser">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text x='50' y='68' text-anchor='middle' fill='white' font-family='serif' font-weight='bold' font-size='54'>E</text></svg>">
+<script>try{var t=localStorage.getItem('electronics-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/katex/katex.min.css?v=d8f2dd5a60">
+<link rel="stylesheet" href="../assets/style.css?v=d8f2dd5a60">
+<link rel="stylesheet" href="../assets/pygments.css?v=d8f2dd5a60">
+<link rel="stylesheet" href="../assets/booklayer.css?v=d8f2dd5a60">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html"><span class="logo">E</span> <span>Electronics Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../book-map.html">Book Map</a>
+    <a href="../glossary.html">Glossary</a>
+    <a href="../schematic.html">Schematic</a>
+    <a href="../spice.html">SPICE</a>
+    <a href="../verilog.html">Verilog</a>
+    <a href="../vlsi.html">VLSI House</a>
+    <a href="../computer.html">Devices</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class="side-part">Part I · Circuits</li><li class=""><a href="../modules/01-voltage-current-power.html" data-mod="01-voltage-current-power"><span class="mnum">1</span><span class="mtitle">Voltage, Current, Resistance, Power</span><span class="mprog" data-mod="01-voltage-current-power"></span></a></li><li class=""><a href="../modules/02-kirchhoff.html" data-mod="02-kirchhoff"><span class="mnum">2</span><span class="mtitle">Kirchhoff&#x27;s Laws and How to Solve Any Circuit</span><span class="mprog" data-mod="02-kirchhoff"></span></a></li><li class=""><a href="../modules/03-theorems.html" data-mod="03-theorems"><span class="mnum">3</span><span class="mtitle">Thinking in Equivalents: Thévenin, Superposition, Controlled Sources</span><span class="mprog" data-mod="03-theorems"></span></a></li><li class=""><a href="../modules/04-transients.html" data-mod="04-transients"><span class="mnum">4</span><span class="mtitle">Capacitors, Inductors and Time</span><span class="mprog" data-mod="04-transients"></span></a></li><li class=""><a href="../modules/05-ac.html" data-mod="05-ac"><span class="mnum">5</span><span class="mtitle">Alternating Current and Phasors</span><span class="mprog" data-mod="05-ac"></span></a></li><li class=""><a href="../modules/06-filters.html" data-mod="06-filters"><span class="mnum">6</span><span class="mtitle">Frequency Response and Filters</span><span class="mprog" data-mod="06-filters"></span></a></li><li class="side-part">Part II · Devices</li><li class=""><a href="../modules/07-diode.html" data-mod="07-diode"><span class="mnum">7</span><span class="mtitle">Semiconductors and the Diode</span><span class="mprog" data-mod="07-diode"></span></a></li><li class=""><a href="../modules/08-bjt.html" data-mod="08-bjt"><span class="mnum">8</span><span class="mtitle">The Bipolar Transistor</span><span class="mprog" data-mod="08-bjt"></span></a></li><li class=""><a href="../modules/09-mosfet.html" data-mod="09-mosfet"><span class="mnum">9</span><span class="mtitle">The MOSFET</span><span class="mprog" data-mod="09-mosfet"></span></a></li><li class=""><a href="../modules/10-simulator.html" data-mod="10-simulator"><span class="mnum">10</span><span class="mtitle">How a Circuit Simulator Works</span><span class="mprog" data-mod="10-simulator"></span></a></li><li class="side-part">Part III · Analog</li><li class=""><a href="../modules/11-amplifiers.html" data-mod="11-amplifiers"><span class="mnum">11</span><span class="mtitle">Single-Stage Amplifiers</span><span class="mprog" data-mod="11-amplifiers"></span></a></li><li class=""><a href="../modules/12-opamp-design.html" data-mod="12-opamp-design"><span class="mnum">12</span><span class="mtitle">Differential Pairs, Current Mirrors, and an Op-Amp Inside</span><span class="mprog" data-mod="12-opamp-design"></span></a></li><li class=""><a href="../modules/13-opamps.html" data-mod="13-opamps"><span class="mnum">13</span><span class="mtitle">Circuits with Operational Amplifiers</span><span class="mprog" data-mod="13-opamps"></span></a></li><li class=""><a href="../modules/14-feedback.html" data-mod="14-feedback"><span class="mnum">14</span><span class="mtitle">Feedback and Stability</span><span class="mprog" data-mod="14-feedback"></span></a></li><li class=""><a href="../modules/15-noise.html" data-mod="15-noise"><span class="mnum">15</span><span class="mtitle">Noise and Distortion</span><span class="mprog" data-mod="15-noise"></span></a></li><li class=""><a href="../modules/16-oscillators.html" data-mod="16-oscillators"><span class="mnum">16</span><span class="mtitle">Oscillators, Clocks and Phase-Locked Loops</span><span class="mprog" data-mod="16-oscillators"></span></a></li><li class=""><a href="../modules/17-power.html" data-mod="17-power"><span class="mnum">17</span><span class="mtitle">Power Supplies and Converters</span><span class="mprog" data-mod="17-power"></span></a></li><li class=""><a href="../modules/18-converters.html" data-mod="18-converters"><span class="mnum">18</span><span class="mtitle">Between Analog and Digital: Data Converters</span><span class="mprog" data-mod="18-converters"></span></a></li><li class="side-part">Part IV · Digital</li><li class=""><a href="../modules/19-cmos-gates.html" data-mod="19-cmos-gates"><span class="mnum">19</span><span class="mtitle">CMOS Gates: Delay, Power, Size</span><span class="mprog" data-mod="19-cmos-gates"></span></a></li><li class=""><a href="../modules/20-boolean.html" data-mod="20-boolean"><span class="mnum">20</span><span class="mtitle">Boolean Algebra and Combinational Logic</span><span class="mprog" data-mod="20-boolean"></span></a></li><li class=""><a href="../modules/21-sequential.html" data-mod="21-sequential"><span class="mnum">21</span><span class="mtitle">Flip-Flops, State Machines and Timing</span><span class="mprog" data-mod="21-sequential"></span></a></li><li class=""><a href="../modules/22-arithmetic.html" data-mod="22-arithmetic"><span class="mnum">22</span><span class="mtitle">Arithmetic Circuits</span><span class="mprog" data-mod="22-arithmetic"></span></a></li><li class=""><a href="../modules/23-memories.html" data-mod="23-memories"><span class="mnum">23</span><span class="mtitle">Memories</span><span class="mprog" data-mod="23-memories"></span></a></li><li class=""><a href="../modules/24-verilog.html" data-mod="24-verilog"><span class="mnum">24</span><span class="mtitle">Verilog and Test Benches</span><span class="mprog" data-mod="24-verilog"></span></a></li><li class=""><a href="../modules/25-processor.html" data-mod="25-processor"><span class="mnum">25</span><span class="mtitle">Build a Processor</span><span class="mprog" data-mod="25-processor"></span></a></li><li class="side-part">Part V · The Chip</li><li class=""><a href="../modules/26-fabrication.html" data-mod="26-fabrication"><span class="mnum">26</span><span class="mtitle">How a Chip Is Made, and How It&#x27;s Drawn</span><span class="mprog" data-mod="26-fabrication"></span></a></li><li class=""><a href="../modules/27-synthesis.html" data-mod="27-synthesis"><span class="mnum">27</span><span class="mtitle">Synthesis: From Verilog to Gates</span><span class="mprog" data-mod="27-synthesis"></span></a></li><li class=""><a href="../modules/28-place-route.html" data-mod="28-place-route"><span class="mnum">28</span><span class="mtitle">Placement and Routing</span><span class="mprog" data-mod="28-place-route"></span></a></li><li class=""><a href="../modules/29-timing.html" data-mod="29-timing"><span class="mnum">29</span><span class="mtitle">Timing Closure and the Clock</span><span class="mprog" data-mod="29-timing"></span></a></li><li class=""><a href="../modules/30-verification.html" data-mod="30-verification"><span class="mnum">30</span><span class="mtitle">Verification and Test</span><span class="mprog" data-mod="30-verification"></span></a></li><li class=""><a href="../modules/31-power.html" data-mod="31-power"><span class="mnum">31</span><span class="mtitle">Low Power and the Power Grid</span><span class="mprog" data-mod="31-power"></span></a></li><li class=""><a href="../modules/32-analog-layout.html" data-mod="32-analog-layout"><span class="mnum">32</span><span class="mtitle">Analog Layout and Matching</span><span class="mprog" data-mod="32-analog-layout"></span></a></li><li class=""><a href="../modules/33-capstone.html" data-mod="33-capstone"><span class="mnum">33</span><span class="mtitle">Capstone: Your Own Chip, from the Idea to the GDS File</span><span class="mprog" data-mod="33-capstone"></span></a></li><li class=""><a href="../modules/34-real-silicon.html" data-mod="34-real-silicon"><span class="mnum">34</span><span class="mtitle">Real Silicon: Open Tools, Shared Wafers, First Light</span><span class="mprog" data-mod="34-real-silicon"></span></a></li><li class="side-part">Part VI · Systems</li><li class=""><a href="../modules/35-signal-integrity.html" data-mod="35-signal-integrity"><span class="mnum">35</span><span class="mtitle">Boards, Cables and Signal Integrity</span><span class="mprog" data-mod="35-signal-integrity"></span></a></li><li class=""><a href="../modules/36-radio.html" data-mod="36-radio"><span class="mnum">36</span><span class="mtitle">Radio: Circuits at Gigahertz</span><span class="mprog" data-mod="36-radio"></span></a></li><li class=""><a href="../modules/37-embedded.html" data-mod="37-embedded"><span class="mnum">37</span><span class="mtitle">Sensors, Microcontrollers and a Complete Device</span><span class="mprog" data-mod="37-embedded"></span></a></li><li class="side-part">Part VII · Inside a Computer</li><li class=""><a href="../modules/38-motherboard.html" data-mod="38-motherboard"><span class="mnum">38</span><span class="mtitle">The Motherboard: Power, Reset and Clock</span><span class="mprog" data-mod="38-motherboard"></span></a></li><li class=""><a href="../modules/39-cpu-circuits.html" data-mod="39-cpu-circuits"><span class="mnum">39</span><span class="mtitle">Inside the Processor: Registers, Pipeline, Cache</span><span class="mprog" data-mod="39-cpu-circuits"></span></a></li><li class=""><a href="../modules/40-main-memory.html" data-mod="40-main-memory"><span class="mnum">40</span><span class="mtitle">Main Memory: From the Cell to the DDR Module</span><span class="mprog" data-mod="40-main-memory"></span></a></li><li class=""><a href="../modules/41-links.html" data-mod="41-links"><span class="mnum">41</span><span class="mtitle">Fast Links: PCI Express, USB, SATA and Ethernet</span><span class="mprog" data-mod="41-links"></span></a></li><li class=""><a href="../modules/42-gpu-ai.html" data-mod="42-gpu-ai"><span class="mnum">42</span><span class="mtitle">Graphics Chips and AI Accelerators</span><span class="mprog" data-mod="42-gpu-ai"></span></a></li><li class=""><a href="../modules/43-storage.html" data-mod="43-storage"><span class="mnum">43</span><span class="mtitle">Storage: SSD and Hard Disk</span><span class="mprog" data-mod="43-storage"></span></a></li><li class=""><a href="../modules/44-input-output.html" data-mod="44-input-output"><span class="mnum">44</span><span class="mtitle">Keyboard, Mouse, Display, Sound, Network</span><span class="mprog" data-mod="44-input-output"></span></a></li><li class="active"><a href="../modules/45-whole-computer.html" data-mod="45-whole-computer"><span class="mnum">45</span><span class="mtitle">The Whole Computer: From the Button to the Answer</span><span class="mprog" data-mod="45-whole-computer"></span></a></li><li class=""><a href="../modules/46-gpu-graphics.html" data-mod="46-gpu-graphics"><span class="mnum">46</span><span class="mtitle">A Complete GPU I: The Graphics Pipeline</span><span class="mprog" data-mod="46-gpu-graphics"></span></a></li><li class=""><a href="../modules/47-gpu-compute.html" data-mod="47-gpu-compute"><span class="mnum">47</span><span class="mtitle">A Complete GPU II: Shader Cores, Memory and Power</span><span class="mprog" data-mod="47-gpu-compute"></span></a></li><li class="side-part">Part VIII · Inside a Mobile Phone</li><li class=""><a href="../modules/48-phone-power.html" data-mod="48-phone-power"><span class="mnum">48</span><span class="mtitle">Inside a Mobile Phone I: System, Battery and Charging</span><span class="mprog" data-mod="48-phone-power"></span></a></li><li class=""><a href="../modules/49-phone-radio.html" data-mod="49-phone-radio"><span class="mnum">49</span><span class="mtitle">Inside a Mobile Phone II: Radio, Camera, Sensors, NFC</span><span class="mprog" data-mod="49-phone-radio"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a> · <a href="../book-map.html">Book map</a> · <a href="../glossary.html">Glossary</a> <br><a href="../computer.html">Maps: computer, GPU, phone</a> <br>Studios: <a href="../schematic.html">Schematic</a> · <a href="../spice.html">SPICE</a> · <a href="../verilog.html">Verilog</a> · <a href="../vlsi.html">VLSI House</a> · <a href="../lab.html">Python lab</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="45-whole-computer">
+  <div class="module-hero">
+    <div class="kicker">Module 45 <span class="pill focus">★★★ Capstone</span><span class="pill">⏱ 9 h</span><span class="pill">2 quizzes</span><span class="pill">2 exercises</span><span class="pill">0 interactive</span></div>
+    <h1>The Whole Computer: From the Button to the Answer</h1>
+    <p class="lede">All the parts are on the table, now they&#x27;re put together. How the processor finds its devices by addresses; what a chipset does; interrupts and direct memory access; protection of programs from each other; the first second after switching on, step by step; the way of a single key press through the entire machine. Project - a complete computer in Verilog with processor, memory, screen, keyboard and timer, running a pocket calculator.</p>
+    <div class="mod-score" data-mod="45-whole-computer"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#45-1-everything-is-an-address">45.1 Everything is an address</a></li><li><a href="#45-2-the-middlemen">45.2 The middlemen</a></li><li><a href="#45-3-living-together">45.3 Living together</a></li><li><a href="#45-4-the-first-second">45.4 The first second</a></li><li><a href="#45-5-the-way-of-a-key-press">45.5 The way of a key press</a></li><li><a href="#challenge-questions">Challenge questions</a></li><li><a href="#plan-your-project-a-computer-of-your-own">Plan your project: a computer of your own</a></li><li><a href="#fifty-sources-one-chapter">Fifty sources, one chapter</a></li></ol></details>
+  <p>In 1977 a computer consisted of a processor, some memory chips and a few dozen logic gates, and one person could understand it completely. It's still built the same way. There's just more of everything. In this module you build such a machine, and then translate it into the size of today.</p>
+<p>The <a href="../computer.html">Computer map</a> shows the parts, and lets you follow a key press on its way.</p>
+<div class="startcard" data-second="45.1 45.4"><div class="sc-h">In plain words</div><p>A processor, some memory, and devices that look like memory: put together, that's a computer. You build one, and it calculates what you type.</p><div class="sc-h">When you finish, you can</div><ul><li>connect devices through an address decoder</li><li>explain what happens in the first second after switching on</li><li>follow a key press through the entire machine</li></ul><div class="sc-h">Words you will meet <span class="sc-tip">tap one for its meaning</span></div><div class="chips"><button type="button" class="gl chip" data-g="memory-mapped-i-o">memory-mapped I/O</button><button type="button" class="gl chip" data-g="address-decoder">address decoder</button><button type="button" class="gl chip" data-g="dma">DMA</button><button type="button" class="gl chip" data-g="interrupt">interrupt</button><button type="button" class="gl chip" data-g="mmu">MMU</button><button type="button" class="gl chip" data-g="firmware">firmware</button><button type="button" class="gl chip" data-g="chipset">chipset</button><button type="button" class="gl chip" data-g="microcontroller">microcontroller</button></div></div>
+
+<h2 id="45-1-everything-is-an-address"><a class="anchor" href="#45-1-everything-is-an-address">#</a>45.1 Everything is an address</h2>
+<p>The processor only knows "read address" and "write address". What's behind it is decided by the <strong>address decoder</strong>, simple logic on the upper address bits:</p>
+<table>
+<thead>
+<tr>
+<th>Address</th>
+<th>Device</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0000–0FFF</code></td>
+<td>memory</td>
+</tr>
+<tr>
+<td><code>1000–11FF</code></td>
+<td>screen: one word per character</td>
+</tr>
+<tr>
+<td><code>2000</code></td>
+<td>keyboard: status (1 = a key is waiting)</td>
+</tr>
+<tr>
+<td><code>2004</code></td>
+<td>keyboard: the character (reading takes it out)</td>
+</tr>
+<tr>
+<td><code>2008</code></td>
+<td>timer: clocks since the start</td>
+</tr>
+</tbody>
+</table>
+<p>Writing the number 72 to address <code>1000</code> puts an "H" at the top left. That's all there is to it: <strong>memory-mapped I/O</strong>. In a PC the map is larger, and the devices are told their addresses at startup (<em>enumeration</em>: PCI Express asks each slot "who are you, how much room do you need?").</p>
+<div class="exercise" data-eid="45-whole-computer-ex1"><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">The address decoder</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>Write <code>decode(addr)</code> for the table above, returning ("ram", index), ("screen", index), ("kbd_status", 0), ("kbd_data", 0), ("timer", 0) or ("none", 0); index = number of the word within the device. All accesses are to whole words (4 bytes). The lowest two bits are ignored.</p></div><textarea class="ex-starter" hidden>def decode(addr):
+    if addr &lt; 0x1000:
+        return &quot;ram&quot;, addr
+    if addr &lt; 0x2000:
+        return &quot;screen&quot;, addr
+    return &quot;none&quot;, 0</textarea><textarea class="ex-tests" hidden>check(decode(0x10) == (&quot;ram&quot;, 4) and decode(0xFFC) == (&quot;ram&quot;, 1023), &quot;memory&quot;)
+check(decode(0x1000) == (&quot;screen&quot;, 0) and decode(0x1080) == (&quot;screen&quot;, 32) and decode(0x11FF) == (&quot;screen&quot;, 127), &quot;screen: 4 lines of 32&quot;)
+check([decode(a)[0] for a in (0x2000, 0x2004, 0x2008, 0x200C, 0x1200)] == [&quot;kbd_status&quot;, &quot;kbd_data&quot;, &quot;timer&quot;, &quot;none&quot;, &quot;none&quot;], &quot;devices and gaps&quot;)</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · Python with NumPy and the course simulators runs in your browser · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 3 checks your code must pass</summary><div class="answer-body"><ul><li>memory</li><li>screen: 4 lines of 32</li><li>devices and gaps</li></ul><div class="code" data-lang="python" data-mode="norun"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">check</span><span class="p">(</span><span class="n">decode</span><span class="p">(</span><span class="mh">0x10</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="s2">"ram"</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span> <span class="ow">and</span> <span class="n">decode</span><span class="p">(</span><span class="mh">0xFFC</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="s2">"ram"</span><span class="p">,</span> <span class="mi">1023</span><span class="p">),</span> <span class="s2">"memory"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">check</span><span class="p">(</span><span class="n">decode</span><span class="p">(</span><span class="mh">0x1000</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="s2">"screen"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="ow">and</span> <span class="n">decode</span><span class="p">(</span><span class="mh">0x1080</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="s2">"screen"</span><span class="p">,</span> <span class="mi">32</span><span class="p">)</span> <span class="ow">and</span> <span class="n">decode</span><span class="p">(</span><span class="mh">0x11FF</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="s2">"screen"</span><span class="p">,</span> <span class="mi">127</span><span class="p">),</span> <span class="s2">"screen: 4 lines of 32"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">check</span><span class="p">([</span><span class="n">decode</span><span class="p">(</span><span class="n">a</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="p">(</span><span class="mh">0x2000</span><span class="p">,</span> <span class="mh">0x2004</span><span class="p">,</span> <span class="mh">0x2008</span><span class="p">,</span> <span class="mh">0x200C</span><span class="p">,</span> <span class="mh">0x1200</span><span class="p">)]</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"kbd_status"</span><span class="p">,</span> <span class="s2">"kbd_data"</span><span class="p">,</span> <span class="s2">"timer"</span><span class="p">,</span> <span class="s2">"none"</span><span class="p">,</span> <span class="s2">"none"</span><span class="p">],</span> <span class="s2">"devices and gaps"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>check(decode(0x10) == (&quot;ram&quot;, 4) and decode(0xFFC) == (&quot;ram&quot;, 1023), &quot;memory&quot;)
+check(decode(0x1000) == (&quot;screen&quot;, 0) and decode(0x1080) == (&quot;screen&quot;, 32) and decode(0x11FF) == (&quot;screen&quot;, 127), &quot;screen: 4 lines of 32&quot;)
+check([decode(a)[0] for a in (0x2000, 0x2004, 0x2008, 0x200C, 0x1200)] == [&quot;kbd_status&quot;, &quot;kbd_data&quot;, &quot;timer&quot;, &quot;none&quot;, &quot;none&quot;], &quot;devices and gaps&quot;)</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="python" data-mode="norun"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">decode</span><span class="p">(</span><span class="n">addr</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">word</span> <span class="o">=</span> <span class="n">addr</span> <span class="o">&gt;&gt;</span> <span class="mi">2</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">addr</span> <span class="o">&gt;&gt;</span> <span class="mi">12</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span> <span class="s2">"ram"</span><span class="p">,</span> <span class="n">word</span> <span class="o">&amp;</span> <span class="mi">1023</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">addr</span> <span class="o">&gt;&gt;</span> <span class="mi">9</span> <span class="o">==</span> <span class="mh">0x1000</span> <span class="o">&gt;&gt;</span> <span class="mi">9</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span> <span class="s2">"screen"</span><span class="p">,</span> <span class="n">word</span> <span class="o">&amp;</span> <span class="mi">127</span>
+</span><span class="ln">    <span class="k">return</span> <span class="p">{</span><span class="mh">0x2000</span> <span class="o">&gt;&gt;</span> <span class="mi">2</span><span class="p">:</span> <span class="s2">"kbd_status"</span><span class="p">,</span> <span class="mh">0x2004</span> <span class="o">&gt;&gt;</span> <span class="mi">2</span><span class="p">:</span> <span class="s2">"kbd_data"</span><span class="p">,</span> <span class="mh">0x2008</span> <span class="o">&gt;&gt;</span> <span class="mi">2</span><span class="p">:</span> <span class="s2">"timer"</span><span class="p">}</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="s2">"none"</span><span class="p">),</span> <span class="mi">0</span>
+</span></code></pre><textarea class="raw" hidden>def decode(addr):
+    word = addr &gt;&gt; 2
+    if addr &gt;&gt; 12 == 0:
+        return &quot;ram&quot;, word &amp; 1023
+    if addr &gt;&gt; 9 == 0x1000 &gt;&gt; 9:
+        return &quot;screen&quot;, word &amp; 127
+    return {0x2000 &gt;&gt; 2: &quot;kbd_status&quot;, 0x2004 &gt;&gt; 2: &quot;kbd_data&quot;, 0x2008 &gt;&gt; 2: &quot;timer&quot;}.get(word, &quot;none&quot;), 0</textarea></div><p><strong>Line by line.</strong> Comparing the upper bits is one gate per device in hardware. What should happen with an access to "none"? Good machines report an error (<em>bus error</em>), simple ones return something random: the origin of many a mysterious crash.</p></div></details></div>
+<h2 id="45-2-the-middlemen"><a class="anchor" href="#45-2-the-middlemen">#</a>45.2 The middlemen</h2>
+<ul>
+<li><strong>Memory controller, graphics, PCI Express for graphics card and SSD</strong>: on the processor chip today, since every centimetre costs time.</li>
+<li><strong>Chipset</strong> (PCH): a second chip for everything slower: USB, SATA, network, sound, clock, firmware. Connected by a few PCIe-like lanes.</li>
+<li><strong>Embedded controller</strong>: a small microcontroller that always runs: power button, fans, battery, keyboard of a laptop.</li>
+<li><strong>On-chip network</strong>: rings or meshes connect cores, caches and controllers, with routers as in the internet.</li>
+</ul>
+<p><strong>DMA</strong> (<em>direct memory access</em>): the network card writes a packet into memory <em>by itself</em>, and only then reports. The processor would be far too expensive for copying.</p>
+<p><strong>Interrupt</strong>: "I've finished!" In former times a wire per device; today a message written to a special address (MSI). The processor saves its program counter, jumps to a service routine and returns afterwards. Without interrupts it would have to keep asking (<em>polling</em>), as our small machine does: it spends most of its time asking "is there a key?"</p>
+<h2 id="45-3-living-together"><a class="anchor" href="#45-3-living-together">#</a>45.3 Living together</h2>
+<p>Hundreds of programs run on one processor, and none of them may disturb the others. For this, hardware is necessary:</p>
+<ul>
+<li><strong>Two modes</strong>: programs run in <em>user mode</em>; certain instructions (devices, page tables) are allowed only in <em>kernel mode</em>. The way in leads only through defined gates (<code>ecall</code>).</li>
+<li><strong>Virtual memory</strong>: each program sees its own memory from address 0 on. The <strong>MMU</strong> translates each address with a table (TLB, Module 39). What's not in the table doesn't exist for the program.</li>
+<li><strong>Timer interrupt</strong>: every few milliseconds the operating system gets the processor back, whether the program likes it or not.</li>
+</ul>
+<div class="exercise" data-eid="45-whole-computer-ex2"><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Translate an address</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>Pages of 4096 bytes. <code>table</code> is a dict: virtual page → (physical page, writable). Write <code>translate(addr, write, table)</code>: return the physical address, or the string <code>"page fault"</code> (page missing) or <code>"protection fault"</code> (write to a page that isn't writable).</p></div><textarea class="ex-starter" hidden>def translate(addr, write, table):
+    page, writable = table[addr // 4096]
+    return page + addr % 4096</textarea><textarea class="ex-tests" hidden>A = {0: (7, False), 1: (3, True)}
+B = {0: (7, False), 1: (9, True)}
+check(translate(0x0010, False, A) == 0x7010, &quot;program code&quot;)
+check(translate(0x1234, True, A) == 0x3234 and translate(0x1234, True, B) == 0x9234, &quot;same address, different programs, different places&quot;)
+check(translate(0x0010, False, B) == 0x7010, &quot;the common program code exists only once&quot;)
+check(translate(0x0010, True, A) == &quot;protection fault&quot; and translate(0x5000, False, A) == &quot;page fault&quot;, &quot;the two alarms&quot;)</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · Python with NumPy and the course simulators runs in your browser · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 4 checks your code must pass</summary><div class="answer-body"><ul><li>program code</li><li>same address, different programs, different places</li><li>the common program code exists only once</li><li>the two alarms</li></ul><div class="code" data-lang="python" data-mode="norun"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">A</span> <span class="o">=</span> <span class="p">{</span><span class="mi">0</span><span class="p">:</span> <span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span> <span class="mi">1</span><span class="p">:</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="kc">True</span><span class="p">)}</span>
+</span><span class="ln"><span class="n">B</span> <span class="o">=</span> <span class="p">{</span><span class="mi">0</span><span class="p">:</span> <span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span> <span class="mi">1</span><span class="p">:</span> <span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="kc">True</span><span class="p">)}</span>
+</span><span class="ln"><span class="n">check</span><span class="p">(</span><span class="n">translate</span><span class="p">(</span><span class="mh">0x0010</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="n">A</span><span class="p">)</span> <span class="o">==</span> <span class="mh">0x7010</span><span class="p">,</span> <span class="s2">"program code"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">check</span><span class="p">(</span><span class="n">translate</span><span class="p">(</span><span class="mh">0x1234</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="n">A</span><span class="p">)</span> <span class="o">==</span> <span class="mh">0x3234</span> <span class="ow">and</span> <span class="n">translate</span><span class="p">(</span><span class="mh">0x1234</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="n">B</span><span class="p">)</span> <span class="o">==</span> <span class="mh">0x9234</span><span class="p">,</span> <span class="s2">"same address, different programs, different places"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">check</span><span class="p">(</span><span class="n">translate</span><span class="p">(</span><span class="mh">0x0010</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="n">B</span><span class="p">)</span> <span class="o">==</span> <span class="mh">0x7010</span><span class="p">,</span> <span class="s2">"the common program code exists only once"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">check</span><span class="p">(</span><span class="n">translate</span><span class="p">(</span><span class="mh">0x0010</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="n">A</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"protection fault"</span> <span class="ow">and</span> <span class="n">translate</span><span class="p">(</span><span class="mh">0x5000</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="n">A</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"page fault"</span><span class="p">,</span> <span class="s2">"the two alarms"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>A = {0: (7, False), 1: (3, True)}
+B = {0: (7, False), 1: (9, True)}
+check(translate(0x0010, False, A) == 0x7010, &quot;program code&quot;)
+check(translate(0x1234, True, A) == 0x3234 and translate(0x1234, True, B) == 0x9234, &quot;same address, different programs, different places&quot;)
+check(translate(0x0010, False, B) == 0x7010, &quot;the common program code exists only once&quot;)
+check(translate(0x0010, True, A) == &quot;protection fault&quot; and translate(0x5000, False, A) == &quot;page fault&quot;, &quot;the two alarms&quot;)</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="python" data-mode="norun"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">translate</span><span class="p">(</span><span class="n">addr</span><span class="p">,</span> <span class="n">write</span><span class="p">,</span> <span class="n">table</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">vpage</span><span class="p">,</span> <span class="n">offset</span> <span class="o">=</span> <span class="n">addr</span> <span class="o">&gt;&gt;</span> <span class="mi">12</span><span class="p">,</span> <span class="n">addr</span> <span class="o">&amp;</span> <span class="mi">4095</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">vpage</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">table</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span> <span class="s2">"page fault"</span>
+</span><span class="ln">    <span class="n">page</span><span class="p">,</span> <span class="n">writable</span> <span class="o">=</span> <span class="n">table</span><span class="p">[</span><span class="n">vpage</span><span class="p">]</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">write</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">writable</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span> <span class="s2">"protection fault"</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">page</span> <span class="o">&lt;&lt;</span> <span class="mi">12</span> <span class="o">|</span> <span class="n">offset</span>
+</span></code></pre><textarea class="raw" hidden>def translate(addr, write, table):
+    vpage, offset = addr &gt;&gt; 12, addr &amp; 4095
+    if vpage not in table:
+        return &quot;page fault&quot;
+    page, writable = table[vpage]
+    if write and not writable:
+        return &quot;protection fault&quot;
+    return page &lt;&lt; 12 | offset</textarea></div><p><strong>Line by line.</strong> A page fault isn't always a mistake: the operating system can now fetch the page from the SSD, enter it in the table and repeat the instruction. The program notices nothing except the time. So memory can be larger than what's built in.</p></div></details></div>
+<div class="quiz" data-qid="45-whole-computer-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>A program writes to a wild address, and only this program crashes, not the entire computer. Thanks to which circuit?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="45-whole-computer-q1"><span class="opt-text">The cache</span></label><label class="opt" data-correct="1"><input type="radio" name="45-whole-computer-q1"><span class="opt-text">The MMU: the page isn't in its table, an alarm goes to the operating system</span></label><label class="opt" data-correct="0"><input type="radio" name="45-whole-computer-q1"><span class="opt-text">The power supply</span></label><label class="opt" data-correct="0"><input type="radio" name="45-whole-computer-q1"><span class="opt-text">The error correction of the memory</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>On home computers of the 1980s, without an MMU, everything stood still in such a case.</p></div></div>
+<h2 id="45-4-the-first-second"><a class="anchor" href="#45-4-the-first-second">#</a>45.4 The first second</h2>
+<ol>
+<li><strong>Button.</strong> The embedded controller switches on the power supply (Module 38). Voltages come up in order.</li>
+<li><strong>Reset ends.</strong> A small security processor starts first, checks the signature of the firmware and lets the large cores go.</li>
+<li><strong>First instruction</strong>: from a fixed address, at which the flash chip with the firmware (<strong>UEFI</strong>) lies, connected by SPI (Module 37). There's no main memory yet! The first program uses the cache as its memory.</li>
+<li><strong>Memory training</strong> (Module 40): find the delays for each line. Up to seconds.</li>
+<li><strong>Enumeration</strong>: PCI Express trains its links (Module 41), each device gets its addresses. USB devices report.</li>
+<li><strong>Graphics</strong> gets a picture mode: the first image.</li>
+<li><strong>Boot loader</strong>: the firmware reads the first program from the SSD (Module 43) into main memory and jumps there.</li>
+<li><strong>Operating system</strong>: page tables, drivers, other cores, the first programs.</li>
+</ol>
+<h2 id="45-5-the-way-of-a-key-press"><a class="anchor" href="#45-5-the-way-of-a-key-press">#</a>45.5 The way of a key press</h2>
+<p>Key closes → matrix scan (44.1) → debounced → USB packet (41.5) → USB controller writes it into main memory by DMA → interrupt → the core stops its program → driver → operating system → window system → your program → decides to draw an "a" → writes commands for the GPU → GPU draws the letter from triangles or bitmaps (42.2) → framebuffer → display controller reads it line by line (44.3) → DisplayPort → panel → TFTs → light → your eye.</p>
+<p>Some 10 billion transistor switchings, 50 milliseconds. You now know the circuit at every single station.</p>
+<div class="quiz" data-qid="45-whole-computer-q2" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements are correct?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="45-whole-computer-q2"><span class="opt-text">After reset the first instructions come from a flash chip, not from main memory</span></label><label class="opt" data-correct="1"><input type="checkbox" name="45-whole-computer-q2"><span class="opt-text">With DMA, devices write into memory without the processor copying</span></label><label class="opt" data-correct="0"><input type="checkbox" name="45-whole-computer-q2"><span class="opt-text">Each device has its own instruction in the processor</span></label><label class="opt" data-correct="1"><input type="checkbox" name="45-whole-computer-q2"><span class="opt-text">The timer interrupt makes it possible to take the processor away from a program that hangs</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Loading and storing are enough for all devices.</p></div></div>
+<h2 id="challenge-questions"><a class="anchor" href="#challenge-questions">#</a>Challenge questions</h2>
+<ol>
+<li><strong>What's a phone?</strong> How does the inside of a phone differ from that of a PC?</li>
+</ol>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>In arrangement, not in kind. Nearly everything sits on <em>one</em> chip (system on a chip): fast and economical cores, GPU, AI unit, image processor for the camera, modem, video circuits, security processor. The memory is stacked directly on top of it (LPDDR). There's one power management chip with 20–30 converters. Everything is sorted by energy: each block has its own supply that's switched off when it isn't needed (Module 31). The special circuits do what a PC does in software, because in this way a film costs milliwatts.</p></div></details>
+<ol start="2">
+<li><strong>From 4 kB to 16 GB.</strong> What would you have to add to the computer of the project so that Linux runs on it?</li>
+</ol>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>Hardware: supervisor mode with its control registers, interrupts and exceptions, a timer with interrupt, an MMU with page tables (Sv32), atomic instructions, multiplication (or its emulation), at least some 8 MB of RAM (so a DRAM controller, and caches so that it doesn't crawl), a UART and storage. That's a few thousand lines of Verilog, and individuals have done it: there are small RISC-V cores which start Linux on a cheap FPGA. The jump is large, but it consists of known steps.</p></div></details>
+<h2 id="plan-your-project-a-computer-of-your-own"><a class="anchor" href="#plan-your-project-a-computer-of-your-own">#</a>Plan your project: a computer of your own</h2>
+<p>Put together: the RISC-V core of Module 25, 4 kB of memory, a screen of 4 lines × 32 characters, a keyboard with a queue (FIFO), and a timer. Write a program in assembly: a pocket calculator that reads <code>12+34+5=</code> from the keyboard, shows everything on the screen, and writes the answer behind it.</p>
+<p><strong>What to build.</strong> (1) Address decoder and devices. (2) The program with subroutines. (3) A test: "press" keys at random times, read the screen. (4) How much time does the processor spend waiting?</p>
+<p><strong>Milestones.</strong> Several calculations one below the other, all correct.</p>
+<details class="answer"><summary>Full solution with line-by-line explanation</summary><div class="answer-body"><div class="code runnable" data-lang="python" data-mode=""><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">tinyverilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">Simulator</span>
+</span><span class="ln">
+</span><span class="ln"><span class="c1"># ------------------------------------------------------------------ the machine</span>
+</span><span class="ln"><span class="n">MACHINE</span> <span class="o">=</span> <span class="s2">"""</span>
+</span><span class="ln"><span class="s2">module core(input clk, input rst, output [31:0] pc_out, input [31:0] ins,</span>
+</span><span class="ln"><span class="s2">            output [31:0] addr, output [31:0] wdata, output we, output re, input [31:0] rdata);</span>
+</span><span class="ln"><span class="s2">  reg [31:0] pc; reg [31:0] x [0:31]; assign pc_out = pc;</span>
+</span><span class="ln"><span class="s2">  wire [6:0] op = ins[6:0]; wire [2:0] f3 = ins[14:12]; wire [4:0] rd = ins[11:7], rs1 = ins[19:15], rs2 = ins[24:20];</span>
+</span><span class="ln"><span class="s2">  wire isR = op == 7'h33, isI = op == 7'h13, isL = op == 7'h03, isS = op == 7'h23, isB = op == 7'h63, isJ = op == 7'h6F, isJR = op == 7'h67, isU = op == 7'h37;</span>
+</span><span class="ln"><span class="s2">  wire [31:0] immI = {{20</span><span class="si">{ins[31]}</span><span class="s2">}, ins[31:20]}, immS = {{20</span><span class="si">{ins[31]}</span><span class="s2">}, ins[31:25], ins[11:7]};</span>
+</span><span class="ln"><span class="s2">  wire [31:0] immB = {{20</span><span class="si">{ins[31]}</span><span class="s2">}, ins[7], ins[30:25], ins[11:8], 1'b0}, immJ = {{12</span><span class="si">{ins[31]}</span><span class="s2">}, ins[19:12], ins[20], ins[30:21], 1'b0};</span>
+</span><span class="ln"><span class="s2">  wire [31:0] a = (rs1 == 0) ? 32'd0 : x[rs1], r2 = (rs2 == 0) ? 32'd0 : x[rs2], b = isR ? r2 : isS ? immS : immI;</span>
+</span><span class="ln"><span class="s2">  wire [31:0] sra = $signed(a) &gt;&gt;&gt; b[4:0];</span>
+</span><span class="ln"><span class="s2">  wire lt = $signed(a) &lt; $signed(b), ltu = a &lt; b;</span>
+</span><span class="ln"><span class="s2">  reg [31:0] y;</span>
+</span><span class="ln"><span class="s2">  always @* begin</span>
+</span><span class="ln"><span class="s2">    y = a + b;</span>
+</span><span class="ln"><span class="s2">    if (isR | isI) case (f3)</span>
+</span><span class="ln"><span class="s2">      3'd0: y = (isR &amp; ins[30]) ? a - b : a + b;   3'd1: y = a &lt;&lt; b[4:0];   3'd2: y = {31'd0, lt};   3'd3: y = {31'd0, ltu};</span>
+</span><span class="ln"><span class="s2">      3'd4: y = a ^ b;   3'd5: y = ins[30] ? sra : a &gt;&gt; b[4:0];   3'd6: y = a | b;   3'd7: y = a &amp; b;</span>
+</span><span class="ln"><span class="s2">    endcase</span>
+</span><span class="ln"><span class="s2">  end</span>
+</span><span class="ln"><span class="s2">  wire cond = f3[2] ? (f3[1] ? a &lt; r2 : $signed(a) &lt; $signed(r2)) : a == r2;</span>
+</span><span class="ln"><span class="s2">  assign addr = y; assign wdata = r2; assign we = isS &amp; !rst; assign re = isL &amp; !rst;</span>
+</span><span class="ln"><span class="s2">  wire [31:0] pc4 = pc + 4;</span>
+</span><span class="ln"><span class="s2">  wire [31:0] next = (isB &amp; (cond ^ f3[0])) ? pc + immB : isJ ? pc + immJ : isJR ? {y[31:1], 1'b0} : pc4;</span>
+</span><span class="ln"><span class="s2">  wire [31:0] res = isL ? rdata : (isJ | isJR) ? pc4 : isU ? {ins[31:12], 12'd0} : y;</span>
+</span><span class="ln"><span class="s2">  always @(posedge clk) if (rst) pc &lt;= 0; else begin pc &lt;= next; if ((isR | isI | isL | isJ | isJR | isU) &amp; rd != 0) x[rd] &lt;= res; end</span>
+</span><span class="ln"><span class="s2">endmodule</span>
+</span><span class="ln">
+</span><span class="ln"><span class="s2">module keyboard(input clk, input rst, input strobe, input [7:0] key, input take, output waiting, output [7:0] first);</span>
+</span><span class="ln"><span class="s2">  reg [7:0] q [0:7]; reg [3:0] head, tail;                    // a queue for eight keys: the program may be busy</span>
+</span><span class="ln"><span class="s2">  assign waiting = head != tail; assign first = q[head[2:0]];</span>
+</span><span class="ln"><span class="s2">  always @(posedge clk)</span>
+</span><span class="ln"><span class="s2">    if (rst) begin head &lt;= 0; tail &lt;= 0; end</span>
+</span><span class="ln"><span class="s2">    else begin</span>
+</span><span class="ln"><span class="s2">      if (strobe &amp; (tail - head) != 4'd8) begin q[tail[2:0]] &lt;= key; tail &lt;= tail + 4'd1; end</span>
+</span><span class="ln"><span class="s2">      if (take &amp; waiting) head &lt;= head + 4'd1;</span>
+</span><span class="ln"><span class="s2">    end</span>
+</span><span class="ln"><span class="s2">endmodule</span>
+</span><span class="ln">
+</span><span class="ln"><span class="s2">module computer(input clk, input rst, input strobe, input [7:0] key);</span>
+</span><span class="ln"><span class="s2">  wire [31:0] pc, addr, wdata; wire we, re, waiting; wire [7:0] first;</span>
+</span><span class="ln"><span class="s2">  reg [31:0] rom [0:255]; reg [31:0] ram [0:1023]; reg [7:0] screen [0:127]; reg [31:0] timer;</span>
+</span><span class="ln"><span class="s2">  // the address decoder: one comparison per device</span>
+</span><span class="ln"><span class="s2">  wire sel_ram = addr[31:12] == 20'd0, sel_scr = addr[31:9] == 23'h8, sel_dev = addr[31:4] == 28'h200;</span>
+</span><span class="ln"><span class="s2">  wire [31:0] rdata = sel_ram ? ram[addr[11:2]] : sel_scr ? {24'd0, screen[addr[8:2]]}</span>
+</span><span class="ln"><span class="s2">                    : (sel_dev &amp; addr[3:2] == 2'd0) ? {31'd0, waiting} : (sel_dev &amp; addr[3:2] == 2'd1) ? {24'd0, first}</span>
+</span><span class="ln"><span class="s2">                    : (sel_dev &amp; addr[3:2] == 2'd2) ? timer : 32'd0;</span>
+</span><span class="ln"><span class="s2">  core cpu(clk, rst, pc, rom[pc[9:2]], addr, wdata, we, re, rdata);</span>
+</span><span class="ln"><span class="s2">  keyboard kbd(clk, rst, strobe, key, re &amp; sel_dev &amp; addr[3:2] == 2'd1, waiting, first);</span>
+</span><span class="ln"><span class="s2">  always @(posedge clk) begin</span>
+</span><span class="ln"><span class="s2">    if (we &amp; sel_ram) ram[addr[11:2]] &lt;= wdata;</span>
+</span><span class="ln"><span class="s2">    if (we &amp; sel_scr) screen[addr[8:2]] &lt;= wdata[7:0];</span>
+</span><span class="ln"><span class="s2">    timer &lt;= rst ? 32'd0 : timer + 32'd1;</span>
+</span><span class="ln"><span class="s2">  end</span>
+</span><span class="ln"><span class="s2">INIT</span>
+</span><span class="ln"><span class="s2">endmodule</span>
+</span><span class="ln"><span class="s2">"""</span>
+</span><span class="ln">
+</span><span class="ln"><span class="c1"># ------------------------------------------------------------------ the program</span>
+</span><span class="ln"><span class="n">PROGRAM</span> <span class="o">=</span> <span class="s2">"""</span>
+</span><span class="ln"><span class="s2">        lui  x20, 2             # x20 = 0x2000: the devices</span>
+</span><span class="ln"><span class="s2">        lui  x10, 1             # x10 = 0x1000: place of the cursor on the screen</span>
+</span><span class="ln"><span class="s2">        addi x8, x0, 256        # welcome text in memory, ends with 0</span>
+</span><span class="ln"><span class="s2">hello:  lw   x6, 0(x8)</span>
+</span><span class="ln"><span class="s2">        beq  x6, x0, line</span>
+</span><span class="ln"><span class="s2">        jal  x1, putc</span>
+</span><span class="ln"><span class="s2">        addi x8, x8, 4</span>
+</span><span class="ln"><span class="s2">        jal  x0, hello</span>
+</span><span class="ln"><span class="s2">line:   jal  x1, newline</span>
+</span><span class="ln"><span class="s2">        addi x12, x0, 0         # x12: sum so far</span>
+</span><span class="ln"><span class="s2">        addi x13, x0, 0         # x13: number being typed</span>
+</span><span class="ln"><span class="s2">key:    lw   x5, 0(x20)         # has a key been pressed?</span>
+</span><span class="ln"><span class="s2">        beq  x5, x0, key</span>
+</span><span class="ln"><span class="s2">        lw   x6, 4(x20)</span>
+</span><span class="ln"><span class="s2">        jal  x1, putc           # show it</span>
+</span><span class="ln"><span class="s2">        addi x7, x0, 43         # '+'</span>
+</span><span class="ln"><span class="s2">        beq  x6, x7, plus</span>
+</span><span class="ln"><span class="s2">        addi x7, x0, 61         # '='</span>
+</span><span class="ln"><span class="s2">        beq  x6, x7, equals</span>
+</span><span class="ln"><span class="s2">        addi x6, x6, -48        # a digit: number = 10 number + digit</span>
+</span><span class="ln"><span class="s2">        slli x7, x13, 3</span>
+</span><span class="ln"><span class="s2">        slli x13, x13, 1</span>
+</span><span class="ln"><span class="s2">        add  x13, x13, x7</span>
+</span><span class="ln"><span class="s2">        add  x13, x13, x6</span>
+</span><span class="ln"><span class="s2">        jal  x0, key</span>
+</span><span class="ln"><span class="s2">plus:   add  x12, x12, x13</span>
+</span><span class="ln"><span class="s2">        addi x13, x0, 0</span>
+</span><span class="ln"><span class="s2">        jal  x0, key</span>
+</span><span class="ln"><span class="s2">equals: add  x12, x12, x13</span>
+</span><span class="ln"><span class="s2">        addi x8, x0, 320        # table 10000, 1000, 100, 10, 1, 0</span>
+</span><span class="ln"><span class="s2">        addi x9, x0, 0          # has a digit been shown already?</span>
+</span><span class="ln"><span class="s2">digit:  lw   x7, 0(x8)</span>
+</span><span class="ln"><span class="s2">        beq  x7, x0, line</span>
+</span><span class="ln"><span class="s2">        addi x6, x0, 48</span>
+</span><span class="ln"><span class="s2">count:  blt  x12, x7, show      # how often does it fit? division by subtracting</span>
+</span><span class="ln"><span class="s2">        sub  x12, x12, x7</span>
+</span><span class="ln"><span class="s2">        addi x6, x6, 1</span>
+</span><span class="ln"><span class="s2">        addi x9, x0, 1</span>
+</span><span class="ln"><span class="s2">        jal  x0, count</span>
+</span><span class="ln"><span class="s2">show:   addi x11, x0, 1</span>
+</span><span class="ln"><span class="s2">        beq  x7, x11, print     # the last digit is always shown</span>
+</span><span class="ln"><span class="s2">        beq  x9, x0, skip       # no zeros in front</span>
+</span><span class="ln"><span class="s2">print:  jal  x1, putc</span>
+</span><span class="ln"><span class="s2">skip:   addi x8, x8, 4</span>
+</span><span class="ln"><span class="s2">        jal  x0, digit</span>
+</span><span class="ln"><span class="s2">putc:   sw   x6, 0(x10)         # subroutine: character x6 at the cursor</span>
+</span><span class="ln"><span class="s2">        addi x10, x10, 4</span>
+</span><span class="ln"><span class="s2">        jalr x0, 0(x1)</span>
+</span><span class="ln"><span class="s2">newline: andi x10, x10, -128    # subroutine: beginning of the next line</span>
+</span><span class="ln"><span class="s2">        addi x10, x10, 128</span>
+</span><span class="ln"><span class="s2">        jalr x0, 0(x1)</span>
+</span><span class="ln"><span class="s2">"""</span>
+</span><span class="ln"><span class="n">R3</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"add"</span><span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="s2">"sub"</span><span class="p">:</span> <span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="mi">0</span><span class="p">)}</span>
+</span><span class="ln"><span class="n">I3</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"addi"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"andi"</span><span class="p">:</span> <span class="mi">7</span><span class="p">,</span> <span class="s2">"slli"</span><span class="p">:</span> <span class="mi">1</span><span class="p">}</span>
+</span><span class="ln"><span class="n">B3</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"beq"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"bne"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"blt"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"bge"</span><span class="p">:</span> <span class="mi">5</span><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">assemble</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">lines</span><span class="p">,</span> <span class="n">labels</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">{}</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">ln</span> <span class="ow">in</span> <span class="n">text</span><span class="o">.</span><span class="n">splitlines</span><span class="p">():</span>
+</span><span class="ln">        <span class="n">ln</span> <span class="o">=</span> <span class="n">ln</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"#"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+</span><span class="ln">        <span class="k">if</span> <span class="s2">":"</span> <span class="ow">in</span> <span class="n">ln</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">name</span><span class="p">,</span> <span class="n">ln</span> <span class="o">=</span> <span class="n">ln</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">":"</span><span class="p">);</span> <span class="n">labels</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="mi">4</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">);</span> <span class="n">ln</span> <span class="o">=</span> <span class="n">ln</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">ln</span><span class="p">:</span> <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ln</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">ln</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">lines</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">op</span><span class="p">,</span> <span class="o">*</span><span class="n">a</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[\s,()]+"</span><span class="p">,</span> <span class="n">ln</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">") "</span><span class="p">))</span>
+</span><span class="ln">        <span class="n">r</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span>
+</span><span class="ln">        <span class="n">n</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="n">labels</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">-</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">k</span> <span class="k">if</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">labels</span> <span class="k">else</span> <span class="nb">int</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">op</span> <span class="ow">in</span> <span class="n">R3</span><span class="p">:</span> <span class="n">f7</span><span class="p">,</span> <span class="n">f3</span> <span class="o">=</span> <span class="n">R3</span><span class="p">[</span><span class="n">op</span><span class="p">];</span> <span class="n">w</span> <span class="o">=</span> <span class="n">f7</span> <span class="o">&lt;&lt;</span> <span class="mi">25</span> <span class="o">|</span> <span class="n">r</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span> <span class="o">&lt;&lt;</span> <span class="mi">20</span> <span class="o">|</span> <span class="n">r</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">&lt;&lt;</span> <span class="mi">15</span> <span class="o">|</span> <span class="n">f3</span> <span class="o">&lt;&lt;</span> <span class="mi">12</span> <span class="o">|</span> <span class="n">r</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">&lt;&lt;</span> <span class="mi">7</span> <span class="o">|</span> <span class="mh">0x33</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="ow">in</span> <span class="n">I3</span><span class="p">:</span> <span class="n">w</span> <span class="o">=</span> <span class="p">(</span><span class="n">n</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span> <span class="o">&amp;</span> <span class="mh">0xFFF</span><span class="p">)</span> <span class="o">&lt;&lt;</span> <span class="mi">20</span> <span class="o">|</span> <span class="n">r</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">&lt;&lt;</span> <span class="mi">15</span> <span class="o">|</span> <span class="n">I3</span><span class="p">[</span><span class="n">op</span><span class="p">]</span> <span class="o">&lt;&lt;</span> <span class="mi">12</span> <span class="o">|</span> <span class="n">r</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">&lt;&lt;</span> <span class="mi">7</span> <span class="o">|</span> <span class="mh">0x13</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="o">==</span> <span class="s2">"lw"</span><span class="p">:</span> <span class="n">w</span> <span class="o">=</span> <span class="p">(</span><span class="n">n</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">&amp;</span> <span class="mh">0xFFF</span><span class="p">)</span> <span class="o">&lt;&lt;</span> <span class="mi">20</span> <span class="o">|</span> <span class="n">r</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span> <span class="o">&lt;&lt;</span> <span class="mi">15</span> <span class="o">|</span> <span class="mi">2</span> <span class="o">&lt;&lt;</span> <span class="mi">12</span> <span class="o">|</span> <span class="n">r</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">&lt;&lt;</span> <span class="mi">7</span> <span class="o">|</span> <span class="mh">0x03</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="o">==</span> <span class="s2">"sw"</span><span class="p">:</span> <span class="n">v</span> <span class="o">=</span> <span class="n">n</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">&amp;</span> <span class="mh">0xFFF</span><span class="p">;</span> <span class="n">w</span> <span class="o">=</span> <span class="p">(</span><span class="n">v</span> <span class="o">&gt;&gt;</span> <span class="mi">5</span><span class="p">)</span> <span class="o">&lt;&lt;</span> <span class="mi">25</span> <span class="o">|</span> <span class="n">r</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">&lt;&lt;</span> <span class="mi">20</span> <span class="o">|</span> <span class="n">r</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span> <span class="o">&lt;&lt;</span> <span class="mi">15</span> <span class="o">|</span> <span class="mi">2</span> <span class="o">&lt;&lt;</span> <span class="mi">12</span> <span class="o">|</span> <span class="p">(</span><span class="n">v</span> <span class="o">&amp;</span> <span class="mi">31</span><span class="p">)</span> <span class="o">&lt;&lt;</span> <span class="mi">7</span> <span class="o">|</span> <span class="mh">0x23</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="ow">in</span> <span class="n">B3</span><span class="p">:</span> <span class="n">v</span> <span class="o">=</span> <span class="n">n</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">2</span><span class="p">]);</span> <span class="n">w</span> <span class="o">=</span> <span class="p">(</span><span class="n">v</span> <span class="o">&gt;&gt;</span> <span class="mi">12</span> <span class="o">&amp;</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;&lt;</span> <span class="mi">31</span> <span class="o">|</span> <span class="p">(</span><span class="n">v</span> <span class="o">&gt;&gt;</span> <span class="mi">5</span> <span class="o">&amp;</span> <span class="mi">63</span><span class="p">)</span> <span class="o">&lt;&lt;</span> <span class="mi">25</span> <span class="o">|</span> <span class="n">r</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">&lt;&lt;</span> <span class="mi">20</span> <span class="o">|</span> <span class="n">r</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">&lt;&lt;</span> <span class="mi">15</span> <span class="o">|</span> <span class="n">B3</span><span class="p">[</span><span class="n">op</span><span class="p">]</span> <span class="o">&lt;&lt;</span> <span class="mi">12</span> <span class="o">|</span> <span class="p">(</span><span class="n">v</span> <span class="o">&gt;&gt;</span> <span class="mi">1</span> <span class="o">&amp;</span> <span class="mi">15</span><span class="p">)</span> <span class="o">&lt;&lt;</span> <span class="mi">8</span> <span class="o">|</span> <span class="p">(</span><span class="n">v</span> <span class="o">&gt;&gt;</span> <span class="mi">11</span> <span class="o">&amp;</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;&lt;</span> <span class="mi">7</span> <span class="o">|</span> <span class="mh">0x63</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="o">==</span> <span class="s2">"jal"</span><span class="p">:</span> <span class="n">v</span> <span class="o">=</span> <span class="n">n</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">]);</span> <span class="n">w</span> <span class="o">=</span> <span class="p">(</span><span class="n">v</span> <span class="o">&gt;&gt;</span> <span class="mi">20</span> <span class="o">&amp;</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;&lt;</span> <span class="mi">31</span> <span class="o">|</span> <span class="p">(</span><span class="n">v</span> <span class="o">&gt;&gt;</span> <span class="mi">1</span> <span class="o">&amp;</span> <span class="mi">1023</span><span class="p">)</span> <span class="o">&lt;&lt;</span> <span class="mi">21</span> <span class="o">|</span> <span class="p">(</span><span class="n">v</span> <span class="o">&gt;&gt;</span> <span class="mi">11</span> <span class="o">&amp;</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;&lt;</span> <span class="mi">20</span> <span class="o">|</span> <span class="p">(</span><span class="n">v</span> <span class="o">&gt;&gt;</span> <span class="mi">12</span> <span class="o">&amp;</span> <span class="mi">255</span><span class="p">)</span> <span class="o">&lt;&lt;</span> <span class="mi">12</span> <span class="o">|</span> <span class="n">r</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">&lt;&lt;</span> <span class="mi">7</span> <span class="o">|</span> <span class="mh">0x6F</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="o">==</span> <span class="s2">"jalr"</span><span class="p">:</span> <span class="n">w</span> <span class="o">=</span> <span class="p">(</span><span class="n">n</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">&amp;</span> <span class="mh">0xFFF</span><span class="p">)</span> <span class="o">&lt;&lt;</span> <span class="mi">20</span> <span class="o">|</span> <span class="n">r</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span> <span class="o">&lt;&lt;</span> <span class="mi">15</span> <span class="o">|</span> <span class="n">r</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">&lt;&lt;</span> <span class="mi">7</span> <span class="o">|</span> <span class="mh">0x67</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="o">==</span> <span class="s2">"lui"</span><span class="p">:</span> <span class="n">w</span> <span class="o">=</span> <span class="n">n</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">&lt;&lt;</span> <span class="mi">12</span> <span class="o">|</span> <span class="n">r</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">&lt;&lt;</span> <span class="mi">7</span> <span class="o">|</span> <span class="mh">0x37</span>
+</span><span class="ln">        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">out</span><span class="p">,</span> <span class="n">labels</span>
+</span><span class="ln">
+</span><span class="ln"><span class="c1"># ------------------------------------------------------------------ switch it on and type</span>
+</span><span class="ln"><span class="n">words</span><span class="p">,</span> <span class="n">labels</span> <span class="o">=</span> <span class="n">assemble</span><span class="p">(</span><span class="n">PROGRAM</span><span class="p">)</span>
+</span><span class="ln"><span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="mi">64</span> <span class="o">+</span> <span class="n">k</span><span class="p">:</span> <span class="nb">ord</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="s2">"READY"</span><span class="p">)}</span> <span class="o">|</span> <span class="p">{</span><span class="mi">69</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span> <span class="o">|</span> <span class="p">{</span><span class="mi">80</span> <span class="o">+</span> <span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">((</span><span class="mi">10000</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">))}</span>
+</span><span class="ln"><span class="n">init</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  initial rom[</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">] = 32'h</span><span class="si">{</span><span class="n">w</span><span class="si">:</span><span class="s2">08x</span><span class="si">}</span><span class="s2">;</span><span class="se">\n</span><span class="s2">"</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">w</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">words</span><span class="p">))</span> <span class="o">+</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  initial ram[</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">] = </span><span class="si">{</span><span class="n">v</span><span class="si">}</span><span class="s2">;</span><span class="se">\n</span><span class="s2">"</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
+</span><span class="ln"><span class="n">init</span> <span class="o">+=</span> <span class="s2">"  integer q; initial for (q = 0; q &lt; 128; q = q + 1) screen[q] = 32;"</span>
+</span><span class="ln"><span class="n">sim</span> <span class="o">=</span> <span class="n">Simulator</span><span class="p">(</span><span class="n">MACHINE</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"INIT"</span><span class="p">,</span> <span class="n">init</span><span class="p">),</span> <span class="n">top</span><span class="o">=</span><span class="s2">"computer"</span><span class="p">,</span> <span class="n">trace</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</span><span class="ln"><span class="n">sim</span><span class="p">[</span><span class="s2">"clk"</span><span class="p">],</span> <span class="n">sim</span><span class="p">[</span><span class="s2">"rst"</span><span class="p">],</span> <span class="n">sim</span><span class="p">[</span><span class="s2">"strobe"</span><span class="p">],</span> <span class="n">sim</span><span class="p">[</span><span class="s2">"key"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span>
+</span><span class="ln"><span class="n">sim</span><span class="o">.</span><span class="n">clock</span><span class="p">(</span><span class="s2">"clk"</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="n">sim</span><span class="p">[</span><span class="s2">"rst"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">rng</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="n">typed</span> <span class="o">=</span> <span class="s2">"12+34+5=999+1=40000+2027="</span>
+</span><span class="ln"><span class="n">clocks</span> <span class="o">=</span> <span class="n">waiting</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">global</span> <span class="n">clocks</span><span class="p">,</span> <span class="n">waiting</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">waiting</span> <span class="o">+=</span> <span class="n">sim</span><span class="p">[</span><span class="s2">"pc"</span><span class="p">]</span> <span class="ow">in</span> <span class="p">(</span><span class="n">labels</span><span class="p">[</span><span class="s2">"key"</span><span class="p">],</span> <span class="n">labels</span><span class="p">[</span><span class="s2">"key"</span><span class="p">]</span> <span class="o">+</span> <span class="mi">4</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">sim</span><span class="o">.</span><span class="n">clock</span><span class="p">(</span><span class="s2">"clk"</span><span class="p">);</span> <span class="n">clocks</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span class="ln"><span class="n">run</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">typed</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">sim</span><span class="p">[</span><span class="s2">"key"</span><span class="p">],</span> <span class="n">sim</span><span class="p">[</span><span class="s2">"strobe"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">ord</span><span class="p">(</span><span class="n">ch</span><span class="p">),</span> <span class="mi">1</span>                  <span class="c1"># the keyboard controller delivers a key</span>
+</span><span class="ln">    <span class="n">run</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">sim</span><span class="p">[</span><span class="s2">"strobe"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span class="ln">    <span class="n">run</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">150</span><span class="p">])</span> <span class="o">+</span> <span class="p">(</span><span class="mi">200</span> <span class="k">if</span> <span class="n">ch</span> <span class="o">==</span> <span class="s2">"="</span> <span class="k">else</span> <span class="mi">0</span><span class="p">))</span>
+</span><span class="ln"><span class="n">run</span><span class="p">(</span><span class="mi">300</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">s</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">chr</span><span class="p">,</span> <span class="n">sim</span><span class="p">[</span><span class="s2">"screen"</span><span class="p">]))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"+"</span> <span class="o">+</span> <span class="s2">"-"</span> <span class="o">*</span> <span class="mi">32</span> <span class="o">+</span> <span class="s2">"+"</span><span class="p">)</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">):</span> <span class="nb">print</span><span class="p">(</span><span class="s2">"|"</span> <span class="o">+</span> <span class="n">s</span><span class="p">[</span><span class="mi">32</span> <span class="o">*</span> <span class="n">k</span><span class="p">:</span><span class="mi">32</span> <span class="o">*</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">32</span><span class="p">]</span> <span class="o">+</span> <span class="s2">"|"</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"+"</span> <span class="o">+</span> <span class="s2">"-"</span> <span class="o">*</span> <span class="mi">32</span> <span class="o">+</span> <span class="s2">"+"</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">words</span><span class="p">)</span><span class="si">}</span><span class="s2"> instructions of program, </span><span class="si">{</span><span class="n">clocks</span><span class="si">}</span><span class="s2"> clocks, </span><span class="si">{</span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">waiting</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">clocks</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> % of them waiting for a key; timer shows </span><span class="si">{</span><span class="n">sim</span><span class="p">[</span><span class="s1">'timer'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import random
+import re
+from tinyverilog import Simulator
+
+# ------------------------------------------------------------------ the machine
+MACHINE = &quot;&quot;&quot;
+module core(input clk, input rst, output [31:0] pc_out, input [31:0] ins,
+            output [31:0] addr, output [31:0] wdata, output we, output re, input [31:0] rdata);
+  reg [31:0] pc; reg [31:0] x [0:31]; assign pc_out = pc;
+  wire [6:0] op = ins[6:0]; wire [2:0] f3 = ins[14:12]; wire [4:0] rd = ins[11:7], rs1 = ins[19:15], rs2 = ins[24:20];
+  wire isR = op == 7&#x27;h33, isI = op == 7&#x27;h13, isL = op == 7&#x27;h03, isS = op == 7&#x27;h23, isB = op == 7&#x27;h63, isJ = op == 7&#x27;h6F, isJR = op == 7&#x27;h67, isU = op == 7&#x27;h37;
+  wire [31:0] immI = {{20{ins[31]}}, ins[31:20]}, immS = {{20{ins[31]}}, ins[31:25], ins[11:7]};
+  wire [31:0] immB = {{20{ins[31]}}, ins[7], ins[30:25], ins[11:8], 1&#x27;b0}, immJ = {{12{ins[31]}}, ins[19:12], ins[20], ins[30:21], 1&#x27;b0};
+  wire [31:0] a = (rs1 == 0) ? 32&#x27;d0 : x[rs1], r2 = (rs2 == 0) ? 32&#x27;d0 : x[rs2], b = isR ? r2 : isS ? immS : immI;
+  wire [31:0] sra = $signed(a) &gt;&gt;&gt; b[4:0];
+  wire lt = $signed(a) &lt; $signed(b), ltu = a &lt; b;
+  reg [31:0] y;
+  always @* begin
+    y = a + b;
+    if (isR | isI) case (f3)
+      3&#x27;d0: y = (isR &amp; ins[30]) ? a - b : a + b;   3&#x27;d1: y = a &lt;&lt; b[4:0];   3&#x27;d2: y = {31&#x27;d0, lt};   3&#x27;d3: y = {31&#x27;d0, ltu};
+      3&#x27;d4: y = a ^ b;   3&#x27;d5: y = ins[30] ? sra : a &gt;&gt; b[4:0];   3&#x27;d6: y = a | b;   3&#x27;d7: y = a &amp; b;
+    endcase
+  end
+  wire cond = f3[2] ? (f3[1] ? a &lt; r2 : $signed(a) &lt; $signed(r2)) : a == r2;
+  assign addr = y; assign wdata = r2; assign we = isS &amp; !rst; assign re = isL &amp; !rst;
+  wire [31:0] pc4 = pc + 4;
+  wire [31:0] next = (isB &amp; (cond ^ f3[0])) ? pc + immB : isJ ? pc + immJ : isJR ? {y[31:1], 1&#x27;b0} : pc4;
+  wire [31:0] res = isL ? rdata : (isJ | isJR) ? pc4 : isU ? {ins[31:12], 12&#x27;d0} : y;
+  always @(posedge clk) if (rst) pc &lt;= 0; else begin pc &lt;= next; if ((isR | isI | isL | isJ | isJR | isU) &amp; rd != 0) x[rd] &lt;= res; end
+endmodule
+
+module keyboard(input clk, input rst, input strobe, input [7:0] key, input take, output waiting, output [7:0] first);
+  reg [7:0] q [0:7]; reg [3:0] head, tail;                    // a queue for eight keys: the program may be busy
+  assign waiting = head != tail; assign first = q[head[2:0]];
+  always @(posedge clk)
+    if (rst) begin head &lt;= 0; tail &lt;= 0; end
+    else begin
+      if (strobe &amp; (tail - head) != 4&#x27;d8) begin q[tail[2:0]] &lt;= key; tail &lt;= tail + 4&#x27;d1; end
+      if (take &amp; waiting) head &lt;= head + 4&#x27;d1;
+    end
+endmodule
+
+module computer(input clk, input rst, input strobe, input [7:0] key);
+  wire [31:0] pc, addr, wdata; wire we, re, waiting; wire [7:0] first;
+  reg [31:0] rom [0:255]; reg [31:0] ram [0:1023]; reg [7:0] screen [0:127]; reg [31:0] timer;
+  // the address decoder: one comparison per device
+  wire sel_ram = addr[31:12] == 20&#x27;d0, sel_scr = addr[31:9] == 23&#x27;h8, sel_dev = addr[31:4] == 28&#x27;h200;
+  wire [31:0] rdata = sel_ram ? ram[addr[11:2]] : sel_scr ? {24&#x27;d0, screen[addr[8:2]]}
+                    : (sel_dev &amp; addr[3:2] == 2&#x27;d0) ? {31&#x27;d0, waiting} : (sel_dev &amp; addr[3:2] == 2&#x27;d1) ? {24&#x27;d0, first}
+                    : (sel_dev &amp; addr[3:2] == 2&#x27;d2) ? timer : 32&#x27;d0;
+  core cpu(clk, rst, pc, rom[pc[9:2]], addr, wdata, we, re, rdata);
+  keyboard kbd(clk, rst, strobe, key, re &amp; sel_dev &amp; addr[3:2] == 2&#x27;d1, waiting, first);
+  always @(posedge clk) begin
+    if (we &amp; sel_ram) ram[addr[11:2]] &lt;= wdata;
+    if (we &amp; sel_scr) screen[addr[8:2]] &lt;= wdata[7:0];
+    timer &lt;= rst ? 32&#x27;d0 : timer + 32&#x27;d1;
+  end
+INIT
+endmodule
+&quot;&quot;&quot;
+
+# ------------------------------------------------------------------ the program
+PROGRAM = &quot;&quot;&quot;
+        lui  x20, 2             # x20 = 0x2000: the devices
+        lui  x10, 1             # x10 = 0x1000: place of the cursor on the screen
+        addi x8, x0, 256        # welcome text in memory, ends with 0
+hello:  lw   x6, 0(x8)
+        beq  x6, x0, line
+        jal  x1, putc
+        addi x8, x8, 4
+        jal  x0, hello
+line:   jal  x1, newline
+        addi x12, x0, 0         # x12: sum so far
+        addi x13, x0, 0         # x13: number being typed
+key:    lw   x5, 0(x20)         # has a key been pressed?
+        beq  x5, x0, key
+        lw   x6, 4(x20)
+        jal  x1, putc           # show it
+        addi x7, x0, 43         # &#x27;+&#x27;
+        beq  x6, x7, plus
+        addi x7, x0, 61         # &#x27;=&#x27;
+        beq  x6, x7, equals
+        addi x6, x6, -48        # a digit: number = 10 number + digit
+        slli x7, x13, 3
+        slli x13, x13, 1
+        add  x13, x13, x7
+        add  x13, x13, x6
+        jal  x0, key
+plus:   add  x12, x12, x13
+        addi x13, x0, 0
+        jal  x0, key
+equals: add  x12, x12, x13
+        addi x8, x0, 320        # table 10000, 1000, 100, 10, 1, 0
+        addi x9, x0, 0          # has a digit been shown already?
+digit:  lw   x7, 0(x8)
+        beq  x7, x0, line
+        addi x6, x0, 48
+count:  blt  x12, x7, show      # how often does it fit? division by subtracting
+        sub  x12, x12, x7
+        addi x6, x6, 1
+        addi x9, x0, 1
+        jal  x0, count
+show:   addi x11, x0, 1
+        beq  x7, x11, print     # the last digit is always shown
+        beq  x9, x0, skip       # no zeros in front
+print:  jal  x1, putc
+skip:   addi x8, x8, 4
+        jal  x0, digit
+putc:   sw   x6, 0(x10)         # subroutine: character x6 at the cursor
+        addi x10, x10, 4
+        jalr x0, 0(x1)
+newline: andi x10, x10, -128    # subroutine: beginning of the next line
+        addi x10, x10, 128
+        jalr x0, 0(x1)
+&quot;&quot;&quot;
+R3 = {&quot;add&quot;: (0, 0), &quot;sub&quot;: (32, 0)}
+I3 = {&quot;addi&quot;: 0, &quot;andi&quot;: 7, &quot;slli&quot;: 1}
+B3 = {&quot;beq&quot;: 0, &quot;bne&quot;: 1, &quot;blt&quot;: 4, &quot;bge&quot;: 5}
+
+def assemble(text):
+    lines, labels = [], {}
+    for ln in text.splitlines():
+        ln = ln.split(&quot;#&quot;)[0].strip()
+        if &quot;:&quot; in ln:
+            name, ln = ln.split(&quot;:&quot;); labels[name] = 4 * len(lines); ln = ln.strip()
+        if ln: lines.append(ln)
+    out = []
+    for k, ln in enumerate(lines):
+        op, *a = re.split(r&quot;[\s,()]+&quot;, ln.rstrip(&quot;) &quot;))
+        r = lambda s: int(s[1:])
+        n = lambda s: labels[s] - 4 * k if s in labels else int(s, 0)
+        if op in R3: f7, f3 = R3[op]; w = f7 &lt;&lt; 25 | r(a[2]) &lt;&lt; 20 | r(a[1]) &lt;&lt; 15 | f3 &lt;&lt; 12 | r(a[0]) &lt;&lt; 7 | 0x33
+        elif op in I3: w = (n(a[2]) &amp; 0xFFF) &lt;&lt; 20 | r(a[1]) &lt;&lt; 15 | I3[op] &lt;&lt; 12 | r(a[0]) &lt;&lt; 7 | 0x13
+        elif op == &quot;lw&quot;: w = (n(a[1]) &amp; 0xFFF) &lt;&lt; 20 | r(a[2]) &lt;&lt; 15 | 2 &lt;&lt; 12 | r(a[0]) &lt;&lt; 7 | 0x03
+        elif op == &quot;sw&quot;: v = n(a[1]) &amp; 0xFFF; w = (v &gt;&gt; 5) &lt;&lt; 25 | r(a[0]) &lt;&lt; 20 | r(a[2]) &lt;&lt; 15 | 2 &lt;&lt; 12 | (v &amp; 31) &lt;&lt; 7 | 0x23
+        elif op in B3: v = n(a[2]); w = (v &gt;&gt; 12 &amp; 1) &lt;&lt; 31 | (v &gt;&gt; 5 &amp; 63) &lt;&lt; 25 | r(a[1]) &lt;&lt; 20 | r(a[0]) &lt;&lt; 15 | B3[op] &lt;&lt; 12 | (v &gt;&gt; 1 &amp; 15) &lt;&lt; 8 | (v &gt;&gt; 11 &amp; 1) &lt;&lt; 7 | 0x63
+        elif op == &quot;jal&quot;: v = n(a[1]); w = (v &gt;&gt; 20 &amp; 1) &lt;&lt; 31 | (v &gt;&gt; 1 &amp; 1023) &lt;&lt; 21 | (v &gt;&gt; 11 &amp; 1) &lt;&lt; 20 | (v &gt;&gt; 12 &amp; 255) &lt;&lt; 12 | r(a[0]) &lt;&lt; 7 | 0x6F
+        elif op == &quot;jalr&quot;: w = (n(a[1]) &amp; 0xFFF) &lt;&lt; 20 | r(a[2]) &lt;&lt; 15 | r(a[0]) &lt;&lt; 7 | 0x67
+        elif op == &quot;lui&quot;: w = n(a[1]) &lt;&lt; 12 | r(a[0]) &lt;&lt; 7 | 0x37
+        out.append(w)
+    return out, labels
+
+# ------------------------------------------------------------------ switch it on and type
+words, labels = assemble(PROGRAM)
+data = {64 + k: ord(c) for k, c in enumerate(&quot;READY&quot;)} | {69: 0} | {80 + k: v for k, v in enumerate((10000, 1000, 100, 10, 1, 0))}
+init = &quot;&quot;.join(f&quot;  initial rom[{k}] = 32&#x27;h{w:08x};\n&quot; for k, w in enumerate(words)) + &quot;&quot;.join(f&quot;  initial ram[{k}] = {v};\n&quot; for k, v in data.items())
+init += &quot;  integer q; initial for (q = 0; q &lt; 128; q = q + 1) screen[q] = 32;&quot;
+sim = Simulator(MACHINE.replace(&quot;INIT&quot;, init), top=&quot;computer&quot;, trace=False)
+sim[&quot;clk&quot;], sim[&quot;rst&quot;], sim[&quot;strobe&quot;], sim[&quot;key&quot;] = 0, 1, 0, 0
+sim.clock(&quot;clk&quot;, 3)
+sim[&quot;rst&quot;] = 0
+
+rng = random.Random(3)
+typed = &quot;12+34+5=999+1=40000+2027=&quot;
+clocks = waiting = 0
+def run(n):
+    global clocks, waiting
+    for _ in range(n):
+        waiting += sim[&quot;pc&quot;] in (labels[&quot;key&quot;], labels[&quot;key&quot;] + 4)
+        sim.clock(&quot;clk&quot;); clocks += 1
+run(80)
+for ch in typed:
+    sim[&quot;key&quot;], sim[&quot;strobe&quot;] = ord(ch), 1                  # the keyboard controller delivers a key
+    run(1)
+    sim[&quot;strobe&quot;] = 0
+    run(rng.choice([1, 2, 60, 150]) + (200 if ch == &quot;=&quot; else 0))
+run(300)
+
+s = &quot;&quot;.join(map(chr, sim[&quot;screen&quot;]))
+print(&quot;+&quot; + &quot;-&quot; * 32 + &quot;+&quot;)
+for k in range(4): print(&quot;|&quot; + s[32 * k:32 * k + 32] + &quot;|&quot;)
+print(&quot;+&quot; + &quot;-&quot; * 32 + &quot;+&quot;)
+print(f&quot;{len(words)} instructions of program, {clocks} clocks, {100 * waiting / clocks:.0f} % of them waiting for a key; timer shows {sim[&#x27;timer&#x27;]}&quot;)</textarea></div>
+<p><strong><code>sel_ram</code>, <code>sel_scr</code>, <code>sel_dev</code></strong>: the address decoder. The multiplexer <code>rdata</code> lets exactly one device answer.</p>
+<p><strong>The keyboard</strong> has a queue: reading the character takes it out (<code>take</code>). If the program is just busy with calculating, no key gets lost. In the test some keys follow each other within two clocks.</p>
+<p><strong>The program</strong> uses subroutines: <code>jal x1, putc</code> stores the return address in x1, <code>jalr x0, 0(x1)</code> jumps back. The number is built up digit by digit (·10 = ·8 + ·2), and taken apart again by subtracting powers of ten.</p>
+<p><strong>Waiting</strong>: the loop at <code>key</code> asks again and again. A better machine would sleep and be woken by an interrupt.</p>
+<p><strong>Reading the results.</strong> On the screen stands <code>12+34+5=51</code>. Behind it stand your gates, your processor, your instruction encoding, your address decoder, your keyboard queue, your program. <em>That's a computer, and you know every bit in it.</em> Module 33 has shown how to make a layout from Verilog, Module 34 how to make a chip from a layout, and Modules 38 to 44 what belongs around it.</p></div></details>
+<h2 id="fifty-sources-one-chapter"><a class="anchor" href="#fifty-sources-one-chapter">#</a>Fifty sources, one chapter</h2>
+<div class="mergebox"><div class="sc-h">What they agree on</div><p>Everything is an address, and everything waits for its turn.</p><div class="sc-h">What each source adds</div><ul class="mergelist"><li><a href="../book-map.html#book-harris"><b>Harris &amp; Harris</b></a> connects processor, memory and devices.<div class="chaps"><span class="chap">Ch. 8: Memory Systems <span class="muted">→ 45.3</span></span><span class="chap">Ch. 9: Embedded I/O Systems <span class="muted">→ 45.1, 45.2</span></span></div></li><li><a href="../book-map.html#book-patterson"><b>Patterson &amp; Hennessy</b></a> explains interrupts, virtual memory and input/output.<div class="chaps"></div></li><li><a href="../book-map.html#book-riscv"><b>RISC-V specification</b></a> defines the modes and exceptions of real systems.<div class="chaps"></div></li><li><a href="../book-map.html#book-mano"><b>Mano &amp; Ciletti</b></a> designs a complete small computer by hand.<div class="chaps"></div></li><li><a href="../book-map.html#book-horowitz"><b>Horowitz &amp; Hill</b></a> shows the buses of a real board.<div class="chaps"><span class="chap">Ch. 14: Computers, Controllers, and Data Links <span class="muted">→ 45.1</span></span></div></li><li><a href="../book-map.html#book-white"><b>White</b></a> tells how software wakes up on bare hardware.<div class="chaps"></div></li></ul><div class="sc-h">Where they differ</div><p>Some books build a computer from the top down, some from the transistor up. After forty-four modules from below you arrive at the top.</p><p class="small muted">"Ch. 3 → 5.1" means: the main topics of Chapter 3 of that source are taught in section 5.1 here.</p></div>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="45-whole-computer">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="44-input-output.html">← 44. Keyboard, Mouse, Display, Sound, Network</a><a class="next" href="46-gpu-graphics.html">46. A Complete GPU I: The Graphics Pipeline →</a></nav>
+</article><footer class="tenfoot"><details><summary><b>The fifty sources behind this course</b></summary><ol><li><a href="../book-map.html#book-horowitz">The Art of Electronics</a> <span class="muted">Paul Horowitz, Winfield Hill</span></li><li><a href="../book-map.html#book-sedra">Microelectronic Circuits</a> <span class="muted">Adel S. Sedra, Kenneth C. Smith</span></li><li><a href="../book-map.html#book-razavi">Design of Analog CMOS Integrated Circuits</a> <span class="muted">Behzad Razavi</span></li><li><a href="../book-map.html#book-razavimicro">Fundamentals of Microelectronics</a> <span class="muted">Behzad Razavi</span></li><li><a href="../book-map.html#book-razavirf">RF Microelectronics</a> <span class="muted">Behzad Razavi</span></li><li><a href="../book-map.html#book-gray">Analysis and Design of Analog Integrated Circuits</a> <span class="muted">Paul R. Gray, Paul J. Hurst, Stephen H. Lewis, Robert G. Meyer</span></li><li><a href="../book-map.html#book-allen">CMOS Analog Circuit Design</a> <span class="muted">Phillip E. Allen, Douglas R. Holberg</span></li><li><a href="../book-map.html#book-carusone">Analog Integrated Circuit Design</a> <span class="muted">Tony Chan Carusone, David A. Johns, Kenneth W. Martin</span></li><li><a href="../book-map.html#book-baker">CMOS: Circuit Design, Layout, and Simulation</a> <span class="muted">R. Jacob Baker</span></li><li><a href="../book-map.html#book-weste">CMOS VLSI Design</a> <span class="muted">Neil H. E. Weste, David Money Harris</span></li><li><a href="../book-map.html#book-rabaey">Digital Integrated Circuits</a> <span class="muted">Jan M. Rabaey, Anantha Chandrakasan, Borivoje Nikolić</span></li><li><a href="../book-map.html#book-meadconway">Introduction to VLSI Systems</a> <span class="muted">Carver Mead, Lynn Conway</span></li><li><a href="../book-map.html#book-sutherland">Logical Effort: Designing Fast CMOS Circuits</a> <span class="muted">Ivan Sutherland, Bob Sproull, David Harris</span></li><li><a href="../book-map.html#book-harris">Digital Design and Computer Architecture, RISC-V Edition</a> <span class="muted">Sarah L. Harris, David Harris</span></li><li><a href="../book-map.html#book-patterson">Computer Organization and Design, RISC-V Edition</a> <span class="muted">David A. Patterson, John L. Hennessy</span></li><li><a href="../book-map.html#book-riscv">The RISC-V Instruction Set Manual</a> <span class="muted">RISC-V International</span></li><li><a href="../book-map.html#book-mano">Digital Design</a> <span class="muted">M. Morris Mano, Michael D. Ciletti</span></li><li><a href="../book-map.html#book-palnitkar">Verilog HDL: A Guide to Digital Design and Synthesis</a> <span class="muted">Samir Palnitkar</span></li><li><a href="../book-map.html#book-parhami">Computer Arithmetic: Algorithms and Hardware Designs</a> <span class="muted">Behrooz Parhami</span></li><li><a href="../book-map.html#book-agarwal">Foundations of Analog and Digital Electronic Circuits</a> <span class="muted">Anant Agarwal, Jeffrey H. Lang</span></li><li><a href="../book-map.html#book-nilsson">Electric Circuits</a> <span class="muted">James W. Nilsson, Susan A. Riedel</span></li><li><a href="../book-map.html#book-alexander">Fundamentals of Electric Circuits</a> <span class="muted">Charles K. Alexander, Matthew N. O. Sadiku</span></li><li><a href="../book-map.html#book-kuphaldt">Lessons in Electric Circuits</a> <span class="muted">Tony R. Kuphaldt</span></li><li><a href="../book-map.html#book-scherz">Practical Electronics for Inventors</a> <span class="muted">Paul Scherz, Simon Monk</span></li><li><a href="../book-map.html#book-streetman">Solid State Electronic Devices</a> <span class="muted">Ben G. Streetman, Sanjay Kumar Banerjee</span></li><li><a href="../book-map.html#book-sze">Physics of Semiconductor Devices</a> <span class="muted">Simon M. Sze, Kwok K. Ng</span></li><li><a href="../book-map.html#book-neamen">Semiconductor Physics and Devices</a> <span class="muted">Donald A. Neamen</span></li><li><a href="../book-map.html#book-hu">Modern Semiconductor Devices for Integrated Circuits</a> <span class="muted">Chenming Calvin Hu</span></li><li><a href="../book-map.html#book-tsividis">Operation and Modeling of the MOS Transistor</a> <span class="muted">Yannis Tsividis, Colin McAndrew</span></li><li><a href="../book-map.html#book-nagel">SPICE2: A Computer Program to Simulate Semiconductor Circuits</a> <span class="muted">Laurence W. Nagel</span></li><li><a href="../book-map.html#book-najm">Circuit Simulation</a> <span class="muted">Farid N. Najm</span></li><li><a href="../book-map.html#book-erickson">Fundamentals of Power Electronics</a> <span class="muted">Robert W. Erickson, Dragan Maksimović</span></li><li><a href="../book-map.html#book-pelgrom">Analog-to-Digital Conversion</a> <span class="muted">Marcel J. M. Pelgrom</span></li><li><a href="../book-map.html#book-schreier">Understanding Delta-Sigma Data Converters</a> <span class="muted">Shanthi Pavan, Richard Schreier, Gabor C. Temes</span></li><li><a href="../book-map.html#book-carter">Op Amps for Everyone</a> <span class="muted">Bruce Carter, Ron Mancini</span></li><li><a href="../book-map.html#book-gardner">Phaselock Techniques</a> <span class="muted">Floyd M. Gardner</span></li><li><a href="../book-map.html#book-lee">The Design of CMOS Radio-Frequency Integrated Circuits</a> <span class="muted">Thomas H. Lee</span></li><li><a href="../book-map.html#book-pozar">Microwave Engineering</a> <span class="muted">David M. Pozar</span></li><li><a href="../book-map.html#book-demicheli">Synthesis and Optimization of Digital Circuits</a> <span class="muted">Giovanni De Micheli</span></li><li><a href="../book-map.html#book-kahng">VLSI Physical Design: From Graph Partitioning to Timing Closure</a> <span class="muted">Andrew B. Kahng, Jens Lienig, Igor L. Markov, Jin Hu</span></li><li><a href="../book-map.html#book-bhasker">Static Timing Analysis for Nanometer Designs</a> <span class="muted">J. Bhasker, Rakesh Chadha</span></li><li><a href="../book-map.html#book-bushnell">Essentials of Electronic Testing</a> <span class="muted">Michael L. Bushnell, Vishwani D. Agrawal</span></li><li><a href="../book-map.html#book-spear">SystemVerilog for Verification</a> <span class="muted">Chris Spear, Greg Tumbush</span></li><li><a href="../book-map.html#book-hastings">The Art of Analog Layout</a> <span class="muted">Alan Hastings</span></li><li><a href="../book-map.html#book-plummer">Silicon VLSI Technology</a> <span class="muted">James D. Plummer, Michael D. Deal, Peter B. Griffin</span></li><li><a href="../book-map.html#book-openroad">OpenROAD documentation</a> <span class="muted">The OpenROAD Project</span></li><li><a href="../book-map.html#book-bogatin">Signal and Power Integrity – Simplified</a> <span class="muted">Eric Bogatin</span></li><li><a href="../book-map.html#book-johnson">High-Speed Digital Design: A Handbook of Black Magic</a> <span class="muted">Howard Johnson, Martin Graham</span></li><li><a href="../book-map.html#book-ott">Electromagnetic Compatibility Engineering</a> <span class="muted">Henry W. Ott</span></li><li><a href="../book-map.html#book-white">Making Embedded Systems</a> <span class="muted">Elecia White</span></li></ol></details></footer></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js?v=d8f2dd5a60" defer></script>
+<script src="../assets/widgets.js?v=d8f2dd5a60" defer></script>
+<script src="../assets/livesim.js?v=d8f2dd5a60" defer></script>
+<script src="../assets/schematic.js?v=d8f2dd5a60" defer></script>
+<script src="../assets/studios.js?v=d8f2dd5a60" defer></script>
+<script src="../assets/computer.js?v=d8f2dd5a60" defer></script>
+<script src="../assets/app.js?v=d8f2dd5a60" defer></script>
+<script src="../assets/glossary.js?v=d8f2dd5a60" defer></script>
+<script src="../assets/booklayer.js?v=d8f2dd5a60" defer></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 ## Study plan
 
-The course takes about **270 hours**, from the first battery to a finished chip layout. Everything runs in the browser. You need no parts, no licence and no installation. (Building real circuits beside it is a good idea all the same: a breadboard, a multimeter and a 5 V supply are enough for the first half.)
+The course takes about **360 hours**, from the first battery to a finished chip layout and on to every circuit in a computer and a phone. Everything runs in the browser. You need no parts, no licence and no installation. (Building real circuits beside it is a good idea all the same: a breadboard, a multimeter and a 5 V supply are enough for the first half.)
 
 | Part | Modules | Level | Hours |
 |---|---|---|---|
@@ -10,8 +10,10 @@ The course takes about **270 hours**, from the first battery to a finished chip 
 | IV · Digital | 19–25 | Core | 55 h |
 | V · The Chip | 26–34 | Advanced | 65 h |
 | VI · Systems | 35–37 | Advanced | 22 h |
+| VII · Inside a Computer | 38–47 | Advanced | 76 h |
+| VIII · Inside a Mobile Phone | 48–49 | Advanced | 16 h |
 
-**Five ways through the course**
+**Seven ways through the course**
 
 | You want to | Read | Time |
 |---|---|---|
@@ -19,7 +21,9 @@ The course takes about **270 hours**, from the first battery to a finished chip 
 | design analog chips | 1–4, 6, 7, 9–16, 18, 26, 32 | 18 weeks at 1 h/day |
 | design digital chips | 1, 2, 4, 9, 19–31, 33, 34 | 20 weeks at 1 h/day |
 | see a chip being made this weekend | 19, 20, 24, 26, 33 and the [VLSI House](vlsi.html) | 2 days |
-| everything | 1–37 | 9 months at 1 h/day |
+| understand a computer down to the transistor | 1, 2, 4, 9, 17, 19–25, 38–45 and the [maps](computer.html) | 21 weeks at 1 h/day |
+| understand graphics chips and phones | 9, 17, 20–25, 36, 42, 46–49 and the [maps](computer.html) | 16 weeks at 1 h/day |
+| everything | 1–49 | 12 months at 1 h/day |
 
 **The four studios**
 
@@ -27,6 +31,8 @@ The course takes about **270 hours**, from the first battery to a finished chip 
 - [SPICE Studio](spice.html): netlists, sweeps, Bode diagrams, noise, tolerances.
 - [Verilog Studio](verilog.html): write hardware, simulate it, look at the waveforms.
 - [VLSI House](vlsi.html): Verilog in, chip layout out, with timing, power, design rules and a GDSII file.
+
+**The three maps**: [computer](computer.html), [graphics chip](computer.html?map=gpu), [phone](computer.html?map=phone). Click a part and see the circuits inside it.
 
 **The method that works**
 

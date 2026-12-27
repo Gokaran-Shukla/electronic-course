@@ -67,6 +67,19 @@ always @* begin next = q; ... end           // logic: only =, with a default fir
 if (out !== expected) $display("ERROR");    // !== also notices x
 ```
 
+## Inside a computer and a phone
+
+| Thing | Rule |
+|---|---|
+| Load line | $V=V_0-R_{LL}I$, about 0.5 mΩ |
+| Clocks per instruction | $CPI=1+\sum$ (frequency of a stall × its length) |
+| Mean memory time | hit time + miss rate × miss penalty |
+| DRAM read signal | $\Delta V=\dfrac{V_{DD}}{2}\cdot\dfrac{C_S}{C_S+C_{BL}}$ |
+| Roofline | speed = min(peak, bandwidth × operations per byte) |
+| Pixel in triangle | all three edge functions have the same sign |
+| Coupled resonant coils | $\eta=\dfrac{x}{(1+\sqrt{1+x})^2},\ x=k^2Q_1Q_2$ |
+| Light noise | $SNR=\sqrt N$ for $N$ photons |
+
 ## When something goes wrong
 
 | Symptom | Look at |

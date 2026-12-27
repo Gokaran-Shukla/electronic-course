@@ -531,6 +531,174 @@
    "solution": "class PI:\n    def __init__(self, kp, ki, dt, lo, hi):\n        self.kp, self.ki, self.dt, self.lo, self.hi, self.i = kp, ki, dt, lo, hi, 0.0\n    def step(self, e):\n        new = self.i + self.ki * e * self.dt\n        u = self.kp * e + new\n        if self.lo <= u <= self.hi or (u > self.hi and e < 0) or (u < self.lo and e > 0):\n            self.i = new\n        return min(max(self.kp * e + self.i, self.lo), self.hi)",
    "starter": "class PI:\n    def __init__(self, kp, ki, dt, lo, hi):\n        self.kp, self.ki, self.dt, self.lo, self.hi, self.i = kp, ki, dt, lo, hi, 0.0\n    def step(self, e):\n        self.i += self.ki * e * self.dt\n        return min(max(self.kp * e + self.i, self.lo), self.hi)",
    "tests": "def heat(c, target=60.0, n=6000):\n    T, top = 20.0, 0.0\n    for _ in range(n):\n        T += (c.step(target - T) * 50 - (T - 20)) / 100 * 0.5      # at full power 50 degrees warmer in the end\n        top = max(top, T)\n    return T, top\nT, top = heat(PI(0.1, 0.002, 0.5, 0, 1))\ncheck_close(T, 60.0, \"the target is reached exactly\", tol=0.05)\ncheck(top < 62.5, f\"overshoot small: {top:.1f} \u00b0C\")\nclass Naive(PI):\n    def step(self, e):\n        self.i += self.ki * e * self.dt\n        return min(max(self.kp * e + self.i, self.lo), self.hi)\ncheck(heat(Naive(0.1, 0.002, 0.5, 0, 1))[1] > top + 1, \"without the limit it overshoots more\")"
+  },
+  {
+   "id": "38-motherboard-ex1",
+   "title": "Ripple of N phases",
+   "solution": "import numpy as np\n\ndef ripple(N, D, Vin, L, f):\n    x = np.arange(3600) / 3600\n    top = Vin * D * (1 - D) / (L * f)                       # ripple of one phase\n    def one(shift):\n        p = (x - shift) % 1.0\n        return np.where(p < D, p / D, (1 - p) / (1 - D)) * top\n    s = sum(one(k / N) for k in range(N))\n    return float(np.ptp(s))",
+   "starter": "import numpy as np\n\ndef ripple(N, D, Vin, L, f):\n    return N * Vin * D * (1 - D) / (L * f)",
+   "tests": "one = ripple(1, 0.1, 12, 200e-9, 500e3)\ncheck_close(one, 10.8, \"one phase: 10.8 A\", tol=0.02)\ncheck(ripple(2, 0.5, 12, 200e-9, 500e3) < 0.02 * ripple(1, 0.5, 12, 200e-9, 500e3), \"two phases at half the voltage: complete cancellation\")\ncheck(ripple(12, 1 / 12, 12, 200e-9, 500e3) < 0.1, \"twelve phases at 12 V to 1 V: likewise\")\ncheck(ripple(8, 0.1, 12, 200e-9, 500e3) < one / 4, \"eight phases: far less than one, although eight currents are added\")"
+  },
+  {
+   "id": "38-motherboard-ex2",
+   "title": "How long does the reset last?",
+   "solution": "import math\n\ndef reset_time(R, C, V, Vth):\n    return R * C * math.log(V / (V - Vth))\n\ndef survives(dip_ms, R, C, V, Vlow):\n    return V * math.exp(-dip_ms * 1e-3 / (R * C)) < Vlow",
+   "starter": "import math\n\ndef reset_time(R, C, V, Vth):\n    return R * C\n\ndef survives(dip_ms, R, C, V, Vlow):\n    return True",
+   "tests": "check_close(reset_time(100e3, 1e-6, 3.3, 2.0) * 1000, 93.2, \"100 k\u03a9 and 1 \u00b5F: 93 ms\", tol=0.1)\ncheck(survives(200, 100e3, 1e-6, 3.3, 1.0), \"a long failure triggers the reset\")\ncheck(not survives(20, 100e3, 1e-6, 3.3, 1.0), \"a dip of 20 ms doesn't: the chip may have forgotten half, and nobody resets it\")"
+  },
+  {
+   "id": "39-cpu-circuits-ex1",
+   "title": "The forwarding unit",
+   "solution": "def forward(rs, mem, wb, regs):\n    if rs == 0:\n        return 0\n    if mem[0] and mem[1] == rs:\n        return \"stall\" if mem[3] else mem[2]\n    if wb[0] and wb[1] == rs:\n        return wb[2]\n    return regs[rs]",
+   "starter": "def forward(rs, mem, wb, regs):\n    if wb[0] and wb[1] == rs:\n        return wb[2]\n    if mem[0] and mem[1] == rs:\n        return mem[2]\n    return regs[rs]",
+   "tests": "R = [0, 10, 20, 30]\nno = (False, 0, 0, False)\ncheck(forward(2, no, no, R) == 20, \"from the register file\")\ncheck(forward(2, (True, 2, 77, False), no, R) == 77, \"from the stage before\")\ncheck(forward(2, (True, 2, 77, False), (True, 2, 55, False), R) == 77, \"both write x2: the younger one counts\")\ncheck(forward(2, (True, 2, None, True), (True, 2, 55, False), R) == \"stall\", \"a load: wait, don't take the older value\")\ncheck(forward(0, (True, 0, 99, False), no, R) == 0, \"x0 is always zero\")"
+  },
+  {
+   "id": "39-cpu-circuits-ex2",
+   "title": "A cache with LRU",
+   "solution": "class Cache:\n    def __init__(self, size, line, ways):\n        self.line, self.ways, self.sets = line, ways, size // line // ways\n        self.data = [[] for _ in range(self.sets)]          # each set: list of lines, the most recently used one last\n    def access(self, addr):\n        n = addr // self.line\n        s = self.data[n % self.sets]\n        hit = n in s\n        if hit:\n            s.remove(n)\n        elif len(s) == self.ways:\n            s.pop(0)\n        s.append(n)\n        return hit",
+   "starter": "class Cache:\n    def __init__(self, size, line, ways):\n        self.line, self.sets = line, size // line\n        self.data = {}\n    def access(self, addr):\n        n = addr // self.line\n        s = n % self.sets\n        hit = self.data.get(s) == n\n        self.data[s] = n\n        return hit",
+   "tests": "c = Cache(1024, 64, 2)\ncheck([c.access(a) for a in (0, 32, 64, 0)] == [False, True, False, True], \"neighbours share a line\")\nc = Cache(1024, 64, 2)\nseq = [0, 512, 0, 1024, 0, 512]\ncheck([c.access(a) for a in seq] == [False, False, True, False, True, False], \"three lines fight for two places: the oldest one goes\")\ndef rate(ways, n):\n    c = Cache(32768, 64, ways)\n    a = [r * 4096 + k * 64 for _ in range(4) for k in range(8) for r in range(n)]\n    return sum(c.access(x) for x in a) / len(a)\ncheck(rate(8, 8) == 0.75 and rate(8, 9) == 0, \"steps of 4096 bytes: eight lines fit into eight ways, with nine there is not a single hit\")"
+  },
+  {
+   "id": "40-main-memory-ex1",
+   "title": "Which case?",
+   "solution": "def latency(orders, tRCD=14, tCL=14, tRP=14):\n    open_row, out = {}, []\n    for bank, row in orders:\n        if bank not in open_row:\n            out.append(tRCD + tCL)\n        elif open_row[bank] == row:\n            out.append(tCL)\n        else:\n            out.append(tRP + tRCD + tCL)\n        open_row[bank] = row\n    return out",
+   "starter": "def latency(orders, tRCD=14, tCL=14, tRP=14):\n    return [tRP + tRCD + tCL for _ in orders]",
+   "tests": "check(latency([(0, 5), (0, 5), (0, 6)]) == [28, 14, 42], \"empty, hit, conflict\")\ncheck(latency([(0, 5), (1, 6), (0, 5), (1, 6)]) == [28, 28, 14, 14], \"two banks keep their rows open\")\nseq = [(k // 128 % 16, k // 2048) for k in range(4096)]\nimport random\nrandom.seed(0)\nrnd = [(random.randrange(16), random.randrange(65536)) for _ in range(4096)]\na, b = sum(latency(seq)) / 4096, sum(latency(rnd)) / 4096\ncheck(a < 14.5 and b > 41, f\"in sequence {a:.1f} ns, at random {b:.1f} ns on average\")"
+  },
+  {
+   "id": "40-main-memory-ex2",
+   "title": "Read training",
+   "solution": "def train(ok, step):\n    best, start = None, None\n    for k, v in enumerate(list(ok) + [False]):\n        if v and start is None:\n            start = k\n        elif not v and start is not None:\n            if best is None or k - start > best[1] - best[0] + 1:\n                best = (start, k - 1)\n            start = None\n    return None if best is None else (best[0] + best[1]) / 2 * step",
+   "starter": "def train(ok, step):\n    good = [k for k, v in enumerate(ok) if v]\n    return good[0] * step if good else None",
+   "tests": "check(train([0, 0, 1, 1, 1, 1, 1, 0, 0], 10) == 40, \"the middle of the window\")\ncheck(train([1, 0, 0, 1, 1, 1, 0], 10) == 40, \"a random hit at the edge doesn't count\")\ncheck(train([0] * 5, 10) is None, \"nothing works: a broken line\")\ncheck(train([1, 1, 1], 5) == 5, \"everything works\")"
+  },
+  {
+   "id": "41-links-ex1",
+   "title": "Early or late?",
+   "solution": "def vote(a, t, b):\n    if a == b:\n        return 0\n    return 1 if t == b else -1\n\ndef lock(phase_error, steps):\n    for _ in range(steps):\n        a, b = 0, 1\n        t = b if phase_error > 0 else a\n        phase_error -= 0.01 * vote(a, t, b)\n    return phase_error",
+   "starter": "def vote(a, t, b):\n    return 1 if t == b else -1\n\ndef lock(phase_error, steps):\n    return phase_error",
+   "tests": "check([vote(0, 0, 1), vote(0, 1, 1), vote(1, 1, 0), vote(1, 0, 0)] == [-1, 1, -1, 1], \"both kinds of edges\")\ncheck(vote(1, 1, 1) == 0 and vote(0, 0, 0) == 0, \"without an edge there's nothing to learn\")\ncheck(abs(lock(0.3, 100)) <= 0.011 and abs(lock(-0.4, 100)) <= 0.011, \"it locks from both sides, and then jumps back and forth by one step\")"
+  },
+  {
+   "id": "41-links-ex2",
+   "title": "Scrambler",
+   "solution": "def scramble(bits, state=(1, 1, 1, 1, 1, 1, 1)):\n    s, out = list(state), []\n    for b in bits:\n        k = s[6] ^ s[3]\n        out.append(b ^ k)\n        s = [k] + s[:-1]\n    return out",
+   "starter": "def scramble(bits, state=(1, 1, 1, 1, 1, 1, 1)):\n    return [b ^ 1 for b in bits]",
+   "tests": "z = scramble([0] * 1000)\nrun = max(len(r) for r in \"\".join(map(str, z)).replace(\"1\", \"1 \").replace(\"0\", \"0\").split())\nlongest = max(len(x) for v in \"01\" for x in \"\".join(map(str, z)).split(\"1\" if v == \"0\" else \"0\"))\ncheck(longest == 7 and abs(sum(z) - 500) < 20, \"a thousand zeros become a lively pattern, with at most 7 equal bits in a row\")\nimport random\nrandom.seed(1)\nd = [random.randint(0, 1) for _ in range(500)]\ncheck(scramble(scramble(d)) == d, \"applied twice: the original\")\ncheck(scramble([0] * 127) == scramble([0] * 254)[127:], \"the sequence repeats after 127 bits\")"
+  },
+  {
+   "id": "42-gpu-ai-ex1",
+   "title": "Masks",
+   "solution": "import numpy as np\n\ndef simd_if(x, cond, then, other):\n    m = cond(x)\n    r, n = np.zeros(len(x)), 0\n    if m.any():\n        r = np.where(m, then(x), r)\n        n += 1\n    if not m.all():\n        r = np.where(m, r, other(x))\n        n += 1\n    return r, n",
+   "starter": "import numpy as np\n\ndef simd_if(x, cond, then, other):\n    r = np.where(cond(x), then(x), other(x))\n    return r, 2",
+   "tests": "import numpy as np\nx = np.array([1.0, -2.0, 3.0, -4.0])\nr, n = simd_if(x, lambda v: v > 0, lambda v: v * 10, lambda v: -v)\ncheck_close(r, [10, 2, 30, 4], \"both branches\"); check(n == 2, \"both cost time\")\nr, n = simd_if(np.abs(x), lambda v: v > 0, lambda v: v * 10, lambda v: -v)\ncheck_close(r, [10, 20, 30, 40], \"all agree\"); check(n == 1, \"then only one branch runs\")\nr, n = simd_if(-np.abs(x), lambda v: v > 0, lambda v: v * 10, lambda v: -v)\ncheck(n == 1 and r[0] == 1.0, \"likewise if nobody wants the first one\")"
+  },
+  {
+   "id": "42-gpu-ai-ex2",
+   "title": "When do they meet?",
+   "solution": "def meet(i, j, k):\n    return i + k + j, j + k + i\n\ndef clocks(n):\n    return meet(n - 1, n - 1, n - 1)[0] + 1\n\ndef use(n, m):\n    return m * n ** 3 / (n * n * (clocks(n) + (m - 1) * n))",
+   "starter": "def meet(i, j, k):\n    return i + k, j + k\n\ndef clocks(n):\n    return n * n\n\ndef use(n, m):\n    return 1.0",
+   "tests": "check(all(len(set(meet(i, j, k))) == 1 for i in range(5) for j in range(5) for k in range(5)), \"they always meet at the same time\")\ncheck(clocks(2) == 4 and clocks(256) == 766, \"3n \u2212 2 clocks\")\ncheck_close(use(4, 1), 0.4, \"a single small matrix: 40 % busy\")\ncheck(use(256, 100) > 0.97, \"in a steady stream practically all the time\")"
+  },
+  {
+   "id": "43-storage-ex1",
+   "title": "Levels and errors",
+   "solution": "import math\n\ndef raw_errors(b, sigma):\n    n = 2 ** b\n    d = 6 / (n - 1)                                         # distance of the levels\n    q = 0.5 * math.erfc(d / 2 / sigma / math.sqrt(2))       # beyond the middle, on one side\n    return q * (2 * n - 2) / n",
+   "starter": "import math\n\ndef raw_errors(b, sigma):\n    d = 6 / 2 ** b\n    return math.erfc(d / sigma)",
+   "tests": "check_close(raw_errors(1, 1.0), 0.00135, \"one bit: 3 V on each side\", tol=2e-5)\ncheck(raw_errors(1, 0.15) < 1e-50, \"practically never\")\ncheck_close(raw_errors(3, 0.15), 3.74e-3, \"three bits: 0.4 % wrong\", tol=2e-4)\ncheck(raw_errors(4, 0.15) > 0.15, \"four bits with the same scatter: useless, one must program much more carefully\")"
+  },
+  {
+   "id": "43-storage-ex2",
+   "title": "How long does it take?",
+   "solution": "def disk_time(kB, rpm, seek_ms, MBps):\n    half = 60000 / rpm / 2\n    return seek_ms + half + kB / 1000 / MBps * 1000\n\ndef iops(t_ms, parallel=1):\n    return parallel * 1000 / t_ms\n\ndef tmr_signal(R, tmr, I):\n    return I * R * tmr",
+   "starter": "def disk_time(kB, rpm, seek_ms, MBps):\n    return seek_ms + kB / MBps\n\ndef iops(t_ms, parallel=1):\n    return 1 / t_ms\n\ndef tmr_signal(R, tmr, I):\n    return R * I",
+   "tests": "t = disk_time(4, 7200, 8.5, 250)\ncheck_close(t, 12.68, \"4 kB from a hard disk: 12.7 ms\", tol=0.01)\ncheck_close(iops(t), 78.9, \"79 per second\", tol=0.1)\ncheck_close(iops(0.07, 64) / iops(t), 11594, \"an SSD with 64 chips working at the same time: ten thousand times more\", tol=30)\ncheck_close(disk_time(1e6, 7200, 8.5, 250), 4012.7, \"but 1 GB in one piece takes only 4 s\", tol=1)\ncheck_close(tmr_signal(500, 0.3, 1e-4) * 1000, 15, \"a read head: 15 mV\")"
+  },
+  {
+   "id": "44-input-output-ex1",
+   "title": "Scan the matrix",
+   "solution": "def scan(pressed, rows, cols, diodes=False):\n    seen = set()\n    for r in range(rows):\n        low_r, low_c = {r}, set()\n        while True:\n            c_new = {c for a, c in pressed if a in low_r} - low_c\n            low_c |= c_new\n            r_new = set() if diodes else {a for a, c in pressed if c in low_c} - low_r\n            low_r |= r_new\n            if not c_new and not r_new:\n                break\n        seen |= {(r, c) for c in low_c}\n    return seen",
+   "starter": "def scan(pressed, rows, cols, diodes=False):\n    return set(pressed)",
+   "tests": "three = {(0, 0), (0, 1), (1, 0)}\ncheck(scan({(2, 3)}, 4, 4) == {(2, 3)}, \"one key\")\ncheck(scan({(0, 0), (1, 1)}, 4, 4) == {(0, 0), (1, 1)}, \"two keys are never a problem\")\ncheck(scan(three, 4, 4) == three | {(1, 1)}, \"three corners: the ghost appears at the fourth\")\ncheck(scan(three, 4, 4, diodes=True) == three, \"diodes drive it away\")"
+  },
+  {
+   "id": "44-input-output-ex2",
+   "title": "Where's the beam?",
+   "solution": "def vga(n):\n    x, y = n % 800, n // 800 % 525\n    h = 0 if 656 <= x < 752 else 1\n    v = 0 if 490 <= y < 492 else 1\n    return x, y, x < 640 and y < 480, h, v",
+   "starter": "def vga(n):\n    x, y = n % 640, n // 640\n    return x, y, True, 1, 1",
+   "tests": "check(vga(0) == (0, 0, True, 1, 1), \"top left\")\ncheck(vga(700) == (700, 0, False, 0, 1), \"during the horizontal sync\")\ncheck(vga(800 * 490 + 5)[4] == 0 and vga(800 * 492)[4] == 1, \"vertical sync: two lines\")\ncheck(sum(vga(n)[2] for n in range(800 * 525)) == 640 * 480, \"307 200 visible pixels per picture\")\ncheck(vga(800 * 525) == vga(0), \"and again from the top\")"
+  },
+  {
+   "id": "45-whole-computer-ex1",
+   "title": "The address decoder",
+   "solution": "def decode(addr):\n    word = addr >> 2\n    if addr >> 12 == 0:\n        return \"ram\", word & 1023\n    if addr >> 9 == 0x1000 >> 9:\n        return \"screen\", word & 127\n    return {0x2000 >> 2: \"kbd_status\", 0x2004 >> 2: \"kbd_data\", 0x2008 >> 2: \"timer\"}.get(word, \"none\"), 0",
+   "starter": "def decode(addr):\n    if addr < 0x1000:\n        return \"ram\", addr\n    if addr < 0x2000:\n        return \"screen\", addr\n    return \"none\", 0",
+   "tests": "check(decode(0x10) == (\"ram\", 4) and decode(0xFFC) == (\"ram\", 1023), \"memory\")\ncheck(decode(0x1000) == (\"screen\", 0) and decode(0x1080) == (\"screen\", 32) and decode(0x11FF) == (\"screen\", 127), \"screen: 4 lines of 32\")\ncheck([decode(a)[0] for a in (0x2000, 0x2004, 0x2008, 0x200C, 0x1200)] == [\"kbd_status\", \"kbd_data\", \"timer\", \"none\", \"none\"], \"devices and gaps\")"
+  },
+  {
+   "id": "45-whole-computer-ex2",
+   "title": "Translate an address",
+   "solution": "def translate(addr, write, table):\n    vpage, offset = addr >> 12, addr & 4095\n    if vpage not in table:\n        return \"page fault\"\n    page, writable = table[vpage]\n    if write and not writable:\n        return \"protection fault\"\n    return page << 12 | offset",
+   "starter": "def translate(addr, write, table):\n    page, writable = table[addr // 4096]\n    return page + addr % 4096",
+   "tests": "A = {0: (7, False), 1: (3, True)}\nB = {0: (7, False), 1: (9, True)}\ncheck(translate(0x0010, False, A) == 0x7010, \"program code\")\ncheck(translate(0x1234, True, A) == 0x3234 and translate(0x1234, True, B) == 0x9234, \"same address, different programs, different places\")\ncheck(translate(0x0010, False, B) == 0x7010, \"the common program code exists only once\")\ncheck(translate(0x0010, True, A) == \"protection fault\" and translate(0x5000, False, A) == \"page fault\", \"the two alarms\")"
+  },
+  {
+   "id": "46-gpu-graphics-ex1",
+   "title": "Edge functions",
+   "solution": "def inside(tri, x, y):\n    for k in range(3):\n        (x0, y0), (x1, y1) = tri[k], tri[(k + 1) % 3]\n        dx, dy = x1 - x0, y1 - y0\n        e = (x - x0) * dy - (y - y0) * dx\n        owner = dy > 0 or (dy == 0 and dx < 0)\n        if e < 0 or (e == 0 and not owner):\n            return False\n    return True\n\ndef cover(tri, w, h):\n    return {(x, y) for x in range(w) for y in range(h) if inside(tri, x, y)}",
+   "starter": "def inside(tri, x, y):\n    for k in range(3):\n        (x0, y0), (x1, y1) = tri[k], tri[(k + 1) % 3]\n        if (x - x0) * (y1 - y0) - (y - y0) * (x1 - x0) < 0:\n            return False\n    return True\n\ndef cover(tri, w, h):\n    return {(x, y) for x in range(w) for y in range(h) if inside(tri, x, y)}",
+   "tests": "def turn(t):\n    (ax, ay), (bx, by), (cx, cy) = t\n    return t if (cx - ax) * (by - ay) - (cy - ay) * (bx - ax) > 0 else [t[0], t[2], t[1]]\nA, B, C, D = (0, 0), (10, 0), (10, 10), (0, 10)\none, two = cover(turn([A, B, C]), 12, 12), cover(turn([A, C, D]), 12, 12)\ncheck(len(one & two) == 0, \"no pixel twice on the common edge\")\ncheck(len(one | two) == 100, \"and no gap: the square has exactly 100 pixels\")\nimport random\nrandom.seed(3)\nok = True\nfor _ in range(60):\n    p, q, r, s = [(random.randrange(16), random.randrange(16)) for _ in range(4)]\n    area = lambda a, b, c: (c[0] - a[0]) * (b[1] - a[1]) - (c[1] - a[1]) * (b[0] - a[0])\n    if area(p, q, r) * area(p, q, s) < 0:                  # r and s lie on opposite sides of the edge p-q\n        ok &= not (cover(turn([p, q, r]), 16, 16) & cover(turn([p, q, s]), 16, 16))\ncheck(ok, \"random neighbours never overlap\")"
+  },
+  {
+   "id": "46-gpu-graphics-ex2",
+   "title": "Texture filter",
+   "solution": "from math import floor\n\ndef bilinear(tex, u, v):\n    h, w = len(tex), len(tex[0])\n    u, v = u - 0.5, v - 0.5\n    i, j = floor(u), floor(v)\n    a, b = u - i, v - j\n    get = lambda x, y: tex[min(max(y, 0), h - 1)][min(max(x, 0), w - 1)]\n    top = (1 - a) * get(i, j) + a * get(i + 1, j)\n    low = (1 - a) * get(i, j + 1) + a * get(i + 1, j + 1)\n    return (1 - b) * top + b * low",
+   "starter": "def bilinear(tex, u, v):\n    return tex[int(v)][int(u)]",
+   "tests": "T = [[0, 10], [20, 30]]\ncheck(bilinear(T, 0.5, 0.5) == 0 and bilinear(T, 1.5, 1.5) == 30, \"at the centres: the values themselves\")\ncheck_close(bilinear(T, 1.0, 1.0), 15, \"in the middle: the mean of all four\")\ncheck_close(bilinear(T, 1.0, 0.5), 5, \"between two\")\ncheck_close([bilinear(T, 0.0, 0.0), bilinear(T, 2.0, 2.0)], [0, 30], \"at the edge\")"
+  },
+  {
+   "id": "47-gpu-compute-ex1",
+   "title": "Bank conflicts",
+   "solution": "from collections import Counter\n\ndef clocks(ops, w):\n    c = Counter((r + w) % 4 for r in set(ops))\n    return max(c.values(), default=1)\n\ndef average(prog, warps):\n    return sum(clocks(o, w) for o in prog for w in range(warps)) / len(prog) / warps",
+   "starter": "def clocks(ops, w):\n    return len(ops)\n\ndef average(prog, warps):\n    return sum(clocks(o, 0) for o in prog) / len(prog)",
+   "tests": "check(clocks([0, 1, 2], 0) == 1, \"three banks at the same time\")\ncheck(clocks([0, 4, 8], 0) == 3, \"all in one bank\")\ncheck(clocks([5, 5], 1) == 1, \"the same register is read only once\")\ncheck(average([[0, 4, 1], [2, 3, 7], [1, 2, 3]], 4) == 5 / 3, \"a program with two conflicts\")\ncheck(average([[0, 5, 2], [2, 3, 8], [1, 2, 3]], 4) == 1, \"the compiler renumbers the registers: no conflicts left\")"
+  },
+  {
+   "id": "47-gpu-compute-ex2",
+   "title": "Where's the limit?",
+   "solution": "def attainable(peak, bandwidth, ops_per_byte):\n    return min(peak, bandwidth * ops_per_byte)\n\ndef best_clock(limit_W, leak_W, C, f_max, V_of_f):\n    good = [f for f in range(500, f_max + 1, 50) if leak_W + C * V_of_f(f) ** 2 * f <= limit_W]\n    return max(good, default=None)",
+   "starter": "def attainable(peak, bandwidth, ops_per_byte):\n    return peak\n\ndef best_clock(limit_W, leak_W, C, f_max, V_of_f):\n    return f_max",
+   "tests": "check(attainable(60, 3, 0.25) == 0.75, \"adding two vectors: a hundredth of the peak, the memory limits\")\ncheck(attainable(60, 3, 100) == 60, \"large matrix products: the full speed\")\nV = lambda f: max(0.7, 0.7 + (f - 1500) / 1000 * 0.35)\ncheck(best_clock(450, 60, 0.2, 3000, V) == 2150, \"at 450 W\")\ncheck(best_clock(300, 60, 0.2, 3000, V) == 1800, \"a third less power: only a sixth less speed\")"
+  },
+  {
+   "id": "48-phone-power-ex1",
+   "title": "Constant current, constant voltage",
+   "solution": "def charge(I, Vmax, Iend, R, Q, dt=1.0):\n    s, t, cc = 0.0, 0.0, 0.0\n    while True:\n        u0 = 3.4 + 0.9 * s\n        i = min(I, (Vmax - u0) / R)\n        if i < Iend:\n            break\n        cc += dt * (i == I)\n        s += i * dt / 3600 / Q\n        t += dt\n    return t / 60, s, cc / t",
+   "starter": "def charge(I, Vmax, Iend, R, Q, dt=1.0):\n    t = Q / I * 60\n    return t, 1.0, 1.0",
+   "tests": "t, s, cc = charge(2.5, 4.3, 0.25, 0.08, 5.0)\ncheck_close([t, s], [154.7, 0.978], \"5 Ah at 2.5 A: two hours at constant current would be enough, but the end takes time\", tol=0.5)\nt2, s2, cc2 = charge(10, 4.3, 0.25, 0.08, 5.0)\ncheck(t2 > t / 3 and cc2 < 0.2, f\"four times the current: {t2:.0f} min, not a quarter, since the constant-voltage phase begins early\")\ncheck(charge(10, 4.3, 0.25, 0.02, 5.0)[0] < 0.75 * t2, \"a cell with a quarter of the resistance charges much faster\")"
+  },
+  {
+   "id": "48-phone-power-ex2",
+   "title": "Link efficiency",
+   "solution": "from math import sqrt, prod\n\ndef best_eta(k, Q1, Q2):\n    x = k * k * Q1 * Q2\n    return x / (1 + sqrt(1 + x)) ** 2\n\ndef heat(P_out, etas):\n    return P_out / prod(etas) - P_out",
+   "starter": "def best_eta(k, Q1, Q2):\n    return k\n\ndef heat(P_out, etas):\n    return sum(P_out * (1 - e) for e in etas)",
+   "tests": "check_close(best_eta(0.5, 100, 40), 0.9387, \"well aligned: 94 %\", tol=1e-3)\ncheck_close(best_eta(0.1, 100, 40), 0.7299, \"2 cm beside it: 73 %\", tol=1e-3)\ncheck_close(heat(15, [0.98]), 0.306, \"by cable with a charge pump: 0.3 W of heat\", tol=1e-3)\ncheck_close(heat(15, [0.9, 0.92, 0.95]), 4.07, \"wireless with transmitter, coils and rectifier: 4 W\", tol=0.01)"
+  },
+  {
+   "id": "49-phone-radio-ex1",
+   "title": "Position from distances",
+   "solution": "import numpy as np\n\ndef locate(sats, rho):\n    sats, rho = np.asarray(sats, float), np.asarray(rho, float)\n    x = np.zeros(3)\n    for _ in range(10):\n        d = x[:2] - sats\n        r = np.sqrt((d ** 2).sum(1))\n        J = np.column_stack([d / r[:, None], np.ones(len(r))])\n        x = x + np.linalg.lstsq(J, rho - (r + x[2]), rcond=None)[0]\n    return tuple(x)",
+   "starter": "import numpy as np\n\ndef locate(sats, rho):\n    w = 1 / np.asarray(rho)\n    p = (np.asarray(sats) * w[:, None]).sum(0) / w.sum()\n    return p[0], p[1], 0.0",
+   "tests": "import numpy as np\nS = [(-15, 20), (0, 26), (12, 22), (22, 9)]\ntrue = np.array([1.5, -0.7])\nd = [np.hypot(*(true - s)) + 0.9 for s in np.array(S, float)]\ncheck_close(locate(S, d), [1.5, -0.7, 0.9], \"position and clock error\", tol=1e-6)\nrng = np.random.default_rng(0)\nerr = lambda S: np.std([locate(S, [np.hypot(*(true - s)) + 0.9 + rng.normal(0, 1e-3) for s in np.array(S, float)])[:2] for _ in range(200)], axis=0).max()\nnear = [(10, 24), (11, 23.6), (12, 23), (13, 22.4)]\ncheck(err(near) > 5 * err(S), f\"{err(near) / err(S):.0f} times: satellites close together in the sky: the same measuring errors give a far worse position\")"
+  },
+  {
+   "id": "49-phone-radio-ex2",
+   "title": "Demosaicing",
+   "solution": "import math\n\ndef green(raw, x, y):\n    if (x + y) % 2 == 1:\n        return raw[y][x]\n    n = [raw[b][a] for a, b in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)) if 0 <= b < len(raw) and 0 <= a < len(raw[0])]\n    return sum(n) / len(n)\n\ndef snr_db(photons, frames=1):\n    total = photons * frames\n    return 20 * math.log10(total / math.sqrt(total))",
+   "starter": "import math\n\ndef green(raw, x, y):\n    return raw[y][x]\n\ndef snr_db(photons, frames=1):\n    return 20 * math.log10(photons * frames)",
+   "tests": "R = [[90, 10, 92, 12], [14, 50, 16, 52], [94, 18, 96, 20]]\ncheck(green(R, 1, 0) == 10, \"a green pixel\")\ncheck(green(R, 1, 1) == (10 + 18 + 14 + 16) / 4, \"at a blue pixel: the mean of four\")\ncheck(green(R, 0, 0) == (10 + 14) / 2, \"in the corner\")\ncheck_close(snr_db(100), 20, \"100 photons: 20 dB\")\ncheck_close(snr_db(10, 10), snr_db(100), \"ten dark pictures are as good as one with ten times the light\", tol=1e-9)"
   }
  ],
  "challenges": []

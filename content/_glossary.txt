@@ -258,3 +258,78 @@ interrupt :: An event that interrupts the running program.
 PWM :: A pulse whose width carries the value.
 PID controller :: A controller with a proportional, an integral and a derivative part.
 anti-windup :: Stopping the integral while the output is at its limit.
+VRM :: The converters beside a processor that make about one volt at up to hundreds of amperes.
+phase :: One of several converters that work one after the other on the same output.
+load line :: A small, intended drop of the supply voltage with the current; also the straight line of a resistor in a characteristic.
+power good :: The signal with which a converter reports that its voltage is right.
+reset :: The signal that holds all registers at their starting values.
+real-time clock :: The small oscillator with 32 768 Hz that keeps the time.
+port :: An independent access to a memory; each one needs its own lines.
+bypass network :: The short cuts that bring results directly to the next instructions.
+set-associative cache :: A cache in which each address may lie in one of several places.
+LRU :: Throwing out what hasn't been used for the longest time.
+CAM :: A memory that is searched by content; all rows compare at once.
+TLB :: The small table of the last address translations.
+scheduler :: The circuit that finds instructions whose operands are ready.
+bank :: A part of a DRAM chip that works independently.
+row buffer :: The sense amplifiers that hold the open row of a bank.
+DDR :: Transferring data at both edges of the clock.
+strobe, DQS :: A clock that travels together with the data.
+refresh :: Reading and rewriting DRAM rows before the charge is gone.
+ECC :: Check bits that correct errors in memory.
+HBM :: Stacked memory chips with thousands of lines beside the processor.
+SerDes :: The circuit that turns parallel data into a fast serial stream and back.
+lane :: One pair of lines for each direction of a serial link.
+clock recovery, CDR :: Getting the clock out of the edges of the data.
+8b/10b :: A code with many edges and as many ones as zeros.
+scrambler :: XOR with a pseudo-random sequence to avoid long equal runs.
+eye diagram :: All bits drawn on top of each other; the opening is the reserve.
+equaliser :: A filter that undoes the loss of a line.
+CRC :: A checksum by dividing polynomials.
+SIMD :: One instruction for many data.
+rasteriser :: The circuit that finds the pixels inside a triangle.
+framebuffer :: The memory with the picture for the screen.
+systolic array :: A field of multipliers through which the data flow in step.
+roofline :: The limit of speed by calculating units or by memory bandwidth.
+bfloat16 :: A 16-bit number with the range of a 32-bit one.
+charge trap :: The insulated layer that holds the electrons of a flash cell.
+TLC, QLC :: Flash with three or four bits per cell.
+FTL :: The table and software that hide the peculiarities of flash.
+write amplification :: Pages written to flash per page written by the user.
+wear levelling :: Spreading the erasures evenly.
+TMR, tunnelling magnetoresistance :: The resistance of a tunnel junction depends on the direction of two magnetisations.
+voice coil :: The coil that moves the arm of a hard disk.
+key matrix :: Keys at the crossings of rows and columns.
+debouncing :: Ignoring the bouncing of a contact.
+TFT :: The thin-film transistor at each pixel of a display.
+blanking :: The pause at the end of each line and picture.
+class D amplifier :: An amplifier that only switches and filters.
+memory-mapped I/O :: Devices that are used by reading and writing addresses.
+address decoder :: The logic that chooses the device belonging to an address.
+DMA :: Devices that write into memory by themselves.
+MMU :: The circuit that translates virtual addresses and protects memory.
+firmware, UEFI :: The first program after switching on, stored in a flash chip.
+chipset :: The chip for the slower connections of a computer.
+edge function :: A linear function that is positive on one side of a triangle's edge.
+depth buffer, z-buffer :: The distance of the nearest thing drawn so far, for each pixel.
+bilinear filter :: The mean of four neighbouring points, weighted by distance.
+tile-based rendering :: Drawing one small part of the picture after the other in fast on-chip memory.
+shader core :: The part of a graphics chip that runs programs for many threads.
+warp :: A group of threads, often 32, that shares each instruction.
+execution mask :: One bit per lane that says who may write.
+operand collector :: The circuit that gathers operands from several register banks.
+coalescing :: Combining equal or neighbouring addresses into one access.
+system on a chip, SoC :: Processor, graphics, memory control and more on one chip.
+power domain :: A part of a chip whose supply can be switched off separately.
+PMIC :: The chip with all the converters and supplies of a device.
+state of charge :: How full a battery is, from 0 to 100 %.
+Kalman filter :: A method that combines a model and measurements according to how uncertain each is.
+back-to-back switch :: Two transistors in series, so that their diodes block in both directions.
+acoustic filter, SAW, BAW :: A filter that turns the signal into sound in a crystal and back.
+duplexer :: Two filters that separate sending and receiving on one antenna.
+envelope tracking :: Letting the supply of a power amplifier follow the size of the signal.
+GNSS, GPS :: Satellites whose arrival times tell your position.
+demosaicing :: Interpolating the two colours that each camera pixel hasn't measured.
+MEMS :: Tiny mechanical parts etched from silicon.
+load modulation :: Sending by changing the load on the other side's field.
+NFC :: Radio over a few centimetres with coupled coils at 13.56 MHz.
