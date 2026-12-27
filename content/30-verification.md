@@ -29,14 +29,12 @@ You can't fix a chip with an update. So before the tape-out everything must be t
 Two processes want to use the same resource. A state is a tuple; `step(state)` gives the list of all possible following states. Write `check_always(start, step, good)`: search all reachable states (breadth-first). Return `None` if `good` holds everywhere, otherwise the shortest path (list of states) to a bad state.
 
 ```python starter
-import random
-
 def check_always(start, step, good):
     s, path = start, [start]
     for _ in range(100):
         if not good(s):
             return path
-        s = random.choice(step(s))
+        s = step(s)[0]
         path.append(s)
     return None
 ```
@@ -88,7 +86,7 @@ def right(s):
 check(check_always((0, 0, 0), right, lambda s: not (s[0] == s[1] == 2)) is None, "with an atomic step: proved for all sequences")
 ```
 
-**Line by line.** Random walking (starter) may or may not find the error, and can never say "there's none". The breadth-first search visits *every* reachable state exactly once: that's a proof. Real tools do the same with sets of $10^{20}$ states, stored compactly as formulas.
+**Line by line.** The starter follows a single path: here the second process never gets its turn, and the error stays hidden. Random walking might find it, but could never say "there's none". The breadth-first search visits *every* reachable state exactly once: that's a proof. Real tools do the same with sets of $10^{20}$ states, stored compactly as formulas.
 :::
 
 ## 30.2 Test: is this piece good?
