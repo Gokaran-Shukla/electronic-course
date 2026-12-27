@@ -83,6 +83,174 @@
    "solution": "import math\n\ndef order(f_pass, f_stop, damping_dB):\n    need = 10 ** (damping_dB / 10) - 1\n    return math.ceil(math.log(need) / (2 * math.log(f_stop / f_pass)) - 1e-9)\n\ndef qs(n):\n    return sorted(1 / (2 * math.cos((2 * k - 1) * math.pi / (2 * n))) for k in range(1, n // 2 + 1))",
    "starter": "import math\n\ndef order(f_pass, f_stop, damping_dB):\n    return math.ceil(damping_dB / 20)\n\ndef qs(n):\n    return [0.707] * (n // 2)",
    "tests": "check(order(1000, 10000, 20) == 1 and order(1000, 10000, 40) == 2, \"a decade away: 20 dB per order\")\ncheck(order(1000, 2000, 40) == 7, \"an octave away 40 dB: order 7\")\ncheck_close(qs(2), [math.sqrt(0.5)], \"second order: 0.707\")\ncheck_close(qs(4), [0.5412, 1.3066], \"fourth order\", tol=1e-4)\nf = 1.7\nh = 1\nfor q in qs(6):\n    s = 1j * f\n    h /= s * s + s / q + 1\ncheck_close(abs(h) ** 2, 1 / (1 + f ** 12), \"the product of the sections has the Butterworth shape\", tol=1e-9)"
+  },
+  {
+   "id": "07-diode-ex1",
+   "title": "How well does it conduct?",
+   "solution": "import math\n\ndef resistivity(Nd, Na, mun=1350, mup=480):\n    q, ni = 1.602e-19, 1e10\n    net = abs(Nd - Na)\n    many = net / 2 + math.sqrt((net / 2) ** 2 + ni ** 2)\n    few = ni ** 2 / many\n    n, p = (many, few) if Nd >= Na else (few, many)\n    return 1 / (q * (n * mun + p * mup))",
+   "starter": "import math\n\ndef resistivity(Nd, Na, mun=1350, mup=480):\n    q = 1.602e-19\n    n, p = Nd, Na\n    return 1 / (q * (n * mun + p * mup))",
+   "tests": "check_close(resistivity(0, 0) / 1e5, 3.411, \"pure silicon: 340 k\u03a9cm\", tol=0.01)\ncheck_close(resistivity(1e15, 0), 4.624, \"one donor in 50 million atoms: 4.6 \u03a9cm\", tol=0.01)\ncheck_close(resistivity(0, 1e15), 13.0, \"holes are slower\", tol=0.01)\ncheck_close(resistivity(2e15, 1e15), resistivity(1e15, 0), \"the difference counts\", tol=1e-6)\ncheck_close(resistivity(1e15, 1e15) / 1e5, 3.411, \"exactly compensated: like pure silicon\", tol=0.01)"
+  },
+  {
+   "id": "07-diode-ex2",
+   "title": "Newton at a diode",
+   "solution": "import math\nVT = 0.02585\n\ndef diode(U, R, Is=1e-14, n=1.0):\n    V = 0.6\n    for _ in range(200):\n        e = math.exp(V / (n * VT))\n        f = Is * (e - 1) - (U - V) / R\n        slope = Is * e / (n * VT) + 1 / R\n        step = max(-0.1, min(0.1, f / slope))\n        V -= step\n        if abs(step) < 1e-12:\n            break\n    I = (U - V) / R\n    return V, I, n * VT / (I + Is)",
+   "starter": "import math\nVT = 0.02585\n\ndef diode(U, R, Is=1e-14, n=1.0):\n    V = 0.7\n    I = (U - V) / R\n    return V, I, n * VT / I",
+   "tests": "from tinyspice import Circuit\nV, I, rd = diode(5, 1000)\ncheck_close(I, 1e-14 * (math.exp(V / VT) - 1), \"both laws are fulfilled\", tol=1e-9)\nr = Circuit(\"V1 a 0 5\\nR1 a b 1k\\nD1 b 0 DX\\n.model DX D(is=1e-14 n=1)\", temp=26.83).op()\ncheck_close(V, r[\"b\"], \"as in the simulator\", tol=1e-3)\nV2, I2, _ = diode(5.01, 1000)\ncheck_close((V2 - V) / (I2 - I), rd, \"the small-signal resistance predicts a small change\", tol=0.02)\nV, I, _ = diode(-5, 1000)\ncheck(abs(I) < 1e-13 and abs(V + 5) < 1e-6, \"in reverse nothing flows\")"
+  },
+  {
+   "id": "08-bjt-ex1",
+   "title": "Which region?",
+   "solution": "def bjt(VB, RB, VCC, RC, beta):\n    if VB <= 0.7:\n        return \"off\", 0.0, VCC\n    IC = beta * (VB - 0.7) / RB\n    VCE = VCC - IC * RC\n    if VCE < 0.2:\n        return \"saturated\", (VCC - 0.2) / RC, 0.2\n    return \"active\", IC, VCE",
+   "starter": "def bjt(VB, RB, VCC, RC, beta):\n    IB = (VB - 0.7) / RB\n    IC = beta * IB\n    return \"active\", IC, VCC - IC * RC",
+   "tests": "r = bjt(0.4, 10e3, 5, 1000, 100)\ncheck(r[0] == \"off\" and r[2] == 5, \"below 0.7 V nothing flows\")\nr = bjt(1.7, 100e3, 10, 5000, 100)\ncheck(r[0] == \"active\", \"active\"); check_close(r[1:], (1e-3, 5.0), \"1 mA, 5 V\", tol=1e-9)\nr = bjt(3.3, 1000, 12, 120, 100)\ncheck(r[0] == \"saturated\", \"a good switch\"); check_close(r[1], 11.8 / 120, \"only the resistor limits the current\")\nfrom tinyspice import Circuit\ns = Circuit(\"VB a 0 1.7\\nRB a b 100k\\nVC c 0 10\\nRC c k 5k\\nQ1 k b 0 QN\\n.model QN NPN(bf=100 is=1e-14)\").op()\ncheck_close(bjt(1.7, 100e3, 10, 5000, 100)[2], s[\"k\"], \"the simulator with the full model says nearly the same\", tol=0.5)"
+  },
+  {
+   "id": "08-bjt-ex2",
+   "title": "Design a stage",
+   "solution": "def design(VCC, IC, gain):\n    RC = (VCC - 1.0) / 2 / IC\n    RE1 = RC / gain - 0.02585 / IC\n    RE2 = 1.0 / IC - RE1\n    Idiv = IC / 10\n    R2 = 1.65 / Idiv\n    return {\"RC\": RC, \"RE1\": RE1, \"RE2\": RE2, \"R1\": (VCC - 1.65) / Idiv, \"R2\": R2}",
+   "starter": "def design(VCC, IC, gain):\n    RC = VCC / 2 / IC\n    RE = 1.0 / IC\n    return {\"RC\": RC, \"RE1\": RC / gain, \"RE2\": RE, \"R1\": 10e3, \"R2\": 10e3}",
+   "tests": "from tinyspice import Circuit\nd = design(12, 1e-3, 20)\ncheck_close([d[\"RC\"], d[\"RE1\"], d[\"RE1\"] + d[\"RE2\"]], [5500, 249.15, 1000], \"the resistors\", tol=0.5)\ndef build(d, bf):\n    return Circuit(f\"VC c 0 12\\nVS s 0 ac 1\\nC1 s b 100u\\nR1 c b {d['R1']}\\nR2 b 0 {d['R2']}\\nQ1 k b e QN\\nRC c k {d['RC']}\\nRE1 e f {d['RE1']}\\nRE2 f 0 {d['RE2']}\\nC2 f 0 10m\\n.model QN NPN(bf={bf} is=1e-14)\")\nfor bf in (100, 300):\n    c = build(d, bf)\n    check_close(c.op()[\"k\"], 6.5, f\"operating point with \u03b2 = {bf}\", tol=0.9)\n    check_close(abs(c.ac([1000])[\"k\"][0]), 20, f\"gain with \u03b2 = {bf}\", tol=1.0)"
+  },
+  {
+   "id": "09-mosfet-ex1",
+   "title": "The square law",
+   "solution": "def ids(vgs, vds, vth=0.5, k=1e-3, lam=0.0):\n    if vds < 0:\n        return -ids(vgs - vds, -vds, vth, k, lam)\n    ov = vgs - vth\n    if ov <= 0:\n        return 0.0\n    if vds < ov:\n        i = k * (ov * vds - vds ** 2 / 2)\n    else:\n        i = k * ov ** 2 / 2\n    return i * (1 + lam * vds)",
+   "starter": "def ids(vgs, vds, vth=0.5, k=1e-3, lam=0.0):\n    ov = vgs - vth\n    return k / 2 * ov ** 2 * (1 + lam * vds)",
+   "tests": "check(ids(0.3, 1) == 0, \"off\")\ncheck_close(ids(1.5, 2) * 1e3, 0.5, \"saturation: 0.5 mA\")\ncheck_close(ids(1.5, 0.1) * 1e3, 0.095, \"linear\")\ncheck_close(ids(1.5, 0.999999) * 1e3, ids(1.5, 1.000001) * 1e3, \"continuous\", tol=1e-6)\ncheck_close(ids(1.5, -0.1) * 1e3, -0.105, \"backwards: symmetrical\")\nfrom tinyspice import Circuit\nc = Circuit(\"VD d 0 1.2\\nVG g 0 1.1\\nM1 d g 0 0 N w=10u l=1u\\n.model N NMOS(vto=0.5 kp=100u lambda=0.05)\")\ncheck_close(ids(1.1, 1.2, 0.5, 1e-3, 0.05) * 1e6, -c.op().i(\"VD\") * 1e6, \"as in the simulator\", tol=0.01)"
+  },
+  {
+   "id": "09-mosfet-ex2",
+   "title": "On and off",
+   "solution": "import math\nVT = 0.02585\n\ndef on_off(vdd, vth, n=1.4, k=1e-3, I0=1e-7):\n    on = k / 2 * (vdd - vth) ** 2\n    off = I0 * math.exp(-vth / (n * VT))\n    return on / off\n\ndef min_vth(limit, n=1.4, I0=1e-7):\n    return n * VT * math.log(I0 / limit)",
+   "starter": "import math\nVT = 0.02585\n\ndef on_off(vdd, vth, n=1.4, k=1e-3, I0=1e-7):\n    return (k / 2 * (vdd - vth) ** 2) / 1e-12\n\ndef min_vth(limit, n=1.4, I0=1e-7):\n    return 0.7",
+   "tests": "check(3e8 < on_off(1.2, 0.45) < 1e9, \"1.2 V with a threshold of 0.45 V: factor of some hundred million\")\ncheck(on_off(0.5, 0.15) < 1e5, \"low voltages: a bad switch\")\ncheck_close(min_vth(1e-10), 0.25, \"100 pA per transistor\", tol=0.001)\ncheck_close(min_vth(1e-11) - min_vth(1e-10), 1.4 * VT * math.log(10), \"one decade less: 83 mV more\")\ncheck_close(I0_check := 1e-7 * math.exp(-min_vth(1e-10) / (1.4 * VT)), 1e-10, \"check\", tol=1e-15)"
+  },
+  {
+   "id": "10-simulator-ex1",
+   "title": "One tangent",
+   "solution": "import math\nVT = 0.02585\n\ndef diode_stamp(v, Is=1e-14, n=1.0):\n    e = Is * math.exp(v / (n * VT))\n    g = e / (n * VT)\n    return g, (e - Is) - g * v\n\ndef solve_series(U, R):\n    v = 0.6\n    for k in range(1, 200):\n        g, ieq = diode_stamp(v)\n        new = (U / R - ieq) / (1 / R + g)\n        if abs(new - v) < 1e-9:\n            return new, k\n        v = new\n    return v, 200",
+   "starter": "import math\nVT = 0.02585\n\ndef diode_stamp(v, Is=1e-14, n=1.0):\n    i = Is * (math.exp(v / (n * VT)) - 1)\n    return i / v, 0.0\n\ndef solve_series(U, R):\n    v = 0.6\n    for k in range(1, 200):\n        g, ieq = diode_stamp(v)\n        new = (U / R - ieq) / (1 / R + g)\n        if abs(new - v) < 1e-9:\n            return new, k\n        v = new\n    return v, 200",
+   "tests": "g, ieq = diode_stamp(0.65)\ni = lambda v: 1e-14 * (math.exp(v / VT) - 1)\ncheck_close(g * 0.65 + ieq, i(0.65), \"the tangent touches the curve\", tol=1e-12)\ncheck_close(g, (i(0.6501) - i(0.6499)) / 0.0002, \"with the right slope\", tol=1e-3)\nv, k = solve_series(1.0, 1000)\ncheck_close((1.0 - v) / 1000, i(v), \"a solution\", tol=1e-9)\ncheck(k <= 12, \"in a few steps\")"
+  },
+  {
+   "id": "10-simulator-ex2",
+   "title": "A lossless oscillator",
+   "solution": "import numpy as np\n\ndef steps(method, h, n, L=1.0, C=1.0):\n    x = np.array([1.0, 0.0])\n    A = np.array([[0, -1 / C], [1 / L, 0]])\n    I = np.eye(2)\n    if method == \"euler\":\n        M = np.linalg.inv(I - h * A)\n    else:\n        M = np.linalg.inv(I - h / 2 * A) @ (I + h / 2 * A)\n    for _ in range(n):\n        x = M @ x\n    return (C * x[0] ** 2 + L * x[1] ** 2) / C",
+   "starter": "import numpy as np\n\ndef steps(method, h, n, L=1.0, C=1.0):\n    x = np.array([1.0, 0.0])\n    A = np.array([[0, -1 / C], [1 / L, 0]])\n    for _ in range(n):\n        x = x + h * A @ x\n    return (C * x[0] ** 2 + L * x[1] ** 2) / C",
+   "tests": "check_close(steps(\"trap\", 0.1, 1000), 1.0, \"trapezoidal rule: the energy remains\", tol=1e-9)\ncheck(steps(\"euler\", 0.1, 1000) < 1e-3, \"backward Euler: the oscillation has died, although there's no resistance\")\ncheck_close(steps(\"euler\", 0.1, 1), 1 / 1.01, \"one step by hand\", tol=1e-9)\ncheck(steps(\"trap\", 5.0, 100) < 1.0001, \"stable with huge steps too\")"
+  },
+  {
+   "id": "11-amplifiers-ex1",
+   "title": "Gains by formula",
+   "solution": "def gm(I, Vov):\n    return 2 * I / Vov\n\ndef cs_gain(I, Vov, RD, lam, RS=0.0):\n    g, ro = gm(I, Vov), 1 / (lam * I)\n    inner = ro * (1 + g * RS) + RS\n    Gm = g * ro / inner\n    return -Gm * RD * inner / (RD + inner)",
+   "starter": "def gm(I, Vov):\n    return I / Vov\n\ndef cs_gain(I, Vov, RD, lam, RS=0.0):\n    return -gm(I, Vov) * RD",
+   "tests": "check_close(gm(1e-4, 0.2), 1e-3, \"100 \u00b5A at 0.2 V: 1 mS\")\ncheck_close(cs_gain(1e-4, 0.2, 10e3, 0.0001), -10, \"resistor load\", tol=0.02)\ncheck_close(cs_gain(1e-4, 0.2, 10e3, 0.1), -10 * 100 / 110, \"with output resistance: 100k parallel\", tol=1e-6)\nfrom tinyspice import Circuit\nc = Circuit(\"V1 vdd 0 1.8\\nVG g 0 0.82 ac 1\\nM1 d g s 0 N w=20u l=1u\\nRS s 0 1k\\nRD vdd d 5k\\n.model N NMOS(vto=0.5 kp=250u lambda=0.1)\")\nop = c.op()\nI = (1.8 - op[\"d\"]) / 5e3\nvov = 0.82 - op[\"s\"] - 0.5\ncheck_close(cs_gain(I, vov, 5e3, 0.1, 1e3), c.ac([10])[\"d\"][0].real, \"as in the simulator\", tol=0.12)"
+  },
+  {
+   "id": "11-amplifiers-ex2",
+   "title": "Two poles",
+   "solution": "import math\n\ndef poles(Rs, Cgs, Cgd, gm, Rout, CL):\n    A = gm * Rout\n    Cin = Cgs + (1 + A) * Cgd\n    return A, 1 / (2 * math.pi * Rs * Cin), 1 / (2 * math.pi * Rout * (CL + Cgd))",
+   "starter": "import math\n\ndef poles(Rs, Cgs, Cgd, gm, Rout, CL):\n    A = gm * Rout\n    return A, 1 / (2 * math.pi * Rs * (Cgs + Cgd)), 1 / (2 * math.pi * Rout * CL)",
+   "tests": "A, fin, fout = poles(10e3, 50e-15, 10e-15, 2e-3, 10e3, 100e-15)\ncheck_close([A, fin / 1e6, fout / 1e6], [20, 61.2, 144.7], \"gain, input pole, output pole in MHz\", tol=0.1)\nfrom tinyspice import Circuit, bandwidth\nimport numpy as np\nc = Circuit(\"V1 s 0 ac 1\\nRs s g 10k\\nC1 g 0 50f\\nC2 g d 10f\\nG1 d 0 g 0 2m\\nR2 d 0 10k\\nC3 d 0 100f\")\nf = np.logspace(5, 10, 400)\nexact = bandwidth(f, c.ac(f)[\"d\"]) / 1e6\nguess = 1 / math.sqrt(1 / fin ** 2 + 1 / fout ** 2) / 1e6\ncheck(abs(guess / exact - 1) < 0.3, f\"estimate {guess:.0f} MHz, exact {exact:.0f} MHz\")"
+  },
+  {
+   "id": "12-opamp-design-ex1",
+   "title": "Large signals at the pair",
+   "solution": "import math\n\ndef pair(vid, Iss, k):\n    if abs(vid) >= math.sqrt(2 * Iss / k):\n        return math.copysign(Iss, vid)\n    return k / 2 * vid * math.sqrt(4 * Iss / k - vid ** 2)\n\ndef cmrr_db(gm, Rss, mismatch):\n    return 20 * math.log10(2 * gm * Rss / mismatch)",
+   "starter": "import math\n\ndef pair(vid, Iss, k):\n    return k / 2 * vid * math.sqrt(4 * Iss / k - vid ** 2)\n\ndef cmrr_db(gm, Rss, mismatch):\n    return 20 * math.log10(2 * gm * Rss)",
+   "tests": "from tinyspice import Circuit\nk, Iss = 2e-3, 1e-4\ncheck_close(pair(1e-4, Iss, k) / 1e-4, math.sqrt(k * Iss), \"small signals: g_m\", tol=1e-7)\ncheck_close(pair(1.0, Iss, k), Iss, \"fully steered\")\ncheck_close(pair(-0.1, Iss, k), -pair(0.1, Iss, k), \"odd\")\nr = Circuit(\"VA a 0 1.1\\nVB b 0 1.0\\nVD d 0 2\\nV1 d d1 0\\nV2 d d2 0\\nM1 d1 a s 0 N w=10u l=1u\\nM2 d2 b s 0 N w=10u l=1u\\nIS s 0 100u\\n.model N NMOS(vto=0.5 kp=200u)\").op()\ncheck_close(pair(0.1, Iss, k) * 1e6, (r.i(\"V1\") - r.i(\"V2\")) * 1e6, \"as in the simulator (\u00b5A)\", tol=0.05)\ncheck_close(cmrr_db(1e-3, 1e5, 0.01), 86.02, \"1 % mismatch\", tol=0.01)"
+  },
+  {
+   "id": "12-opamp-design-ex2",
+   "title": "Bandgap",
+   "solution": "import math\nK = 8.617e-5\n\ndef vbe(T, VG=1.205, V0=0.65, eta=4, T0=300.0):\n    return VG - (VG - V0) * T / T0 - (eta - 1) * K * T * math.log(T / T0)\n\ndef vref(T, m, N=8):\n    return vbe(T) + m * K * T * math.log(N)\n\ndef best_m(N=8):\n    slope = (vbe(300.01) - vbe(299.99)) / 0.02\n    return -slope / (K * math.log(N))",
+   "starter": "import math\nK = 8.617e-5\n\ndef vbe(T, VG=1.205, V0=0.65, eta=4, T0=300.0):\n    return VG - (VG - V0) * T / T0 - (eta - 1) * K * T * math.log(T / T0)\n\ndef vref(T, m, N=8):\n    return vbe(T) + m * K * T * math.log(N)\n\ndef best_m(N=8):\n    return 10.0",
+   "tests": "m = best_m(8)\ncheck_close(m, 11.77, \"resistor ratio\", tol=0.02)\ncheck_close((vref(301, m) - vref(299, m)) / 2, 0, \"flat at 300 K\", tol=1e-6)\ncheck_close(vref(300, m), 1.283, \"somewhat above the band gap\", tol=0.002)\nV = [vref(T, m) for T in range(233, 399, 5)]\ncheck(max(V) - min(V) < 6e-3, \"from \u221240 to 125 \u00b0C less than 6 mV of change\")\ncheck(max(vbe(233) - vbe(398), 0) > 0.25, \"the diode alone: more than 250 mV\")"
+  },
+  {
+   "id": "13-opamps-ex1",
+   "title": "Golden rules in code",
+   "solution": "def summing(Rf, inputs):\n    return -sum(Rf / R * V for V, R in inputs)\n\ndef difference(Va, Vb, R1, R2, R3, R4):\n    plus = Vb * R4 / (R3 + R4)\n    return plus * (1 + R2 / R1) - Va * R2 / R1",
+   "starter": "def summing(Rf, inputs):\n    return sum(Rf / R * V for V, R in inputs)\n\ndef difference(Va, Vb, R1, R2, R3, R4):\n    return R2 / R1 * (Vb - Va)",
+   "tests": "check_close(summing(10e3, [(1, 10e3), (0.5, 5e3)]), -2, \"two inputs with weights\")\ncheck_close(difference(1.0, 1.1, 1e3, 1e4, 1e3, 1e4), 1.0, \"equal ratios: the difference counts\", tol=1e-9)\ncm = difference(1.0, 1.0, 1e3, 1.01e4, 1e3, 0.99e4)\ncheck(5e-3 < abs(cm) < 5e-2, \"1 % error: the common voltage gets through\")\nfrom tinyspice import Circuit\nr = Circuit(\"VA a 0 1.3\\nVB b 0 2.1\\nR1 a m 2k\\nR2 m o 9k\\nR3 b p 3k\\nR4 p 0 8k\\nE1 o 0 p m 1e7\").op()\ncheck_close(difference(1.3, 2.1, 2e3, 9e3, 3e3, 8e3), r[\"o\"], \"with an op-amp of finite gain\", tol=1e-4)"
+  },
+  {
+   "id": "13-opamps-ex2",
+   "title": "Design a low-pass",
+   "solution": "import math\n\ndef sallen_key(f0, Q, C2):\n    C1 = 4 * Q * Q * C2\n    R = 1 / (2 * math.pi * f0 * math.sqrt(C1 * C2))\n    return R, C1",
+   "starter": "import math\n\ndef sallen_key(f0, Q, C2):\n    return 1 / (2 * math.pi * f0 * C2), C2",
+   "tests": "from tinyspice import Circuit\nimport numpy as np\nR, C1 = sallen_key(1000, 1 / math.sqrt(2), 10e-9)\ncheck_close([R, C1 * 1e9], [11253.95, 20], \"Butterworth: C1 = 2 C2\", tol=0.1)\nR, C1 = sallen_key(5000, 1.3066, 1e-9)\nc = Circuit(f\"V1 in 0 ac 1\\nR1 in x {R}\\nR2 x p {R}\\nC1 x out {C1}\\nC2 p 0 1n\\nE1 out 0 p out 1e6\")\ncheck_close(abs(c.ac([5000])[\"out\"][0]), 1.3066, \"at f0 the gain equals Q\", tol=1e-3)\ncheck_close(abs(c.ac([50])[\"out\"][0]), 1, \"passes low frequencies\", tol=1e-3)"
+  },
+  {
+   "id": "14-feedback-ex1",
+   "title": "Accuracy",
+   "solution": "def closed(A, beta):\n    return A / (1 + A * beta)\n\ndef needed_loop_gain(error):\n    return 1 / error - 1\n\ndef sensitivity(A, beta, dA):\n    return closed(A * (1 + dA), beta) / closed(A, beta) - 1",
+   "starter": "def closed(A, beta):\n    return 1 / beta\n\ndef needed_loop_gain(error):\n    return 1 / error\n\ndef sensitivity(A, beta, dA):\n    return dA",
+   "tests": "check_close(closed(1e5, 0.01), 99.90, \"gain 100 with an op-amp of 100 dB\", tol=0.001)\ncheck_close(needed_loop_gain(0.001), 999, \"0.1 % needs T = 999\")\ncheck_close(sensitivity(1e5, 0.01, 0.5), 3.33e-4, \"50 % more A: only 0.03 % more gain\", tol=1e-5)\ncheck_close(sensitivity(10, 0.01, 0.5), 0.4348, \"without loop gain nothing helps\", tol=1e-3)"
+  },
+  {
+   "id": "14-feedback-ex2",
+   "title": "Phase margin",
+   "solution": "import numpy as np\n\ndef margin(T, f):\n    mag = 20 * np.log10(np.abs(T))\n    ph = np.degrees(np.unwrap(np.angle(T)))\n    k = np.flatnonzero((mag[:-1] > 0) & (mag[1:] <= 0))[0]\n    w = mag[k] / (mag[k] - mag[k + 1])\n    lf = np.log10(f[k]) + w * np.log10(f[k + 1] / f[k])\n    return 10 ** lf, 180 + ph[k] + w * (ph[k + 1] - ph[k])",
+   "starter": "import numpy as np\n\ndef margin(T, f):\n    k = np.argmin(np.abs(np.abs(T) - 1))\n    return f[k], np.degrees(np.angle(T[k]))",
+   "tests": "import numpy as np\nf = np.logspace(0, 9, 901)\nT = 1e5 / (1 + 1j * f / 10)\nfc, pm = margin(T, f)\ncheck_close([fc / 1e6, pm], [1.0, 90], \"one pole: 90\u00b0 margin\", tol=0.05)\nT2 = T / (1 + 1j * f / 1e6)\nfc, pm = margin(T2, f)\ncheck_close([fc / 1e6, pm], [0.786, 51.8], \"a second pole at the unity-gain frequency\", tol=0.1)\nfc, pm = margin(T / (1 + 1j * f / 1e5) ** 2, f)\ncheck(pm < 0, \"two more poles at 100 kHz: unstable\")"
+  },
+  {
+   "id": "15-noise-ex1",
+   "title": "Adding noise",
+   "solution": "import math\nK = 1.380649e-23\n\ndef rn(R, T=300):\n    return math.sqrt(4 * K * T * R)\n\ndef total(densities):\n    return math.sqrt(sum(d * d for d in densities))\n\ndef rms(density, fc):\n    return density * math.sqrt(math.pi / 2 * fc)\n\ndef ktc(C, T=300):\n    return math.sqrt(K * T / C)",
+   "starter": "import math\nK = 1.380649e-23\n\ndef rn(R, T=300):\n    return 4 * K * T * R\n\ndef total(densities):\n    return sum(densities)\n\ndef rms(density, fc):\n    return density * math.sqrt(fc)\n\ndef ktc(C, T=300):\n    return K * T / C",
+   "tests": "from tinyspice import Circuit\nimport numpy as np\ncheck_close(rn(1000) * 1e9, 4.07, \"1 k\u03a9: 4 nV per root hertz\", tol=0.01)\ncheck_close(total([3e-9, 4e-9]), 5e-9, \"squares add\", tol=1e-15)\ncheck_close(rms(rn(5e3), 1 / (2 * math.pi * 5e3 * 1e-12)) * 1e6, ktc(1e-12) * 1e6, \"kT/C from the integral\", tol=1e-6)\nf = np.logspace(2, 10, 2000)\nn = Circuit(\"V1 a 0 0\\nR1 a b 5k\\nC1 b 0 1p\", temp=26.85).noise(\"b\", f)\ncheck_close(math.sqrt(np.trapezoid(np.asarray(n) ** 2, f)) * 1e6, ktc(1e-12) * 1e6, \"and from the simulator (\u00b5V)\", tol=0.5)"
+  },
+  {
+   "id": "15-noise-ex2",
+   "title": "Measure harmonics",
+   "solution": "import numpy as np\n\ndef harmonics(y, n, periods=1):\n    Y = 2 * np.abs(np.fft.rfft(y)) / len(y)\n    return Y[periods * np.arange(1, n + 1)]\n\ndef thd(y, periods=1):\n    h = harmonics(y, 10, periods)\n    return np.sqrt((h[1:] ** 2).sum()) / h[0]",
+   "starter": "import numpy as np\n\ndef harmonics(y, n, periods=1):\n    Y = np.abs(np.fft.rfft(y))\n    return Y[1:n + 1]\n\ndef thd(y, periods=1):\n    h = harmonics(y, 10, periods)\n    return h[1:].sum() / h[0]",
+   "tests": "import numpy as np\nt = np.arange(1024) / 1024 * 2 * np.pi\nx = 0.1 * np.cos(4 * t)\ny = 10 * x + 5 * x ** 2 + 20 * x ** 3\nh = harmonics(y, 3, periods=4)\ncheck_close(h, [1 + 0.75 * 20 * 1e-3, 0.025, 0.005], \"a polynomial, calculated by hand\", tol=1e-9)\nsq = np.sign(np.sin(t + 1e-6))\ncheck_close(thd(sq), 0.4283, \"a square wave: 43 % up to the 10th harmonic\", tol=0.01)\ncheck(thd(np.sin(t)) < 1e-12, \"a clean sine wave\")"
+  },
+  {
+   "id": "16-oscillators-ex1",
+   "title": "Which frequency?",
+   "solution": "import math\n\ndef ring(N, td):\n    return 1 / (2 * N * td)\n\ndef relaxation(R, C, low, high, VL, VH):\n    up = math.log((VH - low) / (VH - high))\n    down = math.log((high - VL) / (low - VL))\n    return 1 / (R * C * (up + down))\n\ndef min_gm(L, C, Q):\n    w = 1 / math.sqrt(L * C)\n    return 2 / (Q * w * L)",
+   "starter": "import math\n\ndef ring(N, td):\n    return 1 / (N * td)\n\ndef relaxation(R, C, low, high, VL, VH):\n    return 1 / (R * C)\n\ndef min_gm(L, C, Q):\n    return 1 / Q",
+   "tests": "check_close(ring(11, 10e-12) / 1e9, 4.545, \"11 stages of 10 ps\", tol=0.001)\ncheck_close(relaxation(10e3, 1e-7, -6, 6, -12, 12), 1 / (2e-3 * math.log(3)), \"the op-amp oscillator above: 455 Hz\", tol=1e-6)\ncheck_close(relaxation(1e3, 1e-6, 5 / 3, 10 / 3, 0, 5), 721.35, \"555 style: thresholds at 1/3 and 2/3\", tol=0.01)\ncheck_close(min_gm(1e-9, 1e-12, 10) * 1e3, 6.32, \"5 GHz with a poor on-chip coil\", tol=0.01)"
+  },
+  {
+   "id": "16-oscillators-ex2",
+   "title": "Choose R and C",
+   "solution": "import math\n\ndef loop(Ip, Kvco, N, fn, zeta):\n    w = 2 * math.pi * fn\n    C = Ip * Kvco / (N * w ** 2)\n    R = 2 * zeta / (C * w)\n    return C, R",
+   "starter": "import math\n\ndef loop(Ip, Kvco, N, fn, zeta):\n    C = Ip * Kvco / (N * fn ** 2)\n    R = zeta / (C * fn)\n    return C, R",
+   "tests": "C, R = loop(50e-6, 1e9, 80, 500e3, 1.0)\ncheck_close([C * 1e12, R / 1e3], [63.3, 10.05], \"63 pF and 10 k\u03a9\", tol=0.05)\nw = math.sqrt(50e-6 * 1e9 / (80 * C))\ncheck_close([w / 2 / math.pi, R / 2 * C * w], [500e3, 1.0], \"inserted backwards\", tol=1e-6)\nC2, _ = loop(50e-6, 1e9, 80, 250e3, 1.0)\ncheck_close(C2 / C, 4, \"half the bandwidth: four times the capacitor\")"
+  },
+  {
+   "id": "17-power-ex1",
+   "title": "Size the parts",
+   "solution": "def buck(Vin, Vout, Imax, f, ripple_V):\n    D = Vout / Vin\n    dI = 0.3 * Imax\n    L = Vout * (1 - D) / (dI * f)\n    C = dI / (8 * f * ripple_V)\n    return D, L, C",
+   "starter": "def buck(Vin, Vout, Imax, f, ripple_V):\n    D = Vout / Vin\n    L = Vout / (0.3 * Imax * f)\n    C = 0.3 * Imax / (f * ripple_V)\n    return D, L, C",
+   "tests": "import numpy as np\nD, L, C = buck(12, 3.3, 2, 500e3, 0.01)\ncheck_close([D, L * 1e6, C * 1e6], [0.275, 7.975, 15.0], \"12 V to 3.3 V at 2 A\", tol=0.01)\nfrom tinyspice import Circuit\nr = Circuit(f\"V1 x 0 pulse(0 12 0 1n 1n {D * 2e-6 - 1e-9} 2u)\\nL1 x o {L}\\nC1 o 0 {C}\\nRL o 0 1.65\\n.ic v(o)=3.3 i(L1)=1.7\").tran(400e-6, 2e-8)\nlate = r.t > 380e-6\ncheck_close(np.ptp(r.i(\"L1\")[late]), 0.6, \"ripple of the current in the simulator\", tol=0.03)"
+  },
+  {
+   "id": "17-power-ex2",
+   "title": "The best transistor",
+   "solution": "import math\n\ndef loss(w, I, r, e, f):\n    return I ** 2 * r / w + e * w * f\n\ndef best_width(I, r, e, f):\n    return I * math.sqrt(r / (e * f))",
+   "starter": "import math\n\ndef loss(w, I, r, e, f):\n    return I ** 2 * r * w + e * w * f\n\ndef best_width(I, r, e, f):\n    return 1.0",
+   "tests": "w = best_width(2, 0.02, 1e-8, 1e6)\ncheck_close(w, 2.8284, \"best width\", tol=1e-3)\ncheck(loss(w, 2, 0.02, 1e-8, 1e6) < min(loss(w * 1.2, 2, 0.02, 1e-8, 1e6), loss(w / 1.2, 2, 0.02, 1e-8, 1e6)), \"a minimum\")\ncheck_close(4 * 0.02 / w, 1e-8 * w * 1e6, \"there both losses are equal\", tol=1e-9)\ncheck_close(loss(best_width(1, 0.02, 1e-8, 1e6), 1, 0.02, 1e-8, 1e6) * 2, loss(w, 2, 0.02, 1e-8, 1e6), \"optimised losses grow only linearly with the current\", tol=1e-9)"
+  },
+  {
+   "id": "18-converters-ex1",
+   "title": "Aliasing and effective bits",
+   "solution": "import numpy as np\n\ndef alias(f, fs):\n    r = f % fs\n    return min(r, fs - r)\n\ndef enob(y, cycles):\n    P = np.abs(np.fft.rfft(y)) ** 2\n    noise = P[1:].sum() - P[cycles]\n    return (10 * np.log10(P[cycles] / noise) - 1.76) / 6.02",
+   "starter": "import numpy as np\n\ndef alias(f, fs):\n    return f % fs\n\ndef enob(y, cycles):\n    P = np.abs(np.fft.rfft(y)) ** 2\n    return 10 * np.log10(P[cycles] / P.sum()) / 6.02",
+   "tests": "import numpy as np\ncheck_close([alias(30, 48), alias(47, 48), alias(100, 48)], [18, 1, 4], \"folded back\")\nn = np.arange(4096)\nx = np.sin(2 * np.pi * 127 * n / 4096)\nfor bits in (6, 8, 10):\n    q = np.round(x * (2 ** (bits - 1) - 0.5) - 0.5) + 0.5\n    check_close(enob(q, 127), bits, f\"an ideal {bits}-bit converter\", tol=0.12)\ncheck(enob(x + 0.01 * x ** 3, 127) < 9, \"distortion costs bits as well\")"
+  },
+  {
+   "id": "18-converters-ex2",
+   "title": "A delta-sigma modulator",
+   "solution": "import numpy as np\n\ndef modulator(x):\n    s, y, out = 0.0, 0.0, []\n    for v in x:\n        s += v - y\n        y = 1.0 if s >= 0 else -1.0\n        out.append(y)\n    return np.array(out)",
+   "starter": "import numpy as np\n\ndef modulator(x):\n    return np.where(np.asarray(x) >= 0, 1.0, -1.0)",
+   "tests": "import numpy as np\ny = modulator(np.full(10000, 0.3))\ncheck(set(np.unique(y)) <= {-1.0, 1.0}, \"only one bit\")\ncheck_close(y.mean(), 0.3, \"but the mean is right\", tol=1e-3)\nn = 65536\nx = 0.7 * np.sin(2 * np.pi * 7 * np.arange(n) / n)\nP = np.abs(np.fft.rfft(modulator(x))) ** 2\nlow, high = P[20:200].mean(), P[-5000:].mean()\ncheck(high / low > 1e4, \"the noise has moved to high frequencies\")"
   }
  ],
  "challenges": []

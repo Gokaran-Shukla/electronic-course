@@ -86,3 +86,188 @@ alexander | trains straight-line diagrams until they sit.
 razavimicro | shows how to see the poles of an amplifier at its nodes.
 carter | contains tables for finished filter designs.
 differ: Some books design filters with tables, others with the position of the poles. You calculate the poles and need no tables.
+@ 07
+plain: A few foreign atoms turn sand into a conductor. Where two kinds meet, current flows one way only, and that's the start of all electronics.
+can: explain doping and the pn junction
+can: find the operating point of a diode by hand and by Newton's method
+can: design a rectifier with its capacitor
+second: 7.4
+words: silicon, band gap, doping, hole, thermal voltage, pn junction, depletion zone, Zener diode, LED, rectifier, ripple
+all: The current grows tenfold per 60 mV, so the voltage is always about 0.7 V.
+streetman | derives the carrier densities and the junction step by step.
+neamen | has the most worked examples on doping.
+sze | knows every kind of diode ever built.
+hu | gets from the crystal to the junction in the fewest pages.
+sedra | turns the exponential law into models for hand calculation.
+razavimicro | asks why at each step, and answers before going on.
+horowitz | shows what goes wrong in real power supplies.
+differ: Device books start with quantum mechanics, circuit books with the finished curve. You get the picture in between: enough physics to know what doping and heat do.
+@ 08
+plain: A small current opens the door for a large one. With that you can switch motors and amplify voices.
+can: use a transistor as a reliable switch
+can: bias a stage so that it works with any transistor
+can: calculate gain from the current alone
+second: 8.4
+words: BJT, current gain, biasing, operating point, saturation, transconductance, small-signal model, emitter follower, Monte Carlo simulation
+all: The transconductance is the collector current divided by 26 mV.
+horowitz | builds good intuition with the simplest model that works.
+sedra | trains the analysis with hundreds of problems.
+razavimicro | develops each stage from the question what it should do.
+gray | contains the full equations, including high currents.
+streetman | explains the thin base and the current gain physically.
+agarwal | treats the transistor as one more nonlinear element.
+differ: Older books design with the current gain, newer ones with the transconductance. The second way gives circuits that don't depend on the piece.
+@ 09
+plain: A plate above the silicon attracts electrons and so opens a channel, without using any current itself. Billions of these fit on a fingernail.
+can: calculate the current in all regions
+can: explain why supply voltages don't fall any more
+can: extract the parameters of an unknown transistor
+second: 9.3 9.5
+words: MOSFET, threshold voltage, overdrive voltage, channel-length modulation, subthreshold slope, leakage, FinFET, Dennard scaling, PDK
+all: Off below the threshold, a resistor at small drain voltage, a current source at large.
+tsividis | is the authority on every region, also the weak ones.
+hu | explains short channels and FinFETs clearly.
+razavi | gives the picture that a designer keeps in mind.
+weste | looks at the transistor as a switch with resistance and capacitance.
+rabaey | uses a simple model with velocity saturation for hand calculation.
+sze | covers the physics down to tunnelling.
+sedra | writes the equations in the form that most people learn.
+differ: The square law is wrong for modern short transistors, and all books say so. They still teach it, since it shows the right tendencies. So does this course.
+@ 10
+plain: A simulator guesses, draws tangents, solves, and guesses again. If you have written one yourself, its error messages lose their horror.
+can: explain what happens in each analysis
+can: help a simulation that doesn't converge
+can: write a small simulator with transistors
+second: 10.2
+words: SPICE, Newton's method, gmin, corner, AC analysis, companion model
+all: Everything becomes resistors and sources, again and again, until nothing changes.
+nagel | is the original, and still readable.
+najm | supplies the numerical mathematics with proofs.
+weste | shows how chip designers use simulation.
+baker | prints a netlist for nearly every figure.
+allen | teaches how to extract models and check hand calculations.
+differ: Most books use SPICE without saying what's inside. You build it first and use it afterwards.
+@ 11
+plain: One transistor can be connected in three ways: for gain, for strength, or for speed. Every large amplifier is made of these.
+can: write down the gain of a stage by looking
+can: estimate the bandwidth from the nodes
+can: size a stage for a given speed and power
+second: 11.3
+words: common source, source follower, cascode, Miller effect, gain-bandwidth product, output swing
+all: Gain is transconductance times output resistance.
+razavi | teaches to see resistances instead of writing equations.
+sedra | compares bipolar and MOS stages in tables.
+gray | derives both kinds side by side.
+razavimicro | goes slowly from one transistor to the cascode.
+allen | adds the output range and the noise to each stage.
+baker | checks each result with a simulation.
+differ: Some start with bipolar, some with MOS. On chips MOS has won, so the course uses it here.
+@ 12
+plain: On a chip nothing is exact, but neighbours are alike. So one copies currents, amplifies differences, and trusts only ratios.
+can: use mirrors and differential pairs
+can: explain a bandgap reference
+can: design a two-stage op-amp from a specification
+second: 12.5
+words: current mirror, differential pair, common mode, mismatch, slew rate, bandgap reference, OTA
+all: Rely on ratios and differences, never on absolute values.
+razavi | explains why each transistor of the op-amp is there.
+allen | gives the design recipe on which the project is modelled.
+gray | treats references and offset most completely.
+carusone | leads on to fully differential circuits.
+pelgrom | measured and explained the law of matching.
+sedra | opens up real op-amps and walks through them.
+hastings | shows how matching is won or lost in the layout.
+differ: Recipes with the square law or tables of gm/ID: modern designers prefer the tables. The way of thinking is the same.
+@ 13
+plain: An amplifier with nearly infinite gain and two resistors gives exactly the gain you want. With this you can build nearly every circuit for sensors.
+can: analyse op-amp circuits with two rules
+can: design filters and instrumentation amplifiers
+can: read a data sheet and find the limiting number
+second: 13.3 13.4
+words: op-amp, virtual ground, instrumentation amplifier, offset, comparator, Schmitt trigger, Sallen-Key filter
+all: With negative feedback both inputs are equal, and no current flows into them.
+horowitz | has the richest collection of circuits, good and bad.
+carter | explains single-supply design and data sheets.
+sedra | starts the whole subject with op-amps.
+nilsson | shows that nodal analysis is enough for them.
+alexander | trains the standard circuits.
+agarwal | explains what happens before the golden rules hold.
+razavimicro | treats the op-amp as a black box first.
+differ: For some the op-amp is a mathematical ideal, for others a part with a price and 40 pages of data. You need both views.
+@ 14
+plain: Compare the output with what you wanted, and correct. That makes bad amplifiers exact, unless the correction comes too late.
+can: calculate what feedback does to gain, bandwidth and resistance
+can: read the phase margin from a Bode diagram
+can: stabilise an amplifier that oscillates
+second: 14.3
+words: feedback, loop gain, phase margin, compensation
+all: If the loop gain is large, only the feedback network counts.
+gray | analyses all four kinds of feedback with great care.
+razavi | shows when the simple formulas mislead.
+sedra | gives the systematic procedure for exams.
+horowitz | has practical advice against oscillation.
+carter | deals with capacitive loads and board layout.
+allen | computes the compensation of real op-amps.
+erickson | uses the same mathematics for power converters.
+differ: There are several ways to define the loop gain of a circuit whose loop isn't obvious. Cutting it where one stage drives a high resistance avoids the argument.
+@ 15
+plain: Every circuit hisses, because atoms never rest, and every circuit bends large signals. Between the two lies the room that you can use.
+can: calculate the noise of a circuit
+can: find which part contributes most
+can: tell harmonics from intermodulation
+second: 15.4
+words: noise density, thermal noise, flicker noise, kT/C noise, noise figure, harmonics, intermodulation, dynamic range
+all: Squares add, and the first stage decides.
+gray | derives all noise sources from physics.
+razavi | refers everything to the input, and shows how.
+horowitz | explains low-noise design with measured transistors.
+lee | knows the history and the pitfalls of the channel noise.
+razavirf | connects distortion with crowded radio bands.
+carusone | is good on sampled noise.
+ott | deals with the other noise, which comes from outside.
+differ: Audio people speak of nanovolts per root hertz, radio people of noise figures in decibels. Both say the same if the source resistance is given.
+@ 16
+plain: A loop that amplifies its own output begins to sing. Tie it to a quartz, and it becomes the clock of a computer.
+can: calculate the frequency of the usual oscillators
+can: choose the loop filter of a PLL
+can: explain jitter, and what a PLL does about it
+second: 16.2
+words: oscillator, ring oscillator, VCO, quartz, jitter, PLL, charge pump
+all: Gain around the loop must be at least one, at a phase of zero.
+razavi | develops ring and LC oscillators from feedback.
+gardner | is the classical work on the loop.
+razavirf | builds complete synthesisers.
+lee | explains phase noise with a simple picture.
+horowitz | lists proven oscillator circuits.
+sedra | gives the conditions for op-amp oscillators.
+differ: Some books linearise the loop from the start. The simulation in the project keeps the edges, so that you also see what linear theory leaves out.
+@ 17
+plain: Switches lose nothing, coils carry the current on. So a small fast switch can turn 12 volts into 3 with hardly any heat.
+can: choose between a linear regulator and a switching one
+can: size the coil and the capacitor of a converter
+can: close the loop so that a load step does no harm
+second: 17.4 17.5
+words: LDO, buck converter, boost converter, duty cycle, efficiency, charge pump
+all: In the steady state the mean voltage across a coil is zero.
+erickson | builds the whole theory on this one sentence.
+horowitz | discusses real chips and typical mistakes.
+sedra | treats regulators built from discrete parts.
+razavi | shows charge pumps and regulators on chips.
+scherz | helps to choose batteries and parts.
+bogatin | explains what the load step does on the way to the chip.
+differ: Power books average over a cycle, circuit books follow each edge. The project follows each edge, and the design uses the average.
+@ 18
+plain: Computers know only numbers. Converters measure voltages like a letter scale: larger or smaller, step by step.
+can: choose sampling rate and resolution
+can: compare the converter architectures
+can: measure and calibrate a real converter
+second: 18.4
+words: aliasing, quantisation, LSB, ENOB, SAR converter, delta-sigma converter, DAC, ADC, dither
+all: Six decibels per bit, and nothing above half the sampling rate.
+pelgrom | covers all converters and their limits by matching.
+schreier | is the book on delta-sigma.
+carusone | explains the architectures compactly.
+baker | simulates them with ideal and real parts.
+allen | gives the circuits for comparators and capacitor arrays.
+horowitz | tells which converter to buy for which job.
+differ: Old designs avoided errors by large, exact parts. New ones accept them and calculate them away, and the project shows how.

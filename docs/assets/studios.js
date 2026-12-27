@@ -469,5 +469,9 @@ print("@@" + json.dumps({"x": r.t.tolist(), "y": {p: r[p.lower()].tolist() for p
     el._vlsi = { run };
   }
   window.Studios = { chart, spice, verilog, vlsi, python, SPICE, V, CHIPS };
-  document.addEventListener("DOMContentLoaded", () => { document.querySelectorAll(".spice-studio").forEach(spice); document.querySelectorAll(".verilog-studio").forEach(verilog); document.querySelectorAll(".vlsi-house").forEach(vlsi); });
+  document.addEventListener("DOMContentLoaded", () => { document.querySelectorAll(".spice-studio").forEach(spice); document.querySelectorAll(".verilog-studio").forEach(verilog); document.querySelectorAll(".vlsi-house").forEach(vlsi);
+    /* page.html?show=NAME opens an example; &run=1 also starts it */
+    const u = new URLSearchParams(location.search), sel = document.querySelector("main .sp-pre, main .st-preset"), name = u.get("show");
+    if (sel && name) { const o = [...sel.options].find((x) => x.text.toLowerCase().startsWith(name.toLowerCase())); if (o) { sel.value = o.value; sel.dispatchEvent(new Event("change")); if (u.get("run")) { const b = document.querySelector("main .vl-run, main .vh-run"); if (b) b.click(); } } }
+  });
 })();

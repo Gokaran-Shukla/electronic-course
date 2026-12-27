@@ -41,3 +41,90 @@ pole :: A frequency that bends the gain down by 20 dB per decade; in time an exp
 zero :: A frequency that bends the gain up by 20 dB per decade.
 resonance :: The frequency at which inductor and capacitor exchange energy.
 Butterworth filter :: The filter with the flattest passband.
+silicon :: The semiconductor of nearly all chips, with a band gap of 1.12 eV.
+band gap :: The energy that sets an electron free in a semiconductor.
+doping :: Adding a few foreign atoms that supply free electrons (n) or holes (p).
+hole :: A missing electron that moves like a positive charge.
+thermal voltage :: kT/q, about 26 mV at room temperature.
+pn junction :: The border between p- and n-type silicon; it conducts in one direction only.
+depletion zone :: The region at a junction that is empty of free carriers.
+Zener diode :: A diode used in reverse breakdown as a voltage reference.
+LED :: A diode that gives off light.
+rectifier :: A circuit that makes DC out of AC.
+ripple :: What is left of the AC part on a DC voltage.
+BJT, bipolar transistor :: A transistor in which a small base current controls a large collector current.
+current gain, beta :: Collector current divided by base current.
+biasing :: Setting the operating point of a transistor.
+operating point :: The DC voltages and currents around which a circuit works.
+saturation :: For bipolar transistors the closed switch, for MOSFETs the region of the amplifier.
+transconductance, gm :: Change of the output current per change of the input voltage.
+small-signal model :: The circuit with straight lines instead of curves, valid for small changes.
+emitter follower :: A stage with gain one that lowers the resistance of a source.
+Monte Carlo simulation :: Simulating many randomly varied copies of a circuit.
+MOSFET :: The transistor with an insulated gate; the device of nearly all chips.
+threshold voltage :: The gate voltage at which a channel forms.
+overdrive voltage :: Gate-source voltage minus threshold.
+channel-length modulation, lambda :: The slight rise of the drain current with the drain voltage.
+subthreshold slope :: The gate voltage needed to change the off-current tenfold; at least 60 mV at room temperature.
+leakage :: Current that flows although the transistor is off.
+FinFET :: A transistor whose gate surrounds a thin fin on three sides.
+Dennard scaling :: The rule that smaller transistors at lower voltage keep the power per area constant.
+PDK :: Process design kit, the rules and models that a chip factory gives to designers.
+SPICE :: The classic circuit simulator, and its netlist language.
+Newton's method :: Solving nonlinear equations by following the tangent again and again.
+gmin :: A tiny conductance that keeps the simulator's equations solvable.
+corner, corners :: An extreme combination of process, voltage and temperature.
+AC analysis :: The response to small sine waves around the operating point.
+common source :: The transistor stage with gain: in at the gate, out at the drain.
+source follower :: The MOSFET stage with gain about one and low output resistance.
+cascode :: A second transistor on top of the first that multiplies the output resistance.
+Miller effect :: A capacitor across a gain stage looks larger by the gain.
+gain-bandwidth product :: Gain times bandwidth, which stays constant for a given transconductance and load.
+output swing :: The range in which the output can move.
+current mirror :: Two transistors with the same gate voltage, so that one copies the current of the other.
+differential pair :: Two transistors that share a current and amplify the difference of their inputs.
+common mode :: What two signals have in common; good amplifiers ignore it.
+mismatch :: Random differences between parts that should be equal.
+slew rate :: The fastest change of an amplifier's output.
+bandgap reference :: A voltage of about 1.2 V that hardly depends on temperature.
+OTA :: An amplifier whose output is a current; the simplest op-amp on a chip.
+op-amp, operational amplifier :: An amplifier with huge gain for use with feedback.
+virtual ground :: An input that is held at 0 V by feedback without being connected to ground.
+instrumentation amplifier :: Three op-amps that measure a small difference on a large common voltage.
+offset :: The input voltage at which the output is really zero.
+comparator :: A circuit that says which of two voltages is larger.
+Schmitt trigger, hysteresis :: A comparator with two thresholds, so that noise doesn't make it chatter.
+Sallen-Key filter :: A second-order filter from one op-amp, two resistors and two capacitors.
+feedback :: Returning a part of the output to the input.
+loop gain :: The gain once around the feedback loop.
+phase margin :: How far the loop is from oscillating, in degrees.
+compensation :: Changing a loop so that it is stable.
+noise density :: Noise per root hertz of bandwidth.
+thermal noise :: The jitter of electrons in every resistor.
+flicker noise :: Noise that grows towards low frequencies.
+kT/C noise :: The noise of every sampled voltage; it depends only on the capacitor.
+noise figure :: How much an amplifier worsens the signal-to-noise ratio.
+harmonics :: Multiples of the signal frequency, made by curved characteristics.
+intermodulation :: Mixing products of two signals that fall right beside them.
+dynamic range :: The distance between the noise and the largest clean signal.
+oscillator :: A circuit that makes a periodic signal from DC.
+ring oscillator :: An odd number of inverters in a loop.
+VCO :: An oscillator whose frequency follows a voltage.
+quartz :: A crystal that swings at a very exact frequency.
+jitter :: Random shifts of the clock edges.
+PLL, phase-locked loop :: A loop that ties an oscillator to a reference clock.
+charge pump :: Switches and capacitors that move charge, to raise a voltage or to steer a PLL.
+LDO, linear regulator :: A regulator that burns the difference between input and output voltage.
+buck converter :: A switching converter that lowers the voltage.
+boost converter :: A switching converter that raises the voltage.
+duty cycle :: The share of the period in which a switch is on.
+efficiency :: Output power divided by input power.
+aliasing :: High frequencies that look like low ones after sampling.
+quantisation :: Rounding to the steps of a converter.
+LSB :: The smallest step of a converter.
+ENOB, effective number of bits :: How many bits a converter really delivers.
+SAR converter :: A converter that finds the value by binary search.
+delta-sigma converter :: A converter that is coarse but fast and pushes its error to high frequencies.
+DAC :: Digital-to-analog converter.
+ADC :: Analog-to-digital converter.
+dither :: A little noise added on purpose, so that averaging can see between two steps.
