@@ -209,7 +209,7 @@ Go the whole way: Verilog → random test against the model → chip → report 
 
 **What to build.** (1) The Verilog. (2) A test bench in Python with 60 random programs. (3) `Chip(...).build()`. (4) An event-driven simulation of the netlist with delays. (5) The clock rate at which the layout fails.
 
-**Milestones.** All checks green. The numbers 0 1 1 2 3 5 8 13 come out of your layout. (In the browser the whole program takes some minutes. You can also put the Verilog into the [VLSI House](../vlsi.html), example "tiny4", and look at every step.)
+**Milestones.** All checks green. The numbers 0 1 1 2 3 5 8 13 come out of your layout. (In the browser the whole program takes up to a minute. You can also put the Verilog into the [VLSI House](../vlsi.html), example "tiny4", and look at every step.)
 
 :::answer Full solution with line-by-line explanation
 ```python

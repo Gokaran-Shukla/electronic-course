@@ -167,7 +167,7 @@ Build a 3-bit counter as a chip with *tinychip*. The timing analysis promises a 
 
 **What to build.** (1) The chip and its timing report. (2) The transistor netlist (120 transistors) with a clock and a reset. (3) A judgement: read the outputs before each edge. (4) Several clock rates.
 
-**Milestones.** The chip works up to the predicted rate, with some reserve, and not much more. (In the browser this needs one to three minutes.)
+**Milestones.** The chip works up to the predicted rate, with some reserve, and not much more. (In the browser this takes about a minute.)
 
 :::answer Full solution with line-by-line explanation
 ```python

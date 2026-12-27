@@ -91,7 +91,7 @@
     function id(vg, vd, s) { const k = 0.1 * s.wl, ov = vg - 1; if (ov <= 0) return 0; return (vd < ov ? k * (ov * vd - vd * vd / 2) : k * ov * ov / 2) * (1 + s.lam * vd); }
     function draw() {
       const s = S.get(), x = Array.from({ length: 101 }, (_, i) => i * 0.05), ser = [1.5, 2, 2.5, 3, 3.5, 4].map((g) => ({ x, y: x.map((v) => id(g, v, s)), color: "#9aa3b2", width: 1 }));
-      ser.push({ x, y: x.map((v) => id(s.vg, v, s)), color: "#3b6fd8", width: 3, label: "at the chosen gate voltage" }, { x: [0, 5], y: [5 / s.rd, 0], color: "#e2552e", width: 2, label: "load line" });
+      ser.push({ x, y: x.map((v) => id(s.vg, v, s)), color: "#3b6fd8", width: 3, label: "chosen gate" }, { x: [0, 5], y: [5 / s.rd, 0], color: "#e2552e", width: 2, label: "load line" });
       let a = 0, c = 5; for (let i = 0; i < 50; i++) { const m = (a + c) / 2; (5 - m) / s.rd > id(s.vg, m, s) ? (a = m) : (c = m); } const i = id(s.vg, a, s);
       ser.push({ x: [a], y: [i], color: "#c8382f", points: true });
       plot(cv, { xlim: [0, 5], ylim: [0, Math.min(6, Math.max(3, 5 / s.rd * 1.1))], xlabel: "drain voltage in V", ylabel: "current in mA", series: ser });

@@ -567,6 +567,8 @@ class Circuit:
             try:
                 new = np.linalg.solve(A, z)
             except np.linalg.LinAlgError:
+                if self.nonlinear and gmin < 1:                   # perhaps only at this guess: let the caller try another way
+                    return None
                 raise ValueError("the equations have no unique solution: a node without a DC path to ground, or a loop of voltage sources?") from None
             if not np.isfinite(new).all():
                 return None
@@ -621,10 +623,30 @@ class Circuit:
                 if w is None:
                     ds /= 4
                     if ds < 1e-5:
-                        raise ValueError("no operating point found")
+                        break
                 else:
                     y, s, ds = w, min(1.0, s + ds), ds * 1.5
-            got = y
+            got = y if s >= 1 else None
+        if got is None:                                           # third help: switch the circuit on, with a capacitor at every node, and wait
+            y, g, idx = np.zeros(self.size), 1e-2, np.arange(self.nv)
+            for e in self.nonlinear:
+                e.mem = None
+            for _ in range(400):
+                B, w = A.copy(), z.copy()
+                B[idx, idx] += g
+                w[:self.nv] += g * y[:self.nv]
+                new = self._newton(B, w, y)
+                if new is None:
+                    g *= 4
+                    if g > 1e6:
+                        break
+                    continue
+                y, g = new, g / 2
+                if g < 1e-13:
+                    got = self._newton(A, z, y)
+                    break
+        if got is None:
+            raise ValueError("no operating point found: a node without a DC path to ground, or a loop of voltage sources? Try .ic or uic=True")
         return got
 
     # ------------------------------------------------------------ analyses
