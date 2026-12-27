@@ -128,3 +128,133 @@ delta-sigma converter :: A converter that is coarse but fast and pushes its erro
 DAC :: Digital-to-analog converter.
 ADC :: Analog-to-digital converter.
 dither :: A little noise added on purpose, so that averaging can see between two steps.
+CMOS :: Logic made of complementary NMOS and PMOS transistors, without current at rest.
+inverter :: The NOT gate, made of two transistors.
+noise margin :: How much disturbance a logic level can stand.
+logical effort :: How much worse a gate drives than an inverter of the same input capacitance.
+fan-out :: The load of a gate divided by its own input capacitance.
+activity factor :: How often per clock a node switches from 0 to 1.
+standard cell :: A ready-made gate of fixed height that programs can place in rows.
+characterisation :: Measuring the delay of a cell for several loads.
+two's complement :: The usual code for negative binary numbers.
+truth table :: A list of the output for every input combination.
+De Morgan's law :: Inverting an AND gives an OR of the inverted inputs, and the other way round.
+Karnaugh map :: A truth table drawn so that neighbours can be merged.
+multiplexer, MUX :: A switch that chooses one of several inputs.
+decoder :: A circuit that raises one of many lines according to a number.
+LUT :: A small table that can represent any function of a few inputs.
+FPGA :: A chip whose logic and wiring can be programmed after it has been made.
+glitch, hazard :: A short wrong pulse while signals are still running.
+Gray code :: A counting order in which only one bit changes per step.
+latch :: A memory cell that is open as long as its enable signal is active.
+flip-flop, DFF :: A memory cell that takes over its input only at the clock edge.
+setup time :: How long before the clock edge the data must be stable.
+hold time :: How long after the clock edge the data must stay stable.
+clock skew :: The difference between the arrival times of the clock.
+pipeline :: A long calculation cut into stages that work at the same time.
+state machine, FSM :: A circuit with a finite number of states, the recipe for every control.
+metastability :: The undecided state of a flip-flop whose input changed exactly at the edge.
+synchroniser :: Two flip-flops in series that catch signals from another clock.
+full adder :: Adds three bits.
+carry :: The bit that passes to the next position.
+prefix adder :: An adder that calculates all carries in a tree.
+carry-save :: Adding three numbers into two without letting a carry run.
+Wallace tree :: A tree of carry-save adders in a multiplier.
+Booth recoding :: Digits from −2 to 2 that halve the rows of a multiplier.
+MAC :: Multiply and accumulate, the basic operation of signal processing and AI.
+SRAM :: Fast memory with six transistors per bit.
+DRAM :: Dense memory with one transistor and one leaking capacitor per bit.
+flash memory :: Memory that keeps its content without power, by trapped electrons.
+word line :: The wire that selects a row of a memory.
+bit line :: The wire on which a column of a memory is read and written.
+sense amplifier :: Turns a small difference on two bit lines into full levels.
+cache :: A small fast memory with copies of what was used last.
+Hamming code :: Check bits that find and correct one wrong bit.
+Verilog :: A language for describing digital hardware.
+non-blocking assignment :: The assignment <= : all flip-flops take over at the same moment.
+test bench :: A module that drives a design and checks its answers.
+delta cycle :: One round of events at the same instant in a simulator.
+UART :: A serial connection with one wire per direction and no clock.
+RTL :: Hardware described as registers and the logic between them.
+RISC-V :: An open instruction set that anyone may use.
+ISA, instruction set :: The language a processor understands.
+ALU :: The part of a processor that calculates.
+register file :: The small fast memory inside a processor.
+forwarding :: Passing a result directly to the next instruction.
+branch prediction :: Guessing which way a jump will go.
+CPI :: Clocks per instruction.
+lithography :: Printing patterns onto a wafer with light.
+mask :: The plate with the pattern of one layer.
+wafer :: The disc of silicon on which chips are made.
+layout :: The drawing of all layers of a chip.
+design rules, DRC :: What the factory demands of widths and distances, and the check of it.
+LVS :: Comparing the drawn layout with the netlist.
+yield :: The share of working chips.
+latch-up :: A short circuit through parasitic transistors in the substrate.
+via :: A connection between two metal layers.
+synthesis :: Turning a description into gates.
+AIG, and-inverter graph :: Logic as a graph of ANDs whose edges may be inverted.
+technology mapping :: Choosing library cells for a graph of logic.
+equivalence checking :: Proving that two circuits calculate the same.
+constraints :: Clock period and times of the inputs and outputs that a tool must respect.
+floorplan :: The rough plan of a chip: size, blocks, pins, supply.
+placement :: Giving every cell its position.
+HPWL :: Half the perimeter of the box around a net, an estimate of its length.
+simulated annealing :: Searching by random changes that may also go uphill at first.
+routing :: Finding a way for every connection.
+congestion :: Too many wires in one place.
+utilisation :: The share of the core that is filled with cells.
+STA, static timing analysis :: Checking all paths without input patterns.
+slack :: Time left over on a path; negative means too slow.
+critical path :: The path with the least slack.
+clock tree :: The buffers and wires that bring the clock to all flip-flops.
+tape-out :: Sending the finished layout to the factory.
+GDS, GDSII :: The usual file format for layouts.
+coverage :: How much of a design has been exercised by the tests.
+assertion :: A sentence that must always be true, watched by the simulator.
+formal verification :: Proving properties instead of trying examples.
+stuck-at fault :: The model of a line that always stays at 0 or 1.
+scan chain :: All flip-flops joined to one shift register for testing.
+ATPG :: Programs that calculate test patterns.
+LFSR :: A shift register with feedback that makes pseudo-random patterns.
+clock gating :: Switching off the clock of idle blocks.
+power gating :: Switching off the supply of idle blocks.
+DVFS :: Adapting voltage and clock to the work.
+IR drop :: The voltage lost in the supply wires.
+decoupling capacitor :: A capacitor near a chip that supplies sudden currents.
+electromigration :: The slow transport of metal atoms by the current.
+common centroid :: An arrangement in which matched parts share their centre.
+dummy :: An unused piece that gives its neighbours equal surroundings.
+guard ring :: A ring of contacts that catches currents in the substrate.
+parasitic extraction :: Calculating the capacitances and resistances of the drawn wires.
+INL :: The deviation of a converter from the straight line.
+golden model :: A simple reference with which a design is compared.
+signoff :: The last checks before a chip goes to the factory.
+shuttle, MPW :: A wafer shared by many designs.
+OpenROAD :: A free tool chain for placement and routing.
+bring-up :: Switching on a new chip for the first time, step by step.
+shmoo plot :: A map of working voltages and frequencies.
+binning :: Sorting chips by speed.
+ESD :: Damage by static electricity, and the protection against it.
+transmission line :: A wire on which the travelling time matters.
+characteristic impedance :: The resistance that a wave on a line sees.
+reflection :: The part of a wave that comes back from a change of impedance.
+termination :: A resistor that swallows the wave at the end or the start of a line.
+crosstalk :: Disturbance from one line to its neighbour.
+return current :: The current that flows back below the signal line.
+differential signal :: Two lines with opposite signals.
+EMC :: Not disturbing others and not being disturbed.
+mixer :: A circuit that multiplies two signals and so moves frequencies.
+I/Q :: Two branches, a quarter period apart, that keep the full signal.
+QAM :: Sending bits as points in the plane of amplitude and phase.
+link budget :: The sum of gains and losses from transmitter to receiver.
+LNA :: The low-noise amplifier at the input of a receiver.
+sensitivity :: The weakest signal that a receiver understands.
+constellation :: The picture of all symbols in the I/Q plane.
+microcontroller :: A processor with memory and peripherals on one chip.
+SPI :: A fast serial bus with a clock and one select line per device.
+I²C :: A bus with two wires for many slow devices.
+interrupt :: An event that interrupts the running program.
+PWM :: A pulse whose width carries the value.
+PID controller :: A controller with a proportional, an integral and a derivative part.
+anti-windup :: Stopping the integral while the output is at its limit.

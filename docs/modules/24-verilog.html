@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verilog and Test Benches · Electronics Mastery</title>
+<meta name="description" content="From Ohm's law to a finished chip: circuits, semiconductors, analog and digital design, Verilog, processors, layout, timing, boards and radio. With four simulators that run in your browser">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text x='50' y='68' text-anchor='middle' fill='white' font-family='serif' font-weight='bold' font-size='54'>E</text></svg>">
+<script>try{var t=localStorage.getItem('electronics-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/katex/katex.min.css?v=a1f06ff216">
+<link rel="stylesheet" href="../assets/style.css?v=a1f06ff216">
+<link rel="stylesheet" href="../assets/pygments.css?v=a1f06ff216">
+<link rel="stylesheet" href="../assets/booklayer.css?v=a1f06ff216">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html"><span class="logo">E</span> <span>Electronics Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../book-map.html">Book Map</a>
+    <a href="../glossary.html">Glossary</a>
+    <a href="../schematic.html">Schematic</a>
+    <a href="../spice.html">SPICE</a>
+    <a href="../verilog.html">Verilog</a>
+    <a href="../vlsi.html">VLSI House</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class="side-part">Part I · Circuits</li><li class=""><a href="../modules/01-voltage-current-power.html" data-mod="01-voltage-current-power"><span class="mnum">1</span><span class="mtitle">Voltage, Current, Resistance, Power</span><span class="mprog" data-mod="01-voltage-current-power"></span></a></li><li class=""><a href="../modules/02-kirchhoff.html" data-mod="02-kirchhoff"><span class="mnum">2</span><span class="mtitle">Kirchhoff&#x27;s Laws and How to Solve Any Circuit</span><span class="mprog" data-mod="02-kirchhoff"></span></a></li><li class=""><a href="../modules/03-theorems.html" data-mod="03-theorems"><span class="mnum">3</span><span class="mtitle">Thinking in Equivalents: Thévenin, Superposition, Controlled Sources</span><span class="mprog" data-mod="03-theorems"></span></a></li><li class=""><a href="../modules/04-transients.html" data-mod="04-transients"><span class="mnum">4</span><span class="mtitle">Capacitors, Inductors and Time</span><span class="mprog" data-mod="04-transients"></span></a></li><li class=""><a href="../modules/05-ac.html" data-mod="05-ac"><span class="mnum">5</span><span class="mtitle">Alternating Current and Phasors</span><span class="mprog" data-mod="05-ac"></span></a></li><li class=""><a href="../modules/06-filters.html" data-mod="06-filters"><span class="mnum">6</span><span class="mtitle">Frequency Response and Filters</span><span class="mprog" data-mod="06-filters"></span></a></li><li class="side-part">Part II · Devices</li><li class=""><a href="../modules/07-diode.html" data-mod="07-diode"><span class="mnum">7</span><span class="mtitle">Semiconductors and the Diode</span><span class="mprog" data-mod="07-diode"></span></a></li><li class=""><a href="../modules/08-bjt.html" data-mod="08-bjt"><span class="mnum">8</span><span class="mtitle">The Bipolar Transistor</span><span class="mprog" data-mod="08-bjt"></span></a></li><li class=""><a href="../modules/09-mosfet.html" data-mod="09-mosfet"><span class="mnum">9</span><span class="mtitle">The MOSFET</span><span class="mprog" data-mod="09-mosfet"></span></a></li><li class=""><a href="../modules/10-simulator.html" data-mod="10-simulator"><span class="mnum">10</span><span class="mtitle">How a Circuit Simulator Works</span><span class="mprog" data-mod="10-simulator"></span></a></li><li class="side-part">Part III · Analog</li><li class=""><a href="../modules/11-amplifiers.html" data-mod="11-amplifiers"><span class="mnum">11</span><span class="mtitle">Single-Stage Amplifiers</span><span class="mprog" data-mod="11-amplifiers"></span></a></li><li class=""><a href="../modules/12-opamp-design.html" data-mod="12-opamp-design"><span class="mnum">12</span><span class="mtitle">Differential Pairs, Current Mirrors, and an Op-Amp Inside</span><span class="mprog" data-mod="12-opamp-design"></span></a></li><li class=""><a href="../modules/13-opamps.html" data-mod="13-opamps"><span class="mnum">13</span><span class="mtitle">Circuits with Operational Amplifiers</span><span class="mprog" data-mod="13-opamps"></span></a></li><li class=""><a href="../modules/14-feedback.html" data-mod="14-feedback"><span class="mnum">14</span><span class="mtitle">Feedback and Stability</span><span class="mprog" data-mod="14-feedback"></span></a></li><li class=""><a href="../modules/15-noise.html" data-mod="15-noise"><span class="mnum">15</span><span class="mtitle">Noise and Distortion</span><span class="mprog" data-mod="15-noise"></span></a></li><li class=""><a href="../modules/16-oscillators.html" data-mod="16-oscillators"><span class="mnum">16</span><span class="mtitle">Oscillators, Clocks and Phase-Locked Loops</span><span class="mprog" data-mod="16-oscillators"></span></a></li><li class=""><a href="../modules/17-power.html" data-mod="17-power"><span class="mnum">17</span><span class="mtitle">Power Supplies and Converters</span><span class="mprog" data-mod="17-power"></span></a></li><li class=""><a href="../modules/18-converters.html" data-mod="18-converters"><span class="mnum">18</span><span class="mtitle">Between Analog and Digital: Data Converters</span><span class="mprog" data-mod="18-converters"></span></a></li><li class="side-part">Part IV · Digital</li><li class=""><a href="../modules/19-cmos-gates.html" data-mod="19-cmos-gates"><span class="mnum">19</span><span class="mtitle">CMOS Gates: Delay, Power, Size</span><span class="mprog" data-mod="19-cmos-gates"></span></a></li><li class=""><a href="../modules/20-boolean.html" data-mod="20-boolean"><span class="mnum">20</span><span class="mtitle">Boolean Algebra and Combinational Logic</span><span class="mprog" data-mod="20-boolean"></span></a></li><li class=""><a href="../modules/21-sequential.html" data-mod="21-sequential"><span class="mnum">21</span><span class="mtitle">Flip-Flops, State Machines and Timing</span><span class="mprog" data-mod="21-sequential"></span></a></li><li class=""><a href="../modules/22-arithmetic.html" data-mod="22-arithmetic"><span class="mnum">22</span><span class="mtitle">Arithmetic Circuits</span><span class="mprog" data-mod="22-arithmetic"></span></a></li><li class=""><a href="../modules/23-memories.html" data-mod="23-memories"><span class="mnum">23</span><span class="mtitle">Memories</span><span class="mprog" data-mod="23-memories"></span></a></li><li class="active"><a href="../modules/24-verilog.html" data-mod="24-verilog"><span class="mnum">24</span><span class="mtitle">Verilog and Test Benches</span><span class="mprog" data-mod="24-verilog"></span></a></li><li class=""><a href="../modules/25-processor.html" data-mod="25-processor"><span class="mnum">25</span><span class="mtitle">Build a Processor</span><span class="mprog" data-mod="25-processor"></span></a></li><li class="side-part">Part V · The Chip</li><li class=""><a href="../modules/26-fabrication.html" data-mod="26-fabrication"><span class="mnum">26</span><span class="mtitle">How a Chip Is Made, and How It&#x27;s Drawn</span><span class="mprog" data-mod="26-fabrication"></span></a></li><li class=""><a href="../modules/27-synthesis.html" data-mod="27-synthesis"><span class="mnum">27</span><span class="mtitle">Synthesis: From Verilog to Gates</span><span class="mprog" data-mod="27-synthesis"></span></a></li><li class=""><a href="../modules/28-place-route.html" data-mod="28-place-route"><span class="mnum">28</span><span class="mtitle">Placement and Routing</span><span class="mprog" data-mod="28-place-route"></span></a></li><li class=""><a href="../modules/29-timing.html" data-mod="29-timing"><span class="mnum">29</span><span class="mtitle">Timing Closure and the Clock</span><span class="mprog" data-mod="29-timing"></span></a></li><li class=""><a href="../modules/30-verification.html" data-mod="30-verification"><span class="mnum">30</span><span class="mtitle">Verification and Test</span><span class="mprog" data-mod="30-verification"></span></a></li><li class=""><a href="../modules/31-power.html" data-mod="31-power"><span class="mnum">31</span><span class="mtitle">Low Power and the Power Grid</span><span class="mprog" data-mod="31-power"></span></a></li><li class=""><a href="../modules/32-analog-layout.html" data-mod="32-analog-layout"><span class="mnum">32</span><span class="mtitle">Analog Layout and Matching</span><span class="mprog" data-mod="32-analog-layout"></span></a></li><li class=""><a href="../modules/33-capstone.html" data-mod="33-capstone"><span class="mnum">33</span><span class="mtitle">Capstone: Your Own Chip, from the Idea to the GDS File</span><span class="mprog" data-mod="33-capstone"></span></a></li><li class=""><a href="../modules/34-real-silicon.html" data-mod="34-real-silicon"><span class="mnum">34</span><span class="mtitle">Real Silicon: Open Tools, Shared Wafers, First Light</span><span class="mprog" data-mod="34-real-silicon"></span></a></li><li class="side-part">Part VI · Systems</li><li class=""><a href="../modules/35-signal-integrity.html" data-mod="35-signal-integrity"><span class="mnum">35</span><span class="mtitle">Boards, Cables and Signal Integrity</span><span class="mprog" data-mod="35-signal-integrity"></span></a></li><li class=""><a href="../modules/36-radio.html" data-mod="36-radio"><span class="mnum">36</span><span class="mtitle">Radio: Circuits at Gigahertz</span><span class="mprog" data-mod="36-radio"></span></a></li><li class=""><a href="../modules/37-embedded.html" data-mod="37-embedded"><span class="mnum">37</span><span class="mtitle">Sensors, Microcontrollers and a Complete Device</span><span class="mprog" data-mod="37-embedded"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a> · <a href="../book-map.html">Book map</a> · <a href="../glossary.html">Glossary</a> <br>Studios: <a href="../schematic.html">Schematic</a> · <a href="../spice.html">SPICE</a> · <a href="../verilog.html">Verilog</a> · <a href="../vlsi.html">VLSI House</a> · <a href="../lab.html">Python lab</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="24-verilog">
+  <div class="module-hero">
+    <div class="kicker">Module 24 <span class="pill focus">★★★ Essential</span><span class="pill">⏱ 8 h</span><span class="pill">2 quizzes</span><span class="pill">2 exercises</span><span class="pill">0 interactive</span></div>
+    <h1>Verilog and Test Benches</h1>
+    <p class="lede">Chips are written, not drawn. A language in which everything happens at the same time; wires and registers; the one rule about = and &lt;= that avoids most mistakes; parameters and generate; what can become hardware and what can&#x27;t; test benches that check themselves; how a simulator thinks. Project - a UART, transmitter and receiver, tested against each other with wrong clocks.</p>
+    <div class="mod-score" data-mod="24-verilog"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#24-1-everything-at-once">24.1 Everything at once</a></li><li><a href="#24-2-always-and">24.2 always, = and &lt;=</a></li><li><a href="#24-3-larger-designs">24.3 Larger designs</a></li><li><a href="#24-4-test-benches">24.4 Test benches</a></li><li><a href="#24-5-how-the-simulator-thinks">24.5 How the simulator thinks</a></li><li><a href="#challenge-questions">Challenge questions</a></li><li><a href="#plan-your-project-a-uart">Plan your project: a UART</a></li><li><a href="#fifty-sources-one-chapter">Fifty sources, one chapter</a></li></ol></details>
+  <p>A processor has billions of transistors, but its description has "only" some hundred thousand lines. They're written in Verilog, SystemVerilog or VHDL. This module teaches Verilog, enough for real designs.</p>
+<p>Open the <a href="../verilog.html">Verilog Studio</a> beside it: there you see the waveforms too.</p>
+<div class="startcard" data-second="24.2 24.4"><div class="sc-h">In plain words</div><p>You write down what the hardware is, and a simulator plays it. The rest is discipline and good tests.</p><div class="sc-h">When you finish, you can</div><ul><li>write clean Verilog for combinational and clocked logic</li><li>write test benches that check themselves</li><li>explain why &lt;= exists</li></ul><div class="sc-h">Words you will meet <span class="sc-tip">tap one for its meaning</span></div><div class="chips"><button type="button" class="gl chip" data-g="verilog">Verilog</button><button type="button" class="gl chip" data-g="non-blocking-assignment">non-blocking assignment</button><button type="button" class="gl chip" data-g="test-bench">test bench</button><button type="button" class="gl chip" data-g="delta-cycle">delta cycle</button><button type="button" class="gl chip" data-g="uart">UART</button><button type="button" class="gl chip" data-g="rtl">RTL</button></div></div>
+
+<h2 id="24-1-everything-at-once"><a class="anchor" href="#24-1-everything-at-once">#</a>24.1 Everything at once</h2>
+<div class="code" data-lang="verilog" data-mode=""><div class="code-head"><span class="code-label">verilog</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module</span><span class="w"> </span><span class="n">half_adder</span><span class="p">(</span><span class="k">input</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="k">input</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="k">output</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="k">output</span><span class="w"> </span><span class="n">c</span><span class="p">);</span>
+</span><span class="ln"><span class="w">  </span><span class="k">assign</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">^</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w">      </span><span class="c1">// these two lines work at the same time,</span>
+</span><span class="ln"><span class="w">  </span><span class="k">assign</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w">      </span><span class="c1">// for ever, in any order</span>
+</span><span class="ln"><span class="k">endmodule</span>
+</span></code></pre><textarea class="raw" hidden>module half_adder(input a, input b, output s, output c);
+  assign s = a ^ b;      // these two lines work at the same time,
+  assign c = a &amp; b;      // for ever, in any order
+endmodule</textarea></div>
+<p>It looks like a program, but it's a <em>circuit</em>. <code>assign</code> isn't an instruction that's executed once. It's a gate that's always there.</p>
+<p><strong>Values</strong>: <code>0</code>, <code>1</code>, <code>x</code> (unknown), <code>z</code> (not driven). <strong>Vectors</strong>: <code>[7:0]</code>. <strong>Numbers</strong>: <code>8'hFF</code>, <code>4'b1010</code>, <code>10'd512</code>: width, base, value. Always give the width.</p>
+<p><strong>Operators</strong>: as in C, plus: <code>{a, b}</code> join; <code>{4{a}}</code> repeat; <code>&amp;v</code>, <code>|v</code>, <code>^v</code> reduce to one bit; <code>v[7:4]</code> part; <code>&gt;&gt;&gt;</code> arithmetic shift (with <code>signed</code>).</p>
+<p><strong>Instances</strong>: <code>half_adder u1(.a(x), .b(y), .s(s1), .c(c1));</code> connect by name, not by position.</p>
+<h2 id="24-2-always-and"><a class="anchor" href="#24-2-always-and">#</a>24.2 always, = and &lt;=</h2>
+<div class="code" data-lang="verilog" data-mode=""><div class="code-head"><span class="code-label">verilog</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">always</span><span class="w"> </span><span class="p">@</span><span class="o">*</span><span class="w"> </span><span class="k">begin</span><span class="w">                 </span><span class="c1">// combinational: whenever any input changes</span>
+</span><span class="ln"><span class="w">  </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">;</span><span class="w">                        </span><span class="c1">// "=" blocking: one after the other</span>
+</span><span class="ln"><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+</span><span class="ln"><span class="k">end</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">always</span><span class="w"> </span><span class="p">@(</span><span class="k">posedge</span><span class="w"> </span><span class="n">clk</span><span class="p">)</span><span class="w"> </span><span class="k">begin</span><span class="w">     </span><span class="c1">// flip-flops</span>
+</span><span class="ln"><span class="w">  </span><span class="n">q1</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">d</span><span class="p">;</span><span class="w">                      </span><span class="c1">// "&lt;=" non-blocking: read all first, then write all</span>
+</span><span class="ln"><span class="w">  </span><span class="n">q2</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">q1</span><span class="p">;</span><span class="w">                     </span><span class="c1">// gets the OLD q1: a shift register</span>
+</span><span class="ln"><span class="k">end</span>
+</span></code></pre><textarea class="raw" hidden>always @* begin                 // combinational: whenever any input changes
+  y = a;                        // &quot;=&quot; blocking: one after the other
+  if (s) y = b;
+end
+
+always @(posedge clk) begin     // flip-flops
+  q1 &lt;= d;                      // &quot;&lt;=&quot; non-blocking: read all first, then write all
+  q2 &lt;= q1;                     // gets the OLD q1: a shift register
+end</textarea></div>
+<aside class="callout warn"><div class="callout-title">The rule</div><p><strong>In clocked blocks only <code>&lt;=</code>. In combinational blocks only <code>=</code>. Never mix. Assign each signal in only one always block.</strong> With <code>=</code> in the clocked block above, <code>q2</code> would get the new <code>q1</code>, and one flip-flop would be missing.</p></aside>
+<p><code>reg</code> doesn't mean register! It means only "gets its value in an always block". Whether a flip-flop arises depends on <code>posedge</code>.</p>
+<p><strong>An unwanted latch</strong> arises when a combinational block doesn't assign a value in some branch. Remedy: a default at the beginning (Module 21).</p>
+<div class="exercise" data-eid="24-verilog-ex1"><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">A shift register, right</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>The module <code>delay3</code> should delay the input by three clocks. There's a mistake in it that you know now. Find it, and add the synchronous reset <code>rst</code>, which sets everything to 0. (Change the text of <code>SRC</code>.)</p></div><textarea class="ex-starter" hidden>SRC = &quot;&quot;&quot;
+module delay3(input clk, input rst, input d, output reg q);
+  reg a, b;
+  always @(posedge clk) begin
+    a = d;
+    b = a;
+    q = b;
+  end
+endmodule
+&quot;&quot;&quot;</textarea><textarea class="ex-tests" hidden>from tinyverilog import simulate
+out = simulate(SRC + &quot;&quot;&quot;
+module tb;
+  reg clk = 0, rst = 1; reg [15:0] data = 16&#x27;b1011001110001011; wire q; reg d = 0; integer k;
+  delay3 dut(clk, rst, d, q);
+  always #5 clk = ~clk;
+  initial begin
+    @(negedge clk); $display(&quot;r%b&quot;, q); rst = 0;
+    for (k = 0; k &lt; 16; k = k + 1) begin d = data[k]; @(negedge clk); $write(&quot;%b&quot;, q); end
+    $display(&quot;&quot;); $finish;
+  end
+endmodule&quot;&quot;&quot;)
+lines = out.split()
+check(lines[0] == &quot;r0&quot;, &quot;the reset works&quot;)
+data = &quot;1011001110001011&quot;[::-1]
+check(lines[1] == &quot;00&quot; + data[:14], &quot;three flip-flops: the bit put in before edge 1 comes out after edge 3&quot;)</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · Python with NumPy and the course simulators runs in your browser · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 2 checks your code must pass</summary><div class="answer-body"><ul><li>the reset works</li><li>three flip-flops: the bit put in before edge 1 comes out after edge 3</li></ul><div class="code" data-lang="python" data-mode="norun"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">tinyverilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">simulate</span>
+</span><span class="ln"><span class="n">out</span> <span class="o">=</span> <span class="n">simulate</span><span class="p">(</span><span class="n">SRC</span> <span class="o">+</span> <span class="s2">"""</span>
+</span><span class="ln"><span class="s2">module tb;</span>
+</span><span class="ln"><span class="s2">  reg clk = 0, rst = 1; reg [15:0] data = 16'b1011001110001011; wire q; reg d = 0; integer k;</span>
+</span><span class="ln"><span class="s2">  delay3 dut(clk, rst, d, q);</span>
+</span><span class="ln"><span class="s2">  always #5 clk = ~clk;</span>
+</span><span class="ln"><span class="s2">  initial begin</span>
+</span><span class="ln"><span class="s2">    @(negedge clk); $display("r%b", q); rst = 0;</span>
+</span><span class="ln"><span class="s2">    for (k = 0; k &lt; 16; k = k + 1) begin d = data[k]; @(negedge clk); $write("%b", q); end</span>
+</span><span class="ln"><span class="s2">    $display(""); $finish;</span>
+</span><span class="ln"><span class="s2">  end</span>
+</span><span class="ln"><span class="s2">endmodule"""</span><span class="p">)</span>
+</span><span class="ln"><span class="n">lines</span> <span class="o">=</span> <span class="n">out</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+</span><span class="ln"><span class="n">check</span><span class="p">(</span><span class="n">lines</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"r0"</span><span class="p">,</span> <span class="s2">"the reset works"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">data</span> <span class="o">=</span> <span class="s2">"1011001110001011"</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+</span><span class="ln"><span class="n">check</span><span class="p">(</span><span class="n">lines</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"00"</span> <span class="o">+</span> <span class="n">data</span><span class="p">[:</span><span class="mi">14</span><span class="p">],</span> <span class="s2">"three flip-flops: the bit put in before edge 1 comes out after edge 3"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>from tinyverilog import simulate
+out = simulate(SRC + &quot;&quot;&quot;
+module tb;
+  reg clk = 0, rst = 1; reg [15:0] data = 16&#x27;b1011001110001011; wire q; reg d = 0; integer k;
+  delay3 dut(clk, rst, d, q);
+  always #5 clk = ~clk;
+  initial begin
+    @(negedge clk); $display(&quot;r%b&quot;, q); rst = 0;
+    for (k = 0; k &lt; 16; k = k + 1) begin d = data[k]; @(negedge clk); $write(&quot;%b&quot;, q); end
+    $display(&quot;&quot;); $finish;
+  end
+endmodule&quot;&quot;&quot;)
+lines = out.split()
+check(lines[0] == &quot;r0&quot;, &quot;the reset works&quot;)
+data = &quot;1011001110001011&quot;[::-1]
+check(lines[1] == &quot;00&quot; + data[:14], &quot;three flip-flops: the bit put in before edge 1 comes out after edge 3&quot;)</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="python" data-mode="norun"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">SRC</span> <span class="o">=</span> <span class="s2">"""</span>
+</span><span class="ln"><span class="s2">module delay3(input clk, input rst, input d, output reg q);</span>
+</span><span class="ln"><span class="s2">  reg a, b;</span>
+</span><span class="ln"><span class="s2">  always @(posedge clk)</span>
+</span><span class="ln"><span class="s2">    if (rst) begin</span>
+</span><span class="ln"><span class="s2">      a &lt;= 0; b &lt;= 0; q &lt;= 0;</span>
+</span><span class="ln"><span class="s2">    end else begin</span>
+</span><span class="ln"><span class="s2">      a &lt;= d;</span>
+</span><span class="ln"><span class="s2">      b &lt;= a;</span>
+</span><span class="ln"><span class="s2">      q &lt;= b;</span>
+</span><span class="ln"><span class="s2">    end</span>
+</span><span class="ln"><span class="s2">endmodule</span>
+</span><span class="ln"><span class="s2">"""</span>
+</span></code></pre><textarea class="raw" hidden>SRC = &quot;&quot;&quot;
+module delay3(input clk, input rst, input d, output reg q);
+  reg a, b;
+  always @(posedge clk)
+    if (rst) begin
+      a &lt;= 0; b &lt;= 0; q &lt;= 0;
+    end else begin
+      a &lt;= d;
+      b &lt;= a;
+      q &lt;= b;
+    end
+endmodule
+&quot;&quot;&quot;</textarea></div><p><strong>Line by line.</strong> With <code>=</code> the new value runs through all three lines in the same instant: one flip-flop instead of three. With <code>&lt;=</code> all right-hand sides are read first. The order of the lines no longer matters, as in real hardware.</p></div></details></div>
+<h2 id="24-3-larger-designs"><a class="anchor" href="#24-3-larger-designs">#</a>24.3 Larger designs</h2>
+<div class="code" data-lang="verilog" data-mode=""><div class="code-head"><span class="code-label">verilog</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module</span><span class="w"> </span><span class="n">fifo</span><span class="w"> </span><span class="p">#(</span><span class="k">parameter</span><span class="w"> </span><span class="n">W</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">8</span><span class="p">,</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="n">D</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">4</span><span class="p">)</span><span class="w">      </span><span class="c1">// width and depth can be chosen</span>
+</span><span class="ln"><span class="w">  </span><span class="p">(</span><span class="k">input</span><span class="w"> </span><span class="n">clk</span><span class="p">,</span><span class="w"> </span><span class="k">input</span><span class="w"> </span><span class="n">rst_n</span><span class="p">,</span><span class="w"> </span><span class="k">input</span><span class="w"> </span><span class="p">[</span><span class="n">W</span><span class="o">-</span><span class="mh">1</span><span class="o">:</span><span class="mh">0</span><span class="p">]</span><span class="w"> </span><span class="n">din</span><span class="p">,</span><span class="w"> </span><span class="p">...);</span>
+</span><span class="ln"><span class="w">  </span><span class="kt">reg</span><span class="w"> </span><span class="p">[</span><span class="n">W</span><span class="o">-</span><span class="mh">1</span><span class="o">:</span><span class="mh">0</span><span class="p">]</span><span class="w"> </span><span class="n">mem</span><span class="w"> </span><span class="p">[</span><span class="mh">0</span><span class="o">:</span><span class="n">D</span><span class="o">-</span><span class="mh">1</span><span class="p">];</span><span class="w">                           </span><span class="c1">// a memory</span>
+</span><span class="ln"><span class="w">  </span><span class="k">localparam</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">$clog2</span><span class="p">(</span><span class="n">D</span><span class="p">);</span><span class="w">                          </span><span class="c1">// address bits</span>
+</span></code></pre><textarea class="raw" hidden>module fifo #(parameter W = 8, parameter D = 4)      // width and depth can be chosen
+  (input clk, input rst_n, input [W-1:0] din, ...);
+  reg [W-1:0] mem [0:D-1];                           // a memory
+  localparam A = $clog2(D);                          // address bits</textarea></div>
+<p><code>generate for</code> builds many copies. <code>function</code> for pure calculations. For state machines the form of Module 21.</p>
+<p><strong>What can be synthesised?</strong> Not: <code>#10</code> delays, <code>initial</code> (except on FPGAs), <code>$display</code>, loops with an unknown number of rounds, division (possible, but huge). <em>Think of the hardware first, then write.</em> If you can't draw what a line should become, the tool will surprise you.</p>
+<div class="quiz" data-qid="24-verilog-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What arises from <code>always @* if (en) y = d;</code>?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="24-verilog-q1"><span class="opt-text">A multiplexer</span></label><label class="opt" data-correct="0"><input type="radio" name="24-verilog-q1"><span class="opt-text">A flip-flop</span></label><label class="opt" data-correct="1"><input type="radio" name="24-verilog-q1"><span class="opt-text">A latch</span></label><label class="opt" data-correct="0"><input type="radio" name="24-verilog-q1"><span class="opt-text">An error message</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>If <code>en</code> is 0, <code>y</code> must keep its old value: that needs memory. Some tools warn; the simulator doesn't.</p></div></div>
+<h2 id="24-4-test-benches"><a class="anchor" href="#24-4-test-benches">#</a>24.4 Test benches</h2>
+<p>The test bench is a module without ports. It makes the clock, drives inputs, and <strong>checks by itself</strong>. Looking at waveforms doesn't scale: a design has thousands of tests, run every night.</p>
+<p>Pattern:</p>
+<div class="code" data-lang="verilog" data-mode=""><div class="code-head"><span class="code-label">verilog</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">module</span><span class="w"> </span><span class="n">tb</span><span class="p">;</span>
+</span><span class="ln"><span class="w">  </span><span class="kt">reg</span><span class="w"> </span><span class="n">clk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0</span><span class="p">;</span><span class="w"> </span><span class="k">always</span><span class="w"> </span><span class="p">#</span><span class="mh">5</span><span class="w"> </span><span class="n">clk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="n">clk</span><span class="p">;</span><span class="w">       </span><span class="c1">// clock</span>
+</span><span class="ln"><span class="w">  </span><span class="p">...</span>
+</span><span class="ln"><span class="w">  </span><span class="n">dut</span><span class="w"> </span><span class="n">u</span><span class="p">(...);</span><span class="w">                              </span><span class="c1">// device under test</span>
+</span><span class="ln"><span class="w">  </span><span class="k">initial</span><span class="w"> </span><span class="k">begin</span>
+</span><span class="ln"><span class="w">    </span><span class="n">reset</span><span class="p">;</span><span class="w"> </span><span class="k">repeat</span><span class="w"> </span><span class="p">(</span><span class="mh">1000</span><span class="p">)</span><span class="w"> </span><span class="k">begin</span>
+</span><span class="ln"><span class="w">      </span><span class="n">drive</span><span class="w"> </span><span class="n">random</span><span class="w"> </span><span class="n">inputs</span><span class="w"> </span><span class="p">(</span><span class="n">at</span><span class="w"> </span><span class="k">negedge</span><span class="p">);</span>
+</span><span class="ln"><span class="w">      </span><span class="n">compute</span><span class="w"> </span><span class="n">what</span><span class="w"> </span><span class="n">should</span><span class="w"> </span><span class="n">come</span><span class="w"> </span><span class="p">(</span><span class="n">model</span><span class="p">);</span>
+</span><span class="ln"><span class="w">      </span><span class="p">@(</span><span class="k">posedge</span><span class="w"> </span><span class="n">clk</span><span class="p">);</span><span class="w"> </span><span class="p">#</span><span class="mh">1</span><span class="p">;</span>
+</span><span class="ln"><span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">out</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="n">expected</span><span class="p">)</span><span class="w"> </span><span class="nb">$display</span><span class="p">(</span><span class="s">"ERROR at %0t"</span><span class="p">,</span><span class="w"> </span><span class="nb">$time</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="k">end</span>
+</span><span class="ln"><span class="w">    </span><span class="nb">$finish</span><span class="p">;</span>
+</span><span class="ln"><span class="w">  </span><span class="k">end</span>
+</span><span class="ln"><span class="k">endmodule</span>
+</span></code></pre><textarea class="raw" hidden>module tb;
+  reg clk = 0; always #5 clk = ~clk;       // clock
+  ...
+  dut u(...);                              // device under test
+  initial begin
+    reset; repeat (1000) begin
+      drive random inputs (at negedge);
+      compute what should come (model);
+      @(posedge clk); #1;
+      if (out !== expected) $display(&quot;ERROR at %0t&quot;, $time);
+    end
+    $finish;
+  end
+endmodule</textarea></div>
+<p>Three ingredients: <strong>random inputs</strong> (you don't think of the nasty cases yourself), a <strong>model</strong> (as simple as possible), and <code>!==</code>, which also notices <code>x</code>.</p>
+<h2 id="24-5-how-the-simulator-thinks"><a class="anchor" href="#24-5-how-the-simulator-thinks">#</a>24.5 How the simulator thinks</h2>
+<p>Time stands still until all events of an instant have been processed. Order: <em>active</em> events (assign, blocking), then <em>all</em> non-blocking assignments at once, and again, until nothing changes (<strong>delta cycles</strong>). Only then does time move to the next event. So "simultaneous" is reproducible, <em>if</em> you keep the rule from 24.2. If you break it, the result depends on the order of execution, and may differ from one simulator to the next: a <strong>race</strong>.</p>
+<div class="exercise" data-eid="24-verilog-ex2"><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">An event simulator in miniature</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>Write the core of a simulator: <code>run(blocks, state, clock_cycles)</code>: <code>blocks</code> is a list of functions; each gets the state (dict) and returns a dict of new values. In each clock cycle call <em>all</em> of them with the same old state, and only then store everything. Return the list of states after each cycle (copies).</p></div><textarea class="ex-starter" hidden>def run(blocks, state, clock_cycles):
+    out = []
+    for _ in range(clock_cycles):
+        for b in blocks:
+            state.update(b(state))
+        out.append(dict(state))
+    return out</textarea><textarea class="ex-tests" hidden>swap = [lambda s: {&quot;a&quot;: s[&quot;b&quot;]}, lambda s: {&quot;b&quot;: s[&quot;a&quot;]}]
+r = run(swap, {&quot;a&quot;: 1, &quot;b&quot;: 2}, 3)
+check([(x[&quot;a&quot;], x[&quot;b&quot;]) for x in r] == [(2, 1), (1, 2), (2, 1)], &quot;two registers swap their contents every clock&quot;)
+r2 = run(swap[::-1], {&quot;a&quot;: 1, &quot;b&quot;: 2}, 3)
+check(r == r2, &quot;the order of the blocks doesn&#x27;t matter&quot;)
+count = [lambda s: {&quot;q&quot;: (s[&quot;q&quot;] + 1) % 4, &quot;wrap&quot;: int(s[&quot;q&quot;] == 3)}]
+check([x[&quot;wrap&quot;] for x in run(count, {&quot;q&quot;: 0, &quot;wrap&quot;: 0}, 8)] == [0, 0, 0, 1, 0, 0, 0, 1], &quot;a counter&quot;)</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · Python with NumPy and the course simulators runs in your browser · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 3 checks your code must pass</summary><div class="answer-body"><ul><li>two registers swap their contents every clock</li><li>the order of the blocks doesn&#x27;t matter</li><li>a counter</li></ul><div class="code" data-lang="python" data-mode="norun"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">swap</span> <span class="o">=</span> <span class="p">[</span><span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="p">{</span><span class="s2">"a"</span><span class="p">:</span> <span class="n">s</span><span class="p">[</span><span class="s2">"b"</span><span class="p">]},</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="p">{</span><span class="s2">"b"</span><span class="p">:</span> <span class="n">s</span><span class="p">[</span><span class="s2">"a"</span><span class="p">]}]</span>
+</span><span class="ln"><span class="n">r</span> <span class="o">=</span> <span class="n">run</span><span class="p">(</span><span class="n">swap</span><span class="p">,</span> <span class="p">{</span><span class="s2">"a"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">:</span> <span class="mi">2</span><span class="p">},</span> <span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="n">check</span><span class="p">([(</span><span class="n">x</span><span class="p">[</span><span class="s2">"a"</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="s2">"b"</span><span class="p">])</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">r</span><span class="p">]</span> <span class="o">==</span> <span class="p">[(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)],</span> <span class="s2">"two registers swap their contents every clock"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">r2</span> <span class="o">=</span> <span class="n">run</span><span class="p">(</span><span class="n">swap</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="p">{</span><span class="s2">"a"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">:</span> <span class="mi">2</span><span class="p">},</span> <span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="n">check</span><span class="p">(</span><span class="n">r</span> <span class="o">==</span> <span class="n">r2</span><span class="p">,</span> <span class="s2">"the order of the blocks doesn't matter"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">count</span> <span class="o">=</span> <span class="p">[</span><span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="p">{</span><span class="s2">"q"</span><span class="p">:</span> <span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="s2">"q"</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"wrap"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="s2">"q"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">3</span><span class="p">)}]</span>
+</span><span class="ln"><span class="n">check</span><span class="p">([</span><span class="n">x</span><span class="p">[</span><span class="s2">"wrap"</span><span class="p">]</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">run</span><span class="p">(</span><span class="n">count</span><span class="p">,</span> <span class="p">{</span><span class="s2">"q"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"wrap"</span><span class="p">:</span> <span class="mi">0</span><span class="p">},</span> <span class="mi">8</span><span class="p">)]</span> <span class="o">==</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="s2">"a counter"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>swap = [lambda s: {&quot;a&quot;: s[&quot;b&quot;]}, lambda s: {&quot;b&quot;: s[&quot;a&quot;]}]
+r = run(swap, {&quot;a&quot;: 1, &quot;b&quot;: 2}, 3)
+check([(x[&quot;a&quot;], x[&quot;b&quot;]) for x in r] == [(2, 1), (1, 2), (2, 1)], &quot;two registers swap their contents every clock&quot;)
+r2 = run(swap[::-1], {&quot;a&quot;: 1, &quot;b&quot;: 2}, 3)
+check(r == r2, &quot;the order of the blocks doesn&#x27;t matter&quot;)
+count = [lambda s: {&quot;q&quot;: (s[&quot;q&quot;] + 1) % 4, &quot;wrap&quot;: int(s[&quot;q&quot;] == 3)}]
+check([x[&quot;wrap&quot;] for x in run(count, {&quot;q&quot;: 0, &quot;wrap&quot;: 0}, 8)] == [0, 0, 0, 1, 0, 0, 0, 1], &quot;a counter&quot;)</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="python" data-mode="norun"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="n">blocks</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">clock_cycles</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">out</span><span class="p">,</span> <span class="n">state</span> <span class="o">=</span> <span class="p">[],</span> <span class="nb">dict</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">clock_cycles</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">updates</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">blocks</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">updates</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">b</span><span class="p">(</span><span class="n">state</span><span class="p">))</span>
+</span><span class="ln">        <span class="n">state</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">updates</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">state</span><span class="p">))</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">out</span>
+</span></code></pre><textarea class="raw" hidden>def run(blocks, state, clock_cycles):
+    out, state = [], dict(state)
+    for _ in range(clock_cycles):
+        updates = {}
+        for b in blocks:
+            updates.update(b(state))
+        state.update(updates)
+        out.append(dict(state))
+    return out</textarea></div><p><strong>Line by line.</strong> The starter behaves like blocking assignments: the second block already sees the change by the first, and the value is copied instead of swapped. Swapping two registers without an auxiliary variable is impossible in software, and quite natural in hardware.</p></div></details></div>
+<div class="quiz" data-qid="24-verilog-q2" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements are correct?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="24-verilog-q2"><span class="opt-text">Several always blocks run at the same time</span></label><label class="opt" data-correct="1"><input type="checkbox" name="24-verilog-q2"><span class="opt-text"><code>!==</code> recognises an unknown value, <code>!=</code> doesn't</span></label><label class="opt" data-correct="0"><input type="checkbox" name="24-verilog-q2"><span class="opt-text"><code>reg</code> always creates a flip-flop</span></label><label class="opt" data-correct="1"><input type="checkbox" name="24-verilog-q2"><span class="opt-text">A test bench may use language features that can't become hardware</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>x != 0</code> gives x, and <code>if (x)</code> counts as false: the mistake is overlooked.</p></div></div>
+<h2 id="challenge-questions"><a class="anchor" href="#challenge-questions">#</a>Challenge questions</h2>
+<ol>
+<li><strong>x is a friend.</strong> After switching on, all registers in the simulation are <code>x</code>. On the FPGA everything worked at once. Should you initialise the registers in the test bench?</li>
+</ol>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>No. The <code>x</code> shows that your circuit relies on a value nobody has set. On a chip, a flip-flop wakes up in a random state: it works in the laboratory on Monday and not on Tuesday. The right remedy is a reset for all registers that control something. (Pure data registers may do without; then nothing may depend on them before they've been written.)</p></div></details>
+<ol start="2">
+<li><strong>Two languages.</strong> Python and Verilog describe the same UART. What can one do that the other can't?</li>
+</ol>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>Verilog describes <em>structure and time</em>: it can be turned into gates, and has parallelism as the normal case. Python describes <em>procedures</em>: ideal for models and tests. That's why many teams write their test benches in Python (<em>cocotb</em>) and the design in Verilog. Languages like Chisel or Amaranth go further and <em>generate</em> Verilog from a program. The hardware thinking remains yours.</p></div></details>
+<h2 id="plan-your-project-a-uart"><a class="anchor" href="#plan-your-project-a-uart">#</a>Plan your project: a UART</h2>
+<p>Two chips talk over one wire: idle = 1, start bit 0, eight data bits (the lowest first), stop bit 1. Each bit lasts <code>DIV</code> clocks. Write transmitter and receiver. The receiver has its own clock that's a little off. How far off may it be?</p>
+<p><strong>What to build.</strong> (1) Transmitter: a shift register with a counter. (2) Receiver: synchroniser, find the start edge, sample in the middle of each bit. (3) Test with random bytes. (4) Increase the difference of the clocks until errors appear.</p>
+<p><strong>Milestones.</strong> ±3 % of tolerance, as in theory (nearly half a bit in ten bits).</p>
+<details class="answer"><summary>Full solution with line-by-line explanation</summary><div class="answer-body"><div class="code runnable" data-lang="python" data-mode=""><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">tinyverilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">simulate</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">DUT</span> <span class="o">=</span> <span class="s2">"""</span>
+</span><span class="ln"><span class="s2">module tx #(parameter DIV = 16)(input clk, input rst_n, input go, input [7:0] data, output line, output busy);</span>
+</span><span class="ln"><span class="s2">  reg [9:0] sh; reg [3:0] left; reg [4:0] t;</span>
+</span><span class="ln"><span class="s2">  assign line = (left == 0) | sh[0];                  // idle: 1</span>
+</span><span class="ln"><span class="s2">  assign busy = (left != 0);</span>
+</span><span class="ln"><span class="s2">  always @(posedge clk)</span>
+</span><span class="ln"><span class="s2">    if (!rst_n) begin left &lt;= 0; t &lt;= 0; sh &lt;= 0; end</span>
+</span><span class="ln"><span class="s2">    else if (!busy) begin</span>
+</span><span class="ln"><span class="s2">      if (go) begin sh &lt;= {1'b1, data, 1'b0}; left &lt;= 10; t &lt;= 0; end</span>
+</span><span class="ln"><span class="s2">    end</span>
+</span><span class="ln"><span class="s2">    else if (t == DIV - 1) begin t &lt;= 0; sh &lt;= sh &gt;&gt; 1; left &lt;= left - 1; end</span>
+</span><span class="ln"><span class="s2">    else t &lt;= t + 1;</span>
+</span><span class="ln"><span class="s2">endmodule</span>
+</span><span class="ln">
+</span><span class="ln"><span class="s2">module rx #(parameter DIV = 16)(input clk, input rst_n, input line, output reg [7:0] data, output reg valid);</span>
+</span><span class="ln"><span class="s2">  reg s1, s2; reg run; reg [4:0] t; reg [3:0] n;</span>
+</span><span class="ln"><span class="s2">  always @(posedge clk) begin s1 &lt;= line; s2 &lt;= s1; end      // two flip-flops against metastability</span>
+</span><span class="ln"><span class="s2">  always @(posedge clk)</span>
+</span><span class="ln"><span class="s2">    if (!rst_n) begin run &lt;= 0; valid &lt;= 0; t &lt;= 0; n &lt;= 0; data &lt;= 0; end</span>
+</span><span class="ln"><span class="s2">    else begin</span>
+</span><span class="ln"><span class="s2">      valid &lt;= 0;</span>
+</span><span class="ln"><span class="s2">      if (!run) begin</span>
+</span><span class="ln"><span class="s2">        if (!s2) begin run &lt;= 1; t &lt;= DIV / 2 - 2; n &lt;= 0; end        // the edge was seen: go to the middle of the bit</span>
+</span><span class="ln"><span class="s2">      end</span>
+</span><span class="ln"><span class="s2">      else if (t != 0) t &lt;= t - 1;</span>
+</span><span class="ln"><span class="s2">      else begin</span>
+</span><span class="ln"><span class="s2">        t &lt;= DIV - 1; n &lt;= n + 1;</span>
+</span><span class="ln"><span class="s2">        if (n == 0) begin if (s2) run &lt;= 0; end                       // only a glitch</span>
+</span><span class="ln"><span class="s2">        else if (n &lt;= 8) data &lt;= {s2, data[7:1]};</span>
+</span><span class="ln"><span class="s2">        else begin run &lt;= 0; valid &lt;= s2; end                         // the stop bit must be 1</span>
+</span><span class="ln"><span class="s2">      end</span>
+</span><span class="ln"><span class="s2">    end</span>
+</span><span class="ln"><span class="s2">endmodule</span>
+</span><span class="ln"><span class="s2">"""</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">test</span><span class="p">(</span><span class="n">period_rx</span><span class="p">,</span> <span class="n">bytes_</span><span class="o">=</span><span class="mi">60</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">simulate</span><span class="p">(</span><span class="n">DUT</span> <span class="o">+</span> <span class="sa">f</span><span class="s2">"""</span>
+</span><span class="ln"><span class="s2">module tb;</span>
+</span><span class="ln"><span class="s2">  reg c1 = 0, c2 = 0, rst_n = 0, go = 0; reg [7:0] d = 0; wire line, busy, valid; wire [7:0] q;</span>
+</span><span class="ln"><span class="s2">  integer k, seed = 11, sent = 0, got = 0, bad = 0; reg [7:0] queue [0:255];</span>
+</span><span class="ln"><span class="s2">  tx a(c1, rst_n, go, d, line, busy);</span>
+</span><span class="ln"><span class="s2">  rx b(c2, rst_n, line, q, valid);</span>
+</span><span class="ln"><span class="s2">  always #500 c1 = ~c1;</span>
+</span><span class="ln"><span class="s2">  always #</span><span class="si">{</span><span class="n">period_rx</span><span class="si">}</span><span class="s2"> c2 = ~c2;</span>
+</span><span class="ln"><span class="s2">  always @(posedge c2) if (rst_n &amp;&amp; valid) begin</span>
+</span><span class="ln"><span class="s2">    if (q !== queue[got]) bad = bad + 1;</span>
+</span><span class="ln"><span class="s2">    got = got + 1;</span>
+</span><span class="ln"><span class="s2">  end</span>
+</span><span class="ln"><span class="s2">  initial begin</span>
+</span><span class="ln"><span class="s2">    repeat (4) @(negedge c1); rst_n = 1;</span>
+</span><span class="ln"><span class="s2">    for (k = 0; k &lt; </span><span class="si">{</span><span class="n">bytes_</span><span class="si">}</span><span class="s2">; k = k + 1) begin</span>
+</span><span class="ln"><span class="s2">      @(negedge c1); d = $random(seed); queue[sent] = d; sent = sent + 1; go = 1;</span>
+</span><span class="ln"><span class="s2">      @(negedge c1); go = 0;</span>
+</span><span class="ln"><span class="s2">      while (busy) @(negedge c1);</span>
+</span><span class="ln"><span class="s2">      repeat (20) @(negedge c1);</span>
+</span><span class="ln"><span class="s2">    end</span>
+</span><span class="ln"><span class="s2">    repeat (60) @(negedge c1);</span>
+</span><span class="ln"><span class="s2">    $display("%0d %0d %0d", sent, got, bad); $finish;</span>
+</span><span class="ln"><span class="s2">  end</span>
+</span><span class="ln"><span class="s2">endmodule"""</span><span class="p">,</span> <span class="n">until</span><span class="o">=</span><span class="mi">10</span> <span class="o">**</span> <span class="mi">9</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">for</span> <span class="n">off</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="o">-</span><span class="mi">5</span><span class="p">,</span> <span class="o">-</span><span class="mi">7</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">sent</span><span class="p">,</span> <span class="n">got</span><span class="p">,</span> <span class="n">bad</span> <span class="o">=</span> <span class="nb">map</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">test</span><span class="p">(</span><span class="mi">500</span> <span class="o">+</span> <span class="mi">5</span> <span class="o">*</span> <span class="n">off</span><span class="p">))</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"receiver clock </span><span class="si">{</span><span class="o">-</span><span class="n">off</span><span class="si">:</span><span class="s2">+3d</span><span class="si">}</span><span class="s2"> %: </span><span class="si">{</span><span class="n">sent</span><span class="si">}</span><span class="s2"> bytes sent, </span><span class="si">{</span><span class="n">got</span><span class="si">}</span><span class="s2"> received, </span><span class="si">{</span><span class="n">bad</span><span class="si">}</span><span class="s2"> wrong </span><span class="si">{</span><span class="s1">''</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">got</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">sent</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="n">bad</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'  &lt;- fails'</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>from tinyverilog import simulate
+
+DUT = &quot;&quot;&quot;
+module tx #(parameter DIV = 16)(input clk, input rst_n, input go, input [7:0] data, output line, output busy);
+  reg [9:0] sh; reg [3:0] left; reg [4:0] t;
+  assign line = (left == 0) | sh[0];                  // idle: 1
+  assign busy = (left != 0);
+  always @(posedge clk)
+    if (!rst_n) begin left &lt;= 0; t &lt;= 0; sh &lt;= 0; end
+    else if (!busy) begin
+      if (go) begin sh &lt;= {1&#x27;b1, data, 1&#x27;b0}; left &lt;= 10; t &lt;= 0; end
+    end
+    else if (t == DIV - 1) begin t &lt;= 0; sh &lt;= sh &gt;&gt; 1; left &lt;= left - 1; end
+    else t &lt;= t + 1;
+endmodule
+
+module rx #(parameter DIV = 16)(input clk, input rst_n, input line, output reg [7:0] data, output reg valid);
+  reg s1, s2; reg run; reg [4:0] t; reg [3:0] n;
+  always @(posedge clk) begin s1 &lt;= line; s2 &lt;= s1; end      // two flip-flops against metastability
+  always @(posedge clk)
+    if (!rst_n) begin run &lt;= 0; valid &lt;= 0; t &lt;= 0; n &lt;= 0; data &lt;= 0; end
+    else begin
+      valid &lt;= 0;
+      if (!run) begin
+        if (!s2) begin run &lt;= 1; t &lt;= DIV / 2 - 2; n &lt;= 0; end        // the edge was seen: go to the middle of the bit
+      end
+      else if (t != 0) t &lt;= t - 1;
+      else begin
+        t &lt;= DIV - 1; n &lt;= n + 1;
+        if (n == 0) begin if (s2) run &lt;= 0; end                       // only a glitch
+        else if (n &lt;= 8) data &lt;= {s2, data[7:1]};
+        else begin run &lt;= 0; valid &lt;= s2; end                         // the stop bit must be 1
+      end
+    end
+endmodule
+&quot;&quot;&quot;
+
+def test(period_rx, bytes_=60):
+    return simulate(DUT + f&quot;&quot;&quot;
+module tb;
+  reg c1 = 0, c2 = 0, rst_n = 0, go = 0; reg [7:0] d = 0; wire line, busy, valid; wire [7:0] q;
+  integer k, seed = 11, sent = 0, got = 0, bad = 0; reg [7:0] queue [0:255];
+  tx a(c1, rst_n, go, d, line, busy);
+  rx b(c2, rst_n, line, q, valid);
+  always #500 c1 = ~c1;
+  always #{period_rx} c2 = ~c2;
+  always @(posedge c2) if (rst_n &amp;&amp; valid) begin
+    if (q !== queue[got]) bad = bad + 1;
+    got = got + 1;
+  end
+  initial begin
+    repeat (4) @(negedge c1); rst_n = 1;
+    for (k = 0; k &lt; {bytes_}; k = k + 1) begin
+      @(negedge c1); d = $random(seed); queue[sent] = d; sent = sent + 1; go = 1;
+      @(negedge c1); go = 0;
+      while (busy) @(negedge c1);
+      repeat (20) @(negedge c1);
+    end
+    repeat (60) @(negedge c1);
+    $display(&quot;%0d %0d %0d&quot;, sent, got, bad); $finish;
+  end
+endmodule&quot;&quot;&quot;, until=10 ** 9).split()
+
+for off in (0, 2, 3, 4, 5, 7, -2, -3, -4, -5, -7):
+    sent, got, bad = map(int, test(500 + 5 * off))
+    print(f&quot;receiver clock {-off:+3d} %: {sent} bytes sent, {got} received, {bad} wrong {&#x27;&#x27; if got == sent and not bad else &#x27;  &lt;- fails&#x27;}&quot;)</textarea></div>
+<p><strong>Transmitter.</strong> Start bit, data and stop bit together in a 10-bit shift register: no state machine needed. <code>left</code> counts the bits.</p>
+<p><strong>Receiver.</strong> After the falling edge it waits half a bit and looks whether it's still 0 (otherwise it was a disturbance). Then once per bit. At each start edge it aligns itself anew: so the errors of the clocks don't add up beyond one byte.</p>
+<p><strong>The two clocks</strong> have different periods, and so their edges drift past each other: every phase relation occurs in the test.</p>
+<p><strong>Reading the results.</strong> Up to about ±4 % everything is right. In theory the last sample (the 10th bit) may shift by half a bit: 0.5/9.5 = 5.3 %, minus the uncertainty of finding the edge (1/16 of a bit) and the delay of the synchroniser. Since both sides may deviate, one demands ±2 % of each. A quartz reaches it with a factor of a thousand to spare, an RC oscillator only after calibration.</p></div></details>
+<h2 id="fifty-sources-one-chapter"><a class="anchor" href="#fifty-sources-one-chapter">#</a>Fifty sources, one chapter</h2>
+<div class="mergebox"><div class="sc-h">What they agree on</div><p>Non-blocking in clocked blocks, blocking in combinational ones.</p><div class="sc-h">What each source adds</div><ul class="mergelist"><li><a href="../book-map.html#book-palnitkar"><b>Palnitkar</b></a> teaches the language from the beginning.<div class="chaps"></div></li><li><a href="../book-map.html#book-harris"><b>Harris &amp; Harris</b></a> shows Verilog and VHDL next to each other, with the hardware they become.<div class="chaps"><span class="chap">Ch. 4: Hardware Description Languages <span class="muted">→ 24.1, 24.2, 24.4</span></span></div></li><li><a href="../book-map.html#book-mano"><b>Mano &amp; Ciletti</b></a> uses it for all classical circuits.<div class="chaps"><span class="chap">Ch. 6: Registers and Counters <span class="muted">→ 24.2</span></span><span class="chap">Ch. 8: Design at the Register Transfer Level <span class="muted">→ 24.3</span></span></div></li><li><a href="../book-map.html#book-spear"><b>Spear &amp; Tumbush</b></a> makes test benches a discipline of its own.<div class="chaps"></div></li><li><a href="../book-map.html#book-weste"><b>Weste &amp; Harris</b></a> lists which style becomes which circuit.<div class="chaps"></div></li></ul><details class="morebooks"><summary>1 more source with a chapter on this</summary><ul class="mergelist"><li><a href="../book-map.html#book-horowitz"><b>Horowitz &amp; Hill</b></a><div class="chaps"><span class="chap">Ch. 11: Programmable Logic Devices <span class="muted">→ 24.3</span></span></div></li></ul></details><div class="sc-h">Where they differ</div><p>Newer books write SystemVerilog, with logic and always_ff. The ideas are the same, and this course's simulator reads both.</p><p class="small muted">"Ch. 3 → 5.1" means: the main topics of Chapter 3 of that source are taught in section 5.1 here.</p></div>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="24-verilog">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="23-memories.html">← 23. Memories</a><a class="next" href="25-processor.html">25. Build a Processor →</a></nav>
+</article><footer class="tenfoot"><details><summary><b>The fifty sources behind this course</b></summary><ol><li><a href="../book-map.html#book-horowitz">The Art of Electronics</a> <span class="muted">Paul Horowitz, Winfield Hill</span></li><li><a href="../book-map.html#book-sedra">Microelectronic Circuits</a> <span class="muted">Adel S. Sedra, Kenneth C. Smith</span></li><li><a href="../book-map.html#book-razavi">Design of Analog CMOS Integrated Circuits</a> <span class="muted">Behzad Razavi</span></li><li><a href="../book-map.html#book-razavimicro">Fundamentals of Microelectronics</a> <span class="muted">Behzad Razavi</span></li><li><a href="../book-map.html#book-razavirf">RF Microelectronics</a> <span class="muted">Behzad Razavi</span></li><li><a href="../book-map.html#book-gray">Analysis and Design of Analog Integrated Circuits</a> <span class="muted">Paul R. Gray, Paul J. Hurst, Stephen H. Lewis, Robert G. Meyer</span></li><li><a href="../book-map.html#book-allen">CMOS Analog Circuit Design</a> <span class="muted">Phillip E. Allen, Douglas R. Holberg</span></li><li><a href="../book-map.html#book-carusone">Analog Integrated Circuit Design</a> <span class="muted">Tony Chan Carusone, David A. Johns, Kenneth W. Martin</span></li><li><a href="../book-map.html#book-baker">CMOS: Circuit Design, Layout, and Simulation</a> <span class="muted">R. Jacob Baker</span></li><li><a href="../book-map.html#book-weste">CMOS VLSI Design</a> <span class="muted">Neil H. E. Weste, David Money Harris</span></li><li><a href="../book-map.html#book-rabaey">Digital Integrated Circuits</a> <span class="muted">Jan M. Rabaey, Anantha Chandrakasan, Borivoje Nikolić</span></li><li><a href="../book-map.html#book-meadconway">Introduction to VLSI Systems</a> <span class="muted">Carver Mead, Lynn Conway</span></li><li><a href="../book-map.html#book-sutherland">Logical Effort: Designing Fast CMOS Circuits</a> <span class="muted">Ivan Sutherland, Bob Sproull, David Harris</span></li><li><a href="../book-map.html#book-harris">Digital Design and Computer Architecture, RISC-V Edition</a> <span class="muted">Sarah L. Harris, David Harris</span></li><li><a href="../book-map.html#book-patterson">Computer Organization and Design, RISC-V Edition</a> <span class="muted">David A. Patterson, John L. Hennessy</span></li><li><a href="../book-map.html#book-riscv">The RISC-V Instruction Set Manual</a> <span class="muted">RISC-V International</span></li><li><a href="../book-map.html#book-mano">Digital Design</a> <span class="muted">M. Morris Mano, Michael D. Ciletti</span></li><li><a href="../book-map.html#book-palnitkar">Verilog HDL: A Guide to Digital Design and Synthesis</a> <span class="muted">Samir Palnitkar</span></li><li><a href="../book-map.html#book-parhami">Computer Arithmetic: Algorithms and Hardware Designs</a> <span class="muted">Behrooz Parhami</span></li><li><a href="../book-map.html#book-agarwal">Foundations of Analog and Digital Electronic Circuits</a> <span class="muted">Anant Agarwal, Jeffrey H. Lang</span></li><li><a href="../book-map.html#book-nilsson">Electric Circuits</a> <span class="muted">James W. Nilsson, Susan A. Riedel</span></li><li><a href="../book-map.html#book-alexander">Fundamentals of Electric Circuits</a> <span class="muted">Charles K. Alexander, Matthew N. O. Sadiku</span></li><li><a href="../book-map.html#book-kuphaldt">Lessons in Electric Circuits</a> <span class="muted">Tony R. Kuphaldt</span></li><li><a href="../book-map.html#book-scherz">Practical Electronics for Inventors</a> <span class="muted">Paul Scherz, Simon Monk</span></li><li><a href="../book-map.html#book-streetman">Solid State Electronic Devices</a> <span class="muted">Ben G. Streetman, Sanjay Kumar Banerjee</span></li><li><a href="../book-map.html#book-sze">Physics of Semiconductor Devices</a> <span class="muted">Simon M. Sze, Kwok K. Ng</span></li><li><a href="../book-map.html#book-neamen">Semiconductor Physics and Devices</a> <span class="muted">Donald A. Neamen</span></li><li><a href="../book-map.html#book-hu">Modern Semiconductor Devices for Integrated Circuits</a> <span class="muted">Chenming Calvin Hu</span></li><li><a href="../book-map.html#book-tsividis">Operation and Modeling of the MOS Transistor</a> <span class="muted">Yannis Tsividis, Colin McAndrew</span></li><li><a href="../book-map.html#book-nagel">SPICE2: A Computer Program to Simulate Semiconductor Circuits</a> <span class="muted">Laurence W. Nagel</span></li><li><a href="../book-map.html#book-najm">Circuit Simulation</a> <span class="muted">Farid N. Najm</span></li><li><a href="../book-map.html#book-erickson">Fundamentals of Power Electronics</a> <span class="muted">Robert W. Erickson, Dragan Maksimović</span></li><li><a href="../book-map.html#book-pelgrom">Analog-to-Digital Conversion</a> <span class="muted">Marcel J. M. Pelgrom</span></li><li><a href="../book-map.html#book-schreier">Understanding Delta-Sigma Data Converters</a> <span class="muted">Shanthi Pavan, Richard Schreier, Gabor C. Temes</span></li><li><a href="../book-map.html#book-carter">Op Amps for Everyone</a> <span class="muted">Bruce Carter, Ron Mancini</span></li><li><a href="../book-map.html#book-gardner">Phaselock Techniques</a> <span class="muted">Floyd M. Gardner</span></li><li><a href="../book-map.html#book-lee">The Design of CMOS Radio-Frequency Integrated Circuits</a> <span class="muted">Thomas H. Lee</span></li><li><a href="../book-map.html#book-pozar">Microwave Engineering</a> <span class="muted">David M. Pozar</span></li><li><a href="../book-map.html#book-demicheli">Synthesis and Optimization of Digital Circuits</a> <span class="muted">Giovanni De Micheli</span></li><li><a href="../book-map.html#book-kahng">VLSI Physical Design: From Graph Partitioning to Timing Closure</a> <span class="muted">Andrew B. Kahng, Jens Lienig, Igor L. Markov, Jin Hu</span></li><li><a href="../book-map.html#book-bhasker">Static Timing Analysis for Nanometer Designs</a> <span class="muted">J. Bhasker, Rakesh Chadha</span></li><li><a href="../book-map.html#book-bushnell">Essentials of Electronic Testing</a> <span class="muted">Michael L. Bushnell, Vishwani D. Agrawal</span></li><li><a href="../book-map.html#book-spear">SystemVerilog for Verification</a> <span class="muted">Chris Spear, Greg Tumbush</span></li><li><a href="../book-map.html#book-hastings">The Art of Analog Layout</a> <span class="muted">Alan Hastings</span></li><li><a href="../book-map.html#book-plummer">Silicon VLSI Technology</a> <span class="muted">James D. Plummer, Michael D. Deal, Peter B. Griffin</span></li><li><a href="../book-map.html#book-openroad">OpenROAD documentation</a> <span class="muted">The OpenROAD Project</span></li><li><a href="../book-map.html#book-bogatin">Signal and Power Integrity – Simplified</a> <span class="muted">Eric Bogatin</span></li><li><a href="../book-map.html#book-johnson">High-Speed Digital Design: A Handbook of Black Magic</a> <span class="muted">Howard Johnson, Martin Graham</span></li><li><a href="../book-map.html#book-ott">Electromagnetic Compatibility Engineering</a> <span class="muted">Henry W. Ott</span></li><li><a href="../book-map.html#book-white">Making Embedded Systems</a> <span class="muted">Elecia White</span></li></ol></details></footer></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js?v=a1f06ff216" defer></script>
+<script src="../assets/widgets.js?v=a1f06ff216" defer></script>
+<script src="../assets/livesim.js?v=a1f06ff216" defer></script>
+<script src="../assets/schematic.js?v=a1f06ff216" defer></script>
+<script src="../assets/studios.js?v=a1f06ff216" defer></script>
+<script src="../assets/app.js?v=a1f06ff216" defer></script>
+<script src="../assets/glossary.js?v=a1f06ff216" defer></script>
+<script src="../assets/booklayer.js?v=a1f06ff216" defer></script>
+</body>
+</html>

@@ -350,6 +350,33 @@ print("\\n@@" + json.dumps({"end": max(s.time, 1), "done": s.finished, "sig": [{
     "8-bit adder": { src: `module fa(input a, b, c, output s, co);\n  assign s = a ^ b ^ c;\n  assign co = a & b | c & (a ^ b);\nendmodule\n\nmodule adder #(parameter N = 8)(input [N-1:0] a, b, output [N:0] s);\n  wire [N:0] c;\n  assign c[0] = 0;\n  assign s[N] = c[N];\n  genvar i;\n  generate for (i = 0; i < N; i = i + 1) begin : g\n    fa f(a[i], b[i], c[i], s[i], c[i+1]);\n  end endgenerate\nendmodule\n`, period: 2 },
     "4-bit ALU with register": { src: `module alu4(input clk, rst_n, input [1:0] op, input [3:0] a, b, output reg [3:0] y, output zero);\n  assign zero = y == 0;\n  always @(posedge clk or negedge rst_n)\n    if (!rst_n) y <= 0;\n    else case (op)\n      2'd0: y <= a + b;\n      2'd1: y <= a - b;\n      2'd2: y <= a & b;\n      2'd3: y <= a ^ b;\n    endcase\nendmodule\n`, period: 1.5 },
     "FIFO, 4 words of 4 bits": { src: strip("FIFO").replace("W = 8", "W = 4").split("module tb")[0], period: 2 },
+    "tiny4: a 4-bit processor (Module 33)": { period: 3.3, src: `module tiny4(input clk, input rst_n, input [7:0] ins, input [3:0] in, output reg [3:0] pc, output reg [3:0] out);
+  reg [3:0] a, b; reg c;
+  wire [3:0] op = ins[7:4], n = ins[3:0];
+  wire sub = (op == 4'd3), imm = (op == 4'd1);
+  wire [3:0] y = imm ? n : sub ? ~b : b;
+  wire [4:0] sum = {1'b0, a} + {1'b0, y} + {4'b0, sub};       // one adder for three instructions
+  wire arith = (op == 4'd1) | (op == 4'd2) | sub;
+  wire jump = (op == 4'd9) | (op == 4'd10 & c) | (op == 4'd11 & a == 4'd0);
+  always @(posedge clk)
+    if (!rst_n) begin pc <= 0; out <= 0; a <= 0; b <= 0; c <= 0; end
+    else begin
+      if (jump) pc <= n;
+      else if (op != 4'd15) pc <= pc + 4'd1;
+      if (arith) c <= sum[4];
+      if (op == 4'd8) out <= a;
+      if (op == 4'd4 | op == 4'd12) b <= a;
+      case (op)
+        4'd0: a <= n;
+        4'd1, 4'd2, 4'd3: a <= sum[3:0];
+        4'd5: a <= a & b;
+        4'd6: a <= a ^ b;
+        4'd7: a <= in;
+        4'd12: a <= b;
+        default: a <= a;
+      endcase
+    end
+endmodule` },
   };
   const STEPS = [["lint", "Check the Verilog"], ["synthesize", "Synthesis"], ["map_cells", "Map to cells"], ["buffer", "Buffers"], ["place", "Placement"], ["clock_tree", "Clock tree"], ["route", "Routing"], ["timing", "Timing"], ["power", "Equivalence, power"], ["drc", "Design rules"], ["lvs", "Layout = netlist"]];
   const LAY = { nwell: "#efe9c8", diff: "#7fc97f", poly: "#e4576e", metal1: "#4a90d9", metal2: "#9b59b6", metal3: "#e67e22", metal4: "#16a085", metal5: "#c0a000" };

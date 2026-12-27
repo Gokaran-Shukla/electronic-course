@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capstone: Your Own Chip, from the Idea to the GDS File · Electronics Mastery</title>
+<meta name="description" content="From Ohm's law to a finished chip: circuits, semiconductors, analog and digital design, Verilog, processors, layout, timing, boards and radio. With four simulators that run in your browser">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text x='50' y='68' text-anchor='middle' fill='white' font-family='serif' font-weight='bold' font-size='54'>E</text></svg>">
+<script>try{var t=localStorage.getItem('electronics-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/katex/katex.min.css?v=a1f06ff216">
+<link rel="stylesheet" href="../assets/style.css?v=a1f06ff216">
+<link rel="stylesheet" href="../assets/pygments.css?v=a1f06ff216">
+<link rel="stylesheet" href="../assets/booklayer.css?v=a1f06ff216">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html"><span class="logo">E</span> <span>Electronics Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../book-map.html">Book Map</a>
+    <a href="../glossary.html">Glossary</a>
+    <a href="../schematic.html">Schematic</a>
+    <a href="../spice.html">SPICE</a>
+    <a href="../verilog.html">Verilog</a>
+    <a href="../vlsi.html">VLSI House</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class="side-part">Part I · Circuits</li><li class=""><a href="../modules/01-voltage-current-power.html" data-mod="01-voltage-current-power"><span class="mnum">1</span><span class="mtitle">Voltage, Current, Resistance, Power</span><span class="mprog" data-mod="01-voltage-current-power"></span></a></li><li class=""><a href="../modules/02-kirchhoff.html" data-mod="02-kirchhoff"><span class="mnum">2</span><span class="mtitle">Kirchhoff&#x27;s Laws and How to Solve Any Circuit</span><span class="mprog" data-mod="02-kirchhoff"></span></a></li><li class=""><a href="../modules/03-theorems.html" data-mod="03-theorems"><span class="mnum">3</span><span class="mtitle">Thinking in Equivalents: Thévenin, Superposition, Controlled Sources</span><span class="mprog" data-mod="03-theorems"></span></a></li><li class=""><a href="../modules/04-transients.html" data-mod="04-transients"><span class="mnum">4</span><span class="mtitle">Capacitors, Inductors and Time</span><span class="mprog" data-mod="04-transients"></span></a></li><li class=""><a href="../modules/05-ac.html" data-mod="05-ac"><span class="mnum">5</span><span class="mtitle">Alternating Current and Phasors</span><span class="mprog" data-mod="05-ac"></span></a></li><li class=""><a href="../modules/06-filters.html" data-mod="06-filters"><span class="mnum">6</span><span class="mtitle">Frequency Response and Filters</span><span class="mprog" data-mod="06-filters"></span></a></li><li class="side-part">Part II · Devices</li><li class=""><a href="../modules/07-diode.html" data-mod="07-diode"><span class="mnum">7</span><span class="mtitle">Semiconductors and the Diode</span><span class="mprog" data-mod="07-diode"></span></a></li><li class=""><a href="../modules/08-bjt.html" data-mod="08-bjt"><span class="mnum">8</span><span class="mtitle">The Bipolar Transistor</span><span class="mprog" data-mod="08-bjt"></span></a></li><li class=""><a href="../modules/09-mosfet.html" data-mod="09-mosfet"><span class="mnum">9</span><span class="mtitle">The MOSFET</span><span class="mprog" data-mod="09-mosfet"></span></a></li><li class=""><a href="../modules/10-simulator.html" data-mod="10-simulator"><span class="mnum">10</span><span class="mtitle">How a Circuit Simulator Works</span><span class="mprog" data-mod="10-simulator"></span></a></li><li class="side-part">Part III · Analog</li><li class=""><a href="../modules/11-amplifiers.html" data-mod="11-amplifiers"><span class="mnum">11</span><span class="mtitle">Single-Stage Amplifiers</span><span class="mprog" data-mod="11-amplifiers"></span></a></li><li class=""><a href="../modules/12-opamp-design.html" data-mod="12-opamp-design"><span class="mnum">12</span><span class="mtitle">Differential Pairs, Current Mirrors, and an Op-Amp Inside</span><span class="mprog" data-mod="12-opamp-design"></span></a></li><li class=""><a href="../modules/13-opamps.html" data-mod="13-opamps"><span class="mnum">13</span><span class="mtitle">Circuits with Operational Amplifiers</span><span class="mprog" data-mod="13-opamps"></span></a></li><li class=""><a href="../modules/14-feedback.html" data-mod="14-feedback"><span class="mnum">14</span><span class="mtitle">Feedback and Stability</span><span class="mprog" data-mod="14-feedback"></span></a></li><li class=""><a href="../modules/15-noise.html" data-mod="15-noise"><span class="mnum">15</span><span class="mtitle">Noise and Distortion</span><span class="mprog" data-mod="15-noise"></span></a></li><li class=""><a href="../modules/16-oscillators.html" data-mod="16-oscillators"><span class="mnum">16</span><span class="mtitle">Oscillators, Clocks and Phase-Locked Loops</span><span class="mprog" data-mod="16-oscillators"></span></a></li><li class=""><a href="../modules/17-power.html" data-mod="17-power"><span class="mnum">17</span><span class="mtitle">Power Supplies and Converters</span><span class="mprog" data-mod="17-power"></span></a></li><li class=""><a href="../modules/18-converters.html" data-mod="18-converters"><span class="mnum">18</span><span class="mtitle">Between Analog and Digital: Data Converters</span><span class="mprog" data-mod="18-converters"></span></a></li><li class="side-part">Part IV · Digital</li><li class=""><a href="../modules/19-cmos-gates.html" data-mod="19-cmos-gates"><span class="mnum">19</span><span class="mtitle">CMOS Gates: Delay, Power, Size</span><span class="mprog" data-mod="19-cmos-gates"></span></a></li><li class=""><a href="../modules/20-boolean.html" data-mod="20-boolean"><span class="mnum">20</span><span class="mtitle">Boolean Algebra and Combinational Logic</span><span class="mprog" data-mod="20-boolean"></span></a></li><li class=""><a href="../modules/21-sequential.html" data-mod="21-sequential"><span class="mnum">21</span><span class="mtitle">Flip-Flops, State Machines and Timing</span><span class="mprog" data-mod="21-sequential"></span></a></li><li class=""><a href="../modules/22-arithmetic.html" data-mod="22-arithmetic"><span class="mnum">22</span><span class="mtitle">Arithmetic Circuits</span><span class="mprog" data-mod="22-arithmetic"></span></a></li><li class=""><a href="../modules/23-memories.html" data-mod="23-memories"><span class="mnum">23</span><span class="mtitle">Memories</span><span class="mprog" data-mod="23-memories"></span></a></li><li class=""><a href="../modules/24-verilog.html" data-mod="24-verilog"><span class="mnum">24</span><span class="mtitle">Verilog and Test Benches</span><span class="mprog" data-mod="24-verilog"></span></a></li><li class=""><a href="../modules/25-processor.html" data-mod="25-processor"><span class="mnum">25</span><span class="mtitle">Build a Processor</span><span class="mprog" data-mod="25-processor"></span></a></li><li class="side-part">Part V · The Chip</li><li class=""><a href="../modules/26-fabrication.html" data-mod="26-fabrication"><span class="mnum">26</span><span class="mtitle">How a Chip Is Made, and How It&#x27;s Drawn</span><span class="mprog" data-mod="26-fabrication"></span></a></li><li class=""><a href="../modules/27-synthesis.html" data-mod="27-synthesis"><span class="mnum">27</span><span class="mtitle">Synthesis: From Verilog to Gates</span><span class="mprog" data-mod="27-synthesis"></span></a></li><li class=""><a href="../modules/28-place-route.html" data-mod="28-place-route"><span class="mnum">28</span><span class="mtitle">Placement and Routing</span><span class="mprog" data-mod="28-place-route"></span></a></li><li class=""><a href="../modules/29-timing.html" data-mod="29-timing"><span class="mnum">29</span><span class="mtitle">Timing Closure and the Clock</span><span class="mprog" data-mod="29-timing"></span></a></li><li class=""><a href="../modules/30-verification.html" data-mod="30-verification"><span class="mnum">30</span><span class="mtitle">Verification and Test</span><span class="mprog" data-mod="30-verification"></span></a></li><li class=""><a href="../modules/31-power.html" data-mod="31-power"><span class="mnum">31</span><span class="mtitle">Low Power and the Power Grid</span><span class="mprog" data-mod="31-power"></span></a></li><li class=""><a href="../modules/32-analog-layout.html" data-mod="32-analog-layout"><span class="mnum">32</span><span class="mtitle">Analog Layout and Matching</span><span class="mprog" data-mod="32-analog-layout"></span></a></li><li class="active"><a href="../modules/33-capstone.html" data-mod="33-capstone"><span class="mnum">33</span><span class="mtitle">Capstone: Your Own Chip, from the Idea to the GDS File</span><span class="mprog" data-mod="33-capstone"></span></a></li><li class=""><a href="../modules/34-real-silicon.html" data-mod="34-real-silicon"><span class="mnum">34</span><span class="mtitle">Real Silicon: Open Tools, Shared Wafers, First Light</span><span class="mprog" data-mod="34-real-silicon"></span></a></li><li class="side-part">Part VI · Systems</li><li class=""><a href="../modules/35-signal-integrity.html" data-mod="35-signal-integrity"><span class="mnum">35</span><span class="mtitle">Boards, Cables and Signal Integrity</span><span class="mprog" data-mod="35-signal-integrity"></span></a></li><li class=""><a href="../modules/36-radio.html" data-mod="36-radio"><span class="mnum">36</span><span class="mtitle">Radio: Circuits at Gigahertz</span><span class="mprog" data-mod="36-radio"></span></a></li><li class=""><a href="../modules/37-embedded.html" data-mod="37-embedded"><span class="mnum">37</span><span class="mtitle">Sensors, Microcontrollers and a Complete Device</span><span class="mprog" data-mod="37-embedded"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a> · <a href="../book-map.html">Book map</a> · <a href="../glossary.html">Glossary</a> <br>Studios: <a href="../schematic.html">Schematic</a> · <a href="../spice.html">SPICE</a> · <a href="../verilog.html">Verilog</a> · <a href="../vlsi.html">VLSI House</a> · <a href="../lab.html">Python lab</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="33-capstone">
+  <div class="module-hero">
+    <div class="kicker">Module 33 <span class="pill focus">★★★ Capstone</span><span class="pill">⏱ 12 h</span><span class="pill">2 quizzes</span><span class="pill">2 exercises</span><span class="pill">0 interactive</span></div>
+    <h1>Capstone: Your Own Chip, from the Idea to the GDS File</h1>
+    <p class="lede">Everything at once. You specify a small computer, write it in Verilog, test it, let the tools turn it into gates, cells and wires, analyse timing and power, check the layout, and simulate the gates with the wire delays. At the end there&#x27;s a file that a chip factory could read. Project - a 4-bit processor of 170 cells and 1700 transistors that computes a program on your layout.</p>
+    <div class="mod-score" data-mod="33-capstone"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#33-1-what-a-project-looks-like">33.1 What a project looks like</a></li><li><a href="#33-2-the-specification">33.2 The specification</a></li><li><a href="#33-3-the-checklist-before-tape-out">33.3 The checklist before tape-out</a></li><li><a href="#33-4-and-in-reality">33.4 And in reality?</a></li><li><a href="#challenge-questions">Challenge questions</a></li><li><a href="#plan-your-project-tiny4">Plan your project: tiny4</a></li><li><a href="#fifty-sources-one-chapter">Fifty sources, one chapter</a></li></ol></details>
+  <p>You know all the steps now. In this module you go through them once from beginning to end, as in a real project, only smaller. The course's own tool chain (<em>tinychip</em>) does the work. You've programmed each of its steps yourself in the past modules.</p>
+<div class="startcard" data-second="33.3"><div class="sc-h">In plain words</div><p>From the idea to a file that a factory could read. You go the whole way once, and the chip calculates.</p><div class="sc-h">When you finish, you can</div><ul><li>write a specification and a model</li><li>take a design through all the steps</li><li>judge whether a chip is ready</li></ul><div class="sc-h">Words you will meet <span class="sc-tip">tap one for its meaning</span></div><div class="chips"><button type="button" class="gl chip" data-g="golden-model">golden model</button><button type="button" class="gl chip" data-g="signoff">signoff</button><button type="button" class="gl chip" data-g="gds">GDS</button><button type="button" class="gl chip" data-g="tape-out">tape-out</button><button type="button" class="gl chip" data-g="equivalence-checking">equivalence checking</button></div></div>
+
+<h2 id="33-1-what-a-project-looks-like"><a class="anchor" href="#33-1-what-a-project-looks-like">#</a>33.1 What a project looks like</h2>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Share of the time</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>specification</td>
+<td>10 %</td>
+<td>what it should do, how fast, how large, which pins</td>
+</tr>
+<tr>
+<td>RTL (Verilog)</td>
+<td>20 %</td>
+<td>the design</td>
+</tr>
+<tr>
+<td>verification</td>
+<td>40 %</td>
+<td>trust</td>
+</tr>
+<tr>
+<td>physical design</td>
+<td>25 %</td>
+<td>layout that meets its timing</td>
+</tr>
+<tr>
+<td>signoff</td>
+<td>5 %</td>
+<td>all checks green → tape-out</td>
+</tr>
+</tbody>
+</table>
+<p>The most expensive mistakes are made in the first phase. Write the specification so precisely that somebody else could build the chip from it.</p>
+<h2 id="33-2-the-specification"><a class="anchor" href="#33-2-the-specification">#</a>33.2 The specification</h2>
+<p><strong>tiny4</strong>: a processor with 4-bit data. Accumulator <code>A</code>, register <code>B</code>, carry <code>C</code>, program counter with 4 bits. The program comes from outside: the chip puts out the address <code>pc</code>, and receives the 8-bit instruction <code>ins</code> = (code, operand n).</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Name</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>LDI n</code></td>
+<td>A = n</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>ADDI n</code></td>
+<td>A = A + n, C = carry</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>ADD</code></td>
+<td>A = A + B, C = carry</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>SUB</code></td>
+<td>A = A − B, C = 1 if no borrow</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>TAB</code></td>
+<td>B = A</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>AND</code></td>
+<td>A = A &amp; B</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>XOR</code></td>
+<td>A = A ^ B</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>IN</code></td>
+<td>A = inputs</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>OUT</code></td>
+<td>outputs = A</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>JMP n</code></td>
+<td>pc = n</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>JC n</code></td>
+<td>if C: pc = n</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>JZ n</code></td>
+<td>if A = 0: pc = n</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>SWAP</code></td>
+<td>exchange A and B</td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>HALT</code></td>
+<td>stay</td>
+</tr>
+</tbody>
+</table>
+<p>One instruction per clock. Goal: 300 MHz. Everything not mentioned does nothing.</p>
+<div class="exercise" data-eid="33-capstone-ex1"><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">The model first</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>Before the Verilog comes the model (the <em>golden reference</em>). Write <code>run(program, inputs=0, steps=100)</code>: <code>program</code> is a list of up to 16 pairs (code, n); empty places are HALT. Return (A, B, C, pc, list of all values put out). Everything starts at 0.</p></div><textarea class="ex-starter" hidden>def run(program, inputs=0, steps=100):
+    A = B = C = pc = 0
+    out = []
+    program = program + [(15, 0)] * (16 - len(program))
+    for _ in range(steps):
+        op, n = program[pc]
+        pc = (pc + 1) % 16
+        if op == 0: A = n
+        elif op == 1: A = A + n
+        elif op == 8: out.append(A)
+        elif op == 9: pc = n
+    return A, B, C, pc, out</textarea><textarea class="ex-tests" hidden>check(run([(0, 9), (1, 9), (8, 0)])[:3] == (2, 0, 1), &quot;9 + 9 = 2 with carry&quot;)
+check(run([(0, 5), (4, 0), (0, 3), (3, 0)])[:3] == (14, 5, 0), &quot;3 − 5 = −2, borrow&quot;)
+fib = [(0, 1), (4, 0), (0, 0), (8, 0), (2, 0), (12, 0), (10, 8), (9, 3), (8, 0)]
+check(run(fib)[4] == [0, 1, 1, 2, 3, 5, 8, 13], &quot;the Fibonacci numbers up to 13&quot;)
+check(run([(7, 0), (11, 4), (1, 15), (9, 1), (15, 0)], inputs=6)[0] == 0, &quot;counting down from the input to 0&quot;)</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · Python with NumPy and the course simulators runs in your browser · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 4 checks your code must pass</summary><div class="answer-body"><ul><li>9 + 9 = 2 with carry</li><li>3 − 5 = −2, borrow</li><li>the Fibonacci numbers up to 13</li><li>counting down from the input to 0</li></ul><div class="code" data-lang="python" data-mode="norun"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">check</span><span class="p">(</span><span class="n">run</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">9</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">9</span><span class="p">),</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">0</span><span class="p">)])[:</span><span class="mi">3</span><span class="p">]</span> <span class="o">==</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"9 + 9 = 2 with carry"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">check</span><span class="p">(</span><span class="n">run</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">)])[:</span><span class="mi">3</span><span class="p">]</span> <span class="o">==</span> <span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="s2">"3 − 5 = −2, borrow"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">fib</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">0</span><span class="p">)]</span>
+</span><span class="ln"><span class="n">check</span><span class="p">(</span><span class="n">run</span><span class="p">(</span><span class="n">fib</span><span class="p">)[</span><span class="mi">4</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">13</span><span class="p">],</span> <span class="s2">"the Fibonacci numbers up to 13"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">check</span><span class="p">(</span><span class="n">run</span><span class="p">([(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">15</span><span class="p">),</span> <span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">0</span><span class="p">)],</span> <span class="n">inputs</span><span class="o">=</span><span class="mi">6</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"counting down from the input to 0"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>check(run([(0, 9), (1, 9), (8, 0)])[:3] == (2, 0, 1), &quot;9 + 9 = 2 with carry&quot;)
+check(run([(0, 5), (4, 0), (0, 3), (3, 0)])[:3] == (14, 5, 0), &quot;3 − 5 = −2, borrow&quot;)
+fib = [(0, 1), (4, 0), (0, 0), (8, 0), (2, 0), (12, 0), (10, 8), (9, 3), (8, 0)]
+check(run(fib)[4] == [0, 1, 1, 2, 3, 5, 8, 13], &quot;the Fibonacci numbers up to 13&quot;)
+check(run([(7, 0), (11, 4), (1, 15), (9, 1), (15, 0)], inputs=6)[0] == 0, &quot;counting down from the input to 0&quot;)</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="python" data-mode="norun"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="n">program</span><span class="p">,</span> <span class="n">inputs</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">steps</span><span class="o">=</span><span class="mi">100</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">A</span> <span class="o">=</span> <span class="n">B</span> <span class="o">=</span> <span class="n">C</span> <span class="o">=</span> <span class="n">pc</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span class="ln">    <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span class="ln">    <span class="n">program</span> <span class="o">=</span> <span class="n">program</span> <span class="o">+</span> <span class="p">[(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">0</span><span class="p">)]</span> <span class="o">*</span> <span class="p">(</span><span class="mi">16</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">program</span><span class="p">))</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">steps</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">op</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="n">program</span><span class="p">[</span><span class="n">pc</span><span class="p">]</span>
+</span><span class="ln">        <span class="n">nxt</span> <span class="o">=</span> <span class="p">(</span><span class="n">pc</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="mi">16</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">op</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span> <span class="n">A</span> <span class="o">=</span> <span class="n">n</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+</span><span class="ln">            <span class="n">s</span> <span class="o">=</span> <span class="n">A</span> <span class="o">+</span> <span class="p">(</span><span class="n">n</span> <span class="k">if</span> <span class="n">op</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">B</span><span class="p">)</span>
+</span><span class="ln">            <span class="n">A</span><span class="p">,</span> <span class="n">C</span> <span class="o">=</span> <span class="n">s</span> <span class="o">%</span> <span class="mi">16</span><span class="p">,</span> <span class="n">s</span> <span class="o">//</span> <span class="mi">16</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">s</span> <span class="o">=</span> <span class="n">A</span> <span class="o">+</span> <span class="p">(</span><span class="mi">15</span> <span class="o">-</span> <span class="n">B</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+</span><span class="ln">            <span class="n">A</span><span class="p">,</span> <span class="n">C</span> <span class="o">=</span> <span class="n">s</span> <span class="o">%</span> <span class="mi">16</span><span class="p">,</span> <span class="n">s</span> <span class="o">//</span> <span class="mi">16</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="o">==</span> <span class="mi">4</span><span class="p">:</span> <span class="n">B</span> <span class="o">=</span> <span class="n">A</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="o">==</span> <span class="mi">5</span><span class="p">:</span> <span class="n">A</span> <span class="o">&amp;=</span> <span class="n">B</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="o">==</span> <span class="mi">6</span><span class="p">:</span> <span class="n">A</span> <span class="o">^=</span> <span class="n">B</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="o">==</span> <span class="mi">7</span><span class="p">:</span> <span class="n">A</span> <span class="o">=</span> <span class="n">inputs</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="o">==</span> <span class="mi">8</span><span class="p">:</span> <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="o">==</span> <span class="mi">9</span><span class="p">:</span> <span class="n">nxt</span> <span class="o">=</span> <span class="n">n</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="o">==</span> <span class="mi">10</span> <span class="ow">and</span> <span class="n">C</span><span class="p">:</span> <span class="n">nxt</span> <span class="o">=</span> <span class="n">n</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="o">==</span> <span class="mi">11</span> <span class="ow">and</span> <span class="n">A</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span> <span class="n">nxt</span> <span class="o">=</span> <span class="n">n</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="o">==</span> <span class="mi">12</span><span class="p">:</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span> <span class="o">=</span> <span class="n">B</span><span class="p">,</span> <span class="n">A</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="o">==</span> <span class="mi">15</span><span class="p">:</span> <span class="n">nxt</span> <span class="o">=</span> <span class="n">pc</span>
+</span><span class="ln">        <span class="n">pc</span> <span class="o">=</span> <span class="n">nxt</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">pc</span><span class="p">,</span> <span class="n">out</span>
+</span></code></pre><textarea class="raw" hidden>def run(program, inputs=0, steps=100):
+    A = B = C = pc = 0
+    out = []
+    program = program + [(15, 0)] * (16 - len(program))
+    for _ in range(steps):
+        op, n = program[pc]
+        nxt = (pc + 1) % 16
+        if op == 0: A = n
+        elif op in (1, 2):
+            s = A + (n if op == 1 else B)
+            A, C = s % 16, s // 16
+        elif op == 3:
+            s = A + (15 - B) + 1
+            A, C = s % 16, s // 16
+        elif op == 4: B = A
+        elif op == 5: A &amp;= B
+        elif op == 6: A ^= B
+        elif op == 7: A = inputs
+        elif op == 8: out.append(A)
+        elif op == 9: nxt = n
+        elif op == 10 and C: nxt = n
+        elif op == 11 and A == 0: nxt = n
+        elif op == 12: A, B = B, A
+        elif op == 15: nxt = pc
+        pc = nxt
+    return A, B, C, pc, out</textarea></div><p><strong>Line by line.</strong> Subtraction is adding the complement plus 1, as in the hardware (Module 22), and so the carry gets its meaning: 1 = no borrow. The Fibonacci program adds and swaps in turns until the sum no longer fits into 4 bits. It has 9 instructions, and you'll soon run it on your layout.</p></div></details></div>
+<h2 id="33-3-the-checklist-before-tape-out"><a class="anchor" href="#33-3-the-checklist-before-tape-out">#</a>33.3 The checklist before tape-out</h2>
+<ul>
+<li>[x] Every register that controls something has a reset.</li>
+<li>[x] No latches, no combinational loops, one clock.</li>
+<li>[x] Random programs: Verilog = model.</li>
+<li>[x] Netlist = Verilog (equivalence).</li>
+<li>[x] Setup and hold positive, at all corners.</li>
+<li>[x] DRC clean, LVS clean.</li>
+<li>[x] Gate simulation with delays: the chip runs a program.</li>
+<li>[x] Is there a way to look inside if something goes wrong? (Scan, test outputs.)</li>
+<li>[x] Has somebody <em>else</em> looked at it?</li>
+</ul>
+<div class="quiz" data-qid="33-capstone-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>The gate simulation with delays shows <code>x</code> in all registers after switching on, although the Verilog simulation worked. The most likely reason?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="33-capstone-q1"><span class="opt-text">The router made a mistake</span></label><label class="opt" data-correct="1"><input type="radio" name="33-capstone-q1"><span class="opt-text">A register without a reset, which happened to be 0 in the first simulation</span></label><label class="opt" data-correct="0"><input type="radio" name="33-capstone-q1"><span class="opt-text">The clock is too fast</span></label><label class="opt" data-correct="0"><input type="radio" name="33-capstone-q1"><span class="opt-text">The library is faulty</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>A classic. <code>initial</code> blocks set values in simulation that no chip knows.</p></div></div>
+<div class="quiz" data-qid="33-capstone-q2" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which checks compare what with what?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="33-capstone-q2"><span class="opt-text">LVS: the drawn layout with the netlist</span></label><label class="opt" data-correct="1"><input type="checkbox" name="33-capstone-q2"><span class="opt-text">Equivalence check: the gate netlist with the Verilog</span></label><label class="opt" data-correct="0"><input type="checkbox" name="33-capstone-q2"><span class="opt-text">DRC: the layout with the specification</span></label><label class="opt" data-correct="1"><input type="checkbox" name="33-capstone-q2"><span class="opt-text">Static timing analysis: all path delays with the clock period</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>DRC compares the layout with the rules of the factory. Whether the chip does what the <em>customer</em> wants is checked by none of these.</p></div></div>
+<div class="exercise" data-eid="33-capstone-ex2"><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Read a report</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>The tools write long reports, and one must pick out what counts. Write <code>verdict(report)</code>: <code>report</code> is the text of <code>chip.report()</code>. Return a list of problems (empty = ready for tape-out), chosen from: <code>"routing"</code> (conflicts left), <code>"setup"</code> (slack negative), <code>"hold"</code> (hold slack negative), <code>"equivalence"</code> (DIFFERENT occurs), <code>"drc"</code> (violations), <code>"lvs"</code> (errors in the comparison of layout and netlist).</p></div><textarea class="ex-starter" hidden>import re
+
+def verdict(report):
+    bad = []
+    if &quot;conflicts&quot; in report:
+        bad.append(&quot;routing&quot;)
+    if &quot;-&quot; in report:
+        bad.append(&quot;setup&quot;)
+    return bad</textarea><textarea class="ex-tests" hidden>from tinychip import Chip
+SRC = &quot;module t(input clk, input rst_n, output reg [3:0] q); always @(posedge clk) if (!rst_n) q &lt;= 0; else q &lt;= q + 3; endmodule&quot;
+check(verdict(Chip(SRC, period=2.0).build().report()) == [], &quot;a healthy chip&quot;)
+check(verdict(Chip(SRC, period=0.3).build().report()) == [&quot;setup&quot;], &quot;0.3 ns is too much to ask&quot;)
+fake = &quot;routing: 9 nets, 3 conflicts left\ntiming: slack 12 ps at 2 ns, fastest clock 9 MHz, hold slack -4 ps, clock skew 3 ps\ndesign rules: 9 metal shapes, 2 violations, first: spacing\nlayout against netlist: 1 errors, first: net a is open&quot;
+check(verdict(fake) == [&quot;routing&quot;, &quot;hold&quot;, &quot;drc&quot;, &quot;lvs&quot;], &quot;several problems at once&quot;)</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · Python with NumPy and the course simulators runs in your browser · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 3 checks your code must pass</summary><div class="answer-body"><ul><li>a healthy chip</li><li>0.3 ns is too much to ask</li><li>several problems at once</li></ul><div class="code" data-lang="python" data-mode="norun"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">tinychip</span><span class="w"> </span><span class="kn">import</span> <span class="n">Chip</span>
+</span><span class="ln"><span class="n">SRC</span> <span class="o">=</span> <span class="s2">"module t(input clk, input rst_n, output reg [3:0] q); always @(posedge clk) if (!rst_n) q &lt;= 0; else q &lt;= q + 3; endmodule"</span>
+</span><span class="ln"><span class="n">check</span><span class="p">(</span><span class="n">verdict</span><span class="p">(</span><span class="n">Chip</span><span class="p">(</span><span class="n">SRC</span><span class="p">,</span> <span class="n">period</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span><span class="o">.</span><span class="n">report</span><span class="p">())</span> <span class="o">==</span> <span class="p">[],</span> <span class="s2">"a healthy chip"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">check</span><span class="p">(</span><span class="n">verdict</span><span class="p">(</span><span class="n">Chip</span><span class="p">(</span><span class="n">SRC</span><span class="p">,</span> <span class="n">period</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span><span class="o">.</span><span class="n">report</span><span class="p">())</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"setup"</span><span class="p">],</span> <span class="s2">"0.3 ns is too much to ask"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">fake</span> <span class="o">=</span> <span class="s2">"routing: 9 nets, 3 conflicts left</span><span class="se">\n</span><span class="s2">timing: slack 12 ps at 2 ns, fastest clock 9 MHz, hold slack -4 ps, clock skew 3 ps</span><span class="se">\n</span><span class="s2">design rules: 9 metal shapes, 2 violations, first: spacing</span><span class="se">\n</span><span class="s2">layout against netlist: 1 errors, first: net a is open"</span>
+</span><span class="ln"><span class="n">check</span><span class="p">(</span><span class="n">verdict</span><span class="p">(</span><span class="n">fake</span><span class="p">)</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"routing"</span><span class="p">,</span> <span class="s2">"hold"</span><span class="p">,</span> <span class="s2">"drc"</span><span class="p">,</span> <span class="s2">"lvs"</span><span class="p">],</span> <span class="s2">"several problems at once"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>from tinychip import Chip
+SRC = &quot;module t(input clk, input rst_n, output reg [3:0] q); always @(posedge clk) if (!rst_n) q &lt;= 0; else q &lt;= q + 3; endmodule&quot;
+check(verdict(Chip(SRC, period=2.0).build().report()) == [], &quot;a healthy chip&quot;)
+check(verdict(Chip(SRC, period=0.3).build().report()) == [&quot;setup&quot;], &quot;0.3 ns is too much to ask&quot;)
+fake = &quot;routing: 9 nets, 3 conflicts left\ntiming: slack 12 ps at 2 ns, fastest clock 9 MHz, hold slack -4 ps, clock skew 3 ps\ndesign rules: 9 metal shapes, 2 violations, first: spacing\nlayout against netlist: 1 errors, first: net a is open&quot;
+check(verdict(fake) == [&quot;routing&quot;, &quot;hold&quot;, &quot;drc&quot;, &quot;lvs&quot;], &quot;several problems at once&quot;)</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="python" data-mode="norun"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">verdict</span><span class="p">(</span><span class="n">report</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">bad</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span class="ln">    <span class="k">if</span> <span class="s2">"conflicts left"</span> <span class="ow">in</span> <span class="n">report</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">bad</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"routing"</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">m</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"timing: slack (-?\d+) ps.*hold slack (-?\d+) ps"</span><span class="p">,</span> <span class="n">report</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">if</span> <span class="nb">int</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">bad</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"setup"</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">if</span> <span class="nb">int</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">bad</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"hold"</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">if</span> <span class="s2">"DIFFERENT"</span> <span class="ow">in</span> <span class="n">report</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">bad</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"equivalence"</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"design rules:.*violations"</span><span class="p">,</span> <span class="n">report</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">bad</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"drc"</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"layout against netlist:.*errors"</span><span class="p">,</span> <span class="n">report</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">bad</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"lvs"</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">bad</span>
+</span></code></pre><textarea class="raw" hidden>import re
+
+def verdict(report):
+    bad = []
+    if &quot;conflicts left&quot; in report:
+        bad.append(&quot;routing&quot;)
+    m = re.search(r&quot;timing: slack (-?\d+) ps.*hold slack (-?\d+) ps&quot;, report)
+    if int(m.group(1)) &lt; 0:
+        bad.append(&quot;setup&quot;)
+    if int(m.group(2)) &lt; 0:
+        bad.append(&quot;hold&quot;)
+    if &quot;DIFFERENT&quot; in report:
+        bad.append(&quot;equivalence&quot;)
+    if re.search(r&quot;design rules:.*violations&quot;, report):
+        bad.append(&quot;drc&quot;)
+    if re.search(r&quot;layout against netlist:.*errors&quot;, report):
+        bad.append(&quot;lvs&quot;)
+    return bad</textarea></div><p><strong>Line by line.</strong> Regular expressions pick the numbers out of the text. In companies exactly such scripts run every night over the reports of all blocks, and in the morning there's a table with green and red fields.</p></div></details></div>
+<h2 id="33-4-and-in-reality"><a class="anchor" href="#33-4-and-in-reality">#</a>33.4 And in reality?</h2>
+<p>What your chip lacks compared with a real one:</p>
+<ul>
+<li><strong>Pads</strong>: cells at the edge with contacts of 60 µm, strong drivers and protection against static electricity.</li>
+<li><strong>Real cells</strong>: <em>tiny130</em> is invented, and the inside of its cells is only sketched in the layout. A factory would refuse it. With an open process you take its cells and rules, and the open tools (Module 34). Your Verilog remains the same.</li>
+<li><strong>Corners, scan, clock gating, filler cells, metal density, seal ring</strong> and much more.</li>
+</ul>
+<p>But the <em>path</em> is the same, step by step.</p>
+<h2 id="challenge-questions"><a class="anchor" href="#challenge-questions">#</a>Challenge questions</h2>
+<ol>
+<li><strong>Smaller.</strong> The chip has too many flip-flops. How do you build a processor with 4-bit data and fewer than 10 of them?</li>
+</ol>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>Put the registers outside: the chip then has only the program counter and a few state bits, and fetches the accumulator from external memory, over several clocks per instruction. Or calculate <em>serially</em>, one bit per clock, with a single full adder: the registers become shift registers, which can lie in a cheap memory. The first pocket calculators did this, and there's a serial RISC-V core today (SERV) with only a few hundred gates. Area against time: the oldest exchange in chip design.</p></div></details>
+<ol start="2">
+<li><strong>How sure are you?</strong> Your chip has passed 10 000 random programs. What could still be wrong?</li>
+</ol>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>Whatever is wrong in the model <em>and</em> in the Verilog, since both came from the same head: a misunderstood specification. Behaviour outside of the tests: reset in the middle of the operation, inputs that change at a bad moment, codes 13 and 14. Everything that simulation doesn't model: supply noise, temperature, crosstalk. So have the specification read by somebody else, test the reset at random times, treat the inputs with synchronisers, and leave some reserve.</p></div></details>
+<h2 id="plan-your-project-tiny4"><a class="anchor" href="#plan-your-project-tiny4">#</a>Plan your project: tiny4</h2>
+<p>Go the whole way: Verilog → random test against the model → chip → report → gate simulation with the calculated delays of cells and wires → run the Fibonacci program on it → GDS file.</p>
+<p><strong>What to build.</strong> (1) The Verilog. (2) A test bench in Python with 60 random programs. (3) <code>Chip(...).build()</code>. (4) An event-driven simulation of the netlist with delays. (5) The clock rate at which the layout fails.</p>
+<p><strong>Milestones.</strong> All checks green. The numbers 0 1 1 2 3 5 8 13 come out of your layout. (In the browser the whole program takes some minutes. You can also put the Verilog into the <a href="../vlsi.html">VLSI House</a>, example "tiny4", and look at every step.)</p>
+<details class="answer"><summary>Full solution with line-by-line explanation</summary><div class="answer-body"><div class="code runnable" data-lang="python" data-mode=""><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">heapq</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">tinycells</span><span class="w"> </span><span class="kn">import</span> <span class="n">FUNC</span>
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">tinychip</span><span class="w"> </span><span class="kn">import</span> <span class="n">Chip</span><span class="p">,</span> <span class="n">LIB</span><span class="p">,</span> <span class="n">R_WIRE</span>
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">tinyverilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">Simulator</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">TINY4</span> <span class="o">=</span> <span class="s2">"""</span>
+</span><span class="ln"><span class="s2">module tiny4(input clk, input rst_n, input [7:0] ins, input [3:0] in, output reg [3:0] pc, output reg [3:0] out);</span>
+</span><span class="ln"><span class="s2">  reg [3:0] a, b; reg c;</span>
+</span><span class="ln"><span class="s2">  wire [3:0] op = ins[7:4], n = ins[3:0];</span>
+</span><span class="ln"><span class="s2">  wire sub = (op == 4'd3), imm = (op == 4'd1);</span>
+</span><span class="ln"><span class="s2">  wire [3:0] y = imm ? n : sub ? ~b : b;</span>
+</span><span class="ln"><span class="s2">  wire [4:0] sum = {1'b0, a} + {1'b0, y} + {4'b0, sub};       // one adder for three instructions</span>
+</span><span class="ln"><span class="s2">  wire arith = (op == 4'd1) | (op == 4'd2) | sub;</span>
+</span><span class="ln"><span class="s2">  wire jump = (op == 4'd9) | (op == 4'd10 &amp; c) | (op == 4'd11 &amp; a == 4'd0);</span>
+</span><span class="ln"><span class="s2">  always @(posedge clk)</span>
+</span><span class="ln"><span class="s2">    if (!rst_n) begin pc &lt;= 0; out &lt;= 0; a &lt;= 0; b &lt;= 0; c &lt;= 0; end</span>
+</span><span class="ln"><span class="s2">    else begin</span>
+</span><span class="ln"><span class="s2">      if (jump) pc &lt;= n;</span>
+</span><span class="ln"><span class="s2">      else if (op != 4'd15) pc &lt;= pc + 4'd1;</span>
+</span><span class="ln"><span class="s2">      if (arith) c &lt;= sum[4];</span>
+</span><span class="ln"><span class="s2">      if (op == 4'd8) out &lt;= a;</span>
+</span><span class="ln"><span class="s2">      if (op == 4'd4 | op == 4'd12) b &lt;= a;</span>
+</span><span class="ln"><span class="s2">      case (op)</span>
+</span><span class="ln"><span class="s2">        4'd0: a &lt;= n;</span>
+</span><span class="ln"><span class="s2">        4'd1, 4'd2, 4'd3: a &lt;= sum[3:0];</span>
+</span><span class="ln"><span class="s2">        4'd5: a &lt;= a &amp; b;</span>
+</span><span class="ln"><span class="s2">        4'd6: a &lt;= a ^ b;</span>
+</span><span class="ln"><span class="s2">        4'd7: a &lt;= in;</span>
+</span><span class="ln"><span class="s2">        4'd12: a &lt;= b;</span>
+</span><span class="ln"><span class="s2">        default: a &lt;= a;</span>
+</span><span class="ln"><span class="s2">      endcase</span>
+</span><span class="ln"><span class="s2">    end</span>
+</span><span class="ln"><span class="s2">endmodule"""</span>
+</span><span class="ln">
+</span><span class="ln"><span class="c1"># ------------------------------------------------------------------ 1. random programs: Verilog against the model</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">model</span><span class="p">(</span><span class="n">program</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">steps</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">A</span> <span class="o">=</span> <span class="n">B</span> <span class="o">=</span> <span class="n">C</span> <span class="o">=</span> <span class="n">pc</span> <span class="o">=</span> <span class="n">out</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">steps</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">op</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="n">program</span><span class="p">[</span><span class="n">pc</span><span class="p">]</span>
+</span><span class="ln">        <span class="n">nxt</span> <span class="o">=</span> <span class="p">(</span><span class="n">pc</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="mi">16</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">op</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span> <span class="n">A</span> <span class="o">=</span> <span class="n">n</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">):</span>
+</span><span class="ln">            <span class="n">s</span> <span class="o">=</span> <span class="n">A</span> <span class="o">+</span> <span class="p">(</span><span class="n">n</span> <span class="k">if</span> <span class="n">op</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">B</span> <span class="k">if</span> <span class="n">op</span> <span class="o">==</span> <span class="mi">2</span> <span class="k">else</span> <span class="mi">16</span> <span class="o">-</span> <span class="n">B</span><span class="p">)</span>
+</span><span class="ln">            <span class="n">A</span><span class="p">,</span> <span class="n">C</span> <span class="o">=</span> <span class="n">s</span> <span class="o">%</span> <span class="mi">16</span><span class="p">,</span> <span class="n">s</span> <span class="o">//</span> <span class="mi">16</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="o">==</span> <span class="mi">4</span><span class="p">:</span> <span class="n">B</span> <span class="o">=</span> <span class="n">A</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="o">==</span> <span class="mi">5</span><span class="p">:</span> <span class="n">A</span> <span class="o">&amp;=</span> <span class="n">B</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="o">==</span> <span class="mi">6</span><span class="p">:</span> <span class="n">A</span> <span class="o">^=</span> <span class="n">B</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="o">==</span> <span class="mi">7</span><span class="p">:</span> <span class="n">A</span> <span class="o">=</span> <span class="n">inputs</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="o">==</span> <span class="mi">8</span><span class="p">:</span> <span class="n">out</span> <span class="o">=</span> <span class="n">A</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="o">==</span> <span class="mi">9</span> <span class="ow">or</span> <span class="n">op</span> <span class="o">==</span> <span class="mi">10</span> <span class="ow">and</span> <span class="n">C</span> <span class="ow">or</span> <span class="n">op</span> <span class="o">==</span> <span class="mi">11</span> <span class="ow">and</span> <span class="n">A</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span> <span class="n">nxt</span> <span class="o">=</span> <span class="n">n</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="o">==</span> <span class="mi">12</span><span class="p">:</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span> <span class="o">=</span> <span class="n">B</span><span class="p">,</span> <span class="n">A</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="o">==</span> <span class="mi">15</span><span class="p">:</span> <span class="n">nxt</span> <span class="o">=</span> <span class="n">pc</span>
+</span><span class="ln">        <span class="n">pc</span> <span class="o">=</span> <span class="n">nxt</span>
+</span><span class="ln">        <span class="k">yield</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">pc</span><span class="p">,</span> <span class="n">out</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">rng</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="n">errors</span> <span class="o">=</span> <span class="n">steps</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">60</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">program</span><span class="p">,</span> <span class="n">inputs</span> <span class="o">=</span> <span class="p">[(</span><span class="n">rng</span><span class="o">.</span><span class="n">randrange</span><span class="p">(</span><span class="mi">16</span><span class="p">),</span> <span class="n">rng</span><span class="o">.</span><span class="n">randrange</span><span class="p">(</span><span class="mi">16</span><span class="p">))</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">16</span><span class="p">)],</span> <span class="n">rng</span><span class="o">.</span><span class="n">randrange</span><span class="p">(</span><span class="mi">16</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">s</span> <span class="o">=</span> <span class="n">Simulator</span><span class="p">(</span><span class="n">TINY4</span><span class="p">,</span> <span class="n">trace</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">s</span><span class="p">[</span><span class="s2">"rst_n"</span><span class="p">],</span> <span class="n">s</span><span class="p">[</span><span class="s2">"in"</span><span class="p">],</span> <span class="n">s</span><span class="p">[</span><span class="s2">"ins"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="mi">0</span>
+</span><span class="ln">    <span class="n">s</span><span class="o">.</span><span class="n">clock</span><span class="p">(</span><span class="s2">"clk"</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">s</span><span class="p">[</span><span class="s2">"rst_n"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">want</span> <span class="ow">in</span> <span class="n">model</span><span class="p">(</span><span class="n">program</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="mi">25</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">op</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="n">program</span><span class="p">[</span><span class="n">s</span><span class="p">[</span><span class="s2">"pc"</span><span class="p">]]</span>
+</span><span class="ln">        <span class="n">s</span><span class="p">[</span><span class="s2">"ins"</span><span class="p">]</span> <span class="o">=</span> <span class="n">op</span> <span class="o">*</span> <span class="mi">16</span> <span class="o">+</span> <span class="n">n</span>
+</span><span class="ln">        <span class="n">s</span><span class="o">.</span><span class="n">clock</span><span class="p">(</span><span class="s2">"clk"</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">errors</span> <span class="o">+=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">,</span> <span class="s2">"pc"</span><span class="p">,</span> <span class="s2">"out"</span><span class="p">))</span> <span class="o">!=</span> <span class="n">want</span>
+</span><span class="ln">        <span class="n">steps</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">steps</span><span class="si">}</span><span class="s2"> random instructions: </span><span class="si">{</span><span class="n">errors</span><span class="si">}</span><span class="s2"> differences between Verilog and model"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="c1"># ------------------------------------------------------------------ 2. the chip</span>
+</span><span class="ln"><span class="n">chip</span> <span class="o">=</span> <span class="n">Chip</span><span class="p">(</span><span class="n">TINY4</span><span class="p">,</span> <span class="n">top</span><span class="o">=</span><span class="s2">"tiny4"</span><span class="p">,</span> <span class="n">period</span><span class="o">=</span><span class="mf">3.3</span><span class="p">,</span> <span class="n">utilization</span><span class="o">=</span><span class="mf">0.55</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">chip</span><span class="o">.</span><span class="n">report</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"critical path:"</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"READY FOR TAPE-OUT"</span> <span class="k">if</span> <span class="n">chip</span><span class="o">.</span><span class="n">ok</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"NOT READY"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="c1"># ------------------------------------------------------------------ 3. the layout computes: gates with delays from the routing</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">gates_with_delay</span><span class="p">(</span><span class="n">program</span><span class="p">,</span> <span class="n">period_ps</span><span class="p">,</span> <span class="n">cycles</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">nets</span> <span class="o">=</span> <span class="n">chip</span><span class="o">.</span><span class="n">nets</span><span class="p">()</span>
+</span><span class="ln">    <span class="n">wire</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">n</span><span class="p">:</span> <span class="n">chip</span><span class="o">.</span><span class="n">info</span><span class="p">[</span><span class="n">n</span><span class="p">]</span>
+</span><span class="ln">    <span class="n">delay</span> <span class="o">=</span> <span class="p">{</span><span class="n">c</span><span class="p">:</span> <span class="n">LIB</span><span class="p">[</span><span class="n">c</span><span class="o">.</span><span class="n">kind</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">LIB</span><span class="p">[</span><span class="n">c</span><span class="o">.</span><span class="n">kind</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">wire</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">out</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">R_WIRE</span> <span class="o">*</span> <span class="n">wire</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">out</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">wire</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">out</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">chip</span><span class="o">.</span><span class="n">cells</span><span class="p">}</span>
+</span><span class="ln">    <span class="n">val</span> <span class="o">=</span> <span class="p">{</span><span class="n">n</span><span class="p">:</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">nets</span><span class="p">}</span>
+</span><span class="ln">    <span class="n">val</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">zero</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">one</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">heap</span><span class="p">,</span> <span class="n">count</span><span class="p">,</span> <span class="n">shown</span><span class="p">,</span> <span class="n">seq</span><span class="p">,</span> <span class="n">before</span> <span class="o">=</span> <span class="p">[],</span> <span class="mi">0</span><span class="p">,</span> <span class="p">[],</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span>
+</span><span class="ln">    <span class="n">last</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">later</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">v</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">nonlocal</span> <span class="n">seq</span>
+</span><span class="ln">        <span class="n">seq</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span class="ln">        <span class="n">last</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="n">seq</span>                                       <span class="c1"># a newer value cancels an older one that hasn't arrived yet</span>
+</span><span class="ln">        <span class="n">heapq</span><span class="o">.</span><span class="n">heappush</span><span class="p">(</span><span class="n">heap</span><span class="p">,</span> <span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">seq</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">v</span><span class="p">))</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">chip</span><span class="o">.</span><span class="n">cells</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">if</span> <span class="ow">not</span> <span class="n">c</span><span class="o">.</span><span class="n">is_ff</span><span class="p">():</span> <span class="n">later</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">c</span><span class="o">.</span><span class="n">out</span><span class="p">,</span> <span class="n">FUNC</span><span class="p">[</span><span class="n">c</span><span class="o">.</span><span class="n">kind</span><span class="p">](</span><span class="o">*</span><span class="p">[</span><span class="n">val</span><span class="p">[</span><span class="n">p</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">c</span><span class="o">.</span><span class="n">pins</span><span class="p">]))</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">cycles</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">later_edge</span> <span class="o">=</span> <span class="p">(</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">period_ps</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">v</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="n">later_edge</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">later_edge</span> <span class="o">+</span> <span class="n">period_ps</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)):</span>
+</span><span class="ln">            <span class="n">seq</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span class="ln">            <span class="n">heapq</span><span class="o">.</span><span class="n">heappush</span><span class="p">(</span><span class="n">heap</span><span class="p">,</span> <span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">seq</span><span class="p">,</span> <span class="n">chip</span><span class="o">.</span><span class="n">clock_net</span><span class="p">,</span> <span class="n">v</span><span class="p">))</span>
+</span><span class="ln">    <span class="n">pc_nets</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"pc[</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">]"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)]</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">drive</span><span class="p">(</span><span class="n">t</span><span class="p">):</span>                                           <span class="c1"># the program memory outside the chip answers after 300 ps</span>
+</span><span class="ln">        <span class="n">op</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="n">program</span><span class="p">[</span><span class="nb">sum</span><span class="p">(</span><span class="n">val</span><span class="p">[</span><span class="n">p</span><span class="p">]</span> <span class="o">&lt;&lt;</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">p</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">pc_nets</span><span class="p">))]</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">8</span><span class="p">):</span>
+</span><span class="ln">            <span class="n">v</span> <span class="o">=</span> <span class="p">(</span><span class="n">op</span> <span class="o">*</span> <span class="mi">16</span> <span class="o">+</span> <span class="n">n</span><span class="p">)</span> <span class="o">&gt;&gt;</span> <span class="n">i</span> <span class="o">&amp;</span> <span class="mi">1</span>
+</span><span class="ln">            <span class="n">later</span><span class="p">(</span><span class="n">t</span> <span class="o">+</span> <span class="mi">300</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"ins[</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">]"</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">drive</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">while</span> <span class="n">heap</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">t</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="n">heapq</span><span class="o">.</span><span class="n">heappop</span><span class="p">(</span><span class="n">heap</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">n</span> <span class="o">!=</span> <span class="n">chip</span><span class="o">.</span><span class="n">clock_net</span> <span class="ow">and</span> <span class="n">last</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="o">!=</span> <span class="n">s</span> <span class="ow">or</span> <span class="n">val</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">==</span> <span class="n">v</span><span class="p">:</span> <span class="k">continue</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="n">chip</span><span class="o">.</span><span class="n">clock_net</span> <span class="ow">and</span> <span class="n">v</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span class="ln">            <span class="k">if</span> <span class="n">count</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span> <span class="n">later</span><span class="p">(</span><span class="n">t</span> <span class="o">+</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">"rst_n"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">val</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="n">v</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">pc_nets</span><span class="p">:</span> <span class="n">drive</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">nets</span><span class="p">[</span><span class="n">n</span><span class="p">][</span><span class="mi">1</span><span class="p">]:</span>
+</span><span class="ln">            <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">is_ff</span><span class="p">():</span>
+</span><span class="ln">                <span class="k">if</span> <span class="n">j</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">v</span><span class="p">:</span>
+</span><span class="ln">                    <span class="n">later</span><span class="p">(</span><span class="n">t</span> <span class="o">+</span> <span class="n">delay</span><span class="p">[</span><span class="n">c</span><span class="p">],</span> <span class="n">c</span><span class="o">.</span><span class="n">out</span><span class="p">,</span> <span class="n">val</span><span class="p">[</span><span class="n">c</span><span class="o">.</span><span class="n">pins</span><span class="p">[</span><span class="mi">0</span><span class="p">]])</span>
+</span><span class="ln">            <span class="k">else</span><span class="p">:</span>
+</span><span class="ln">                <span class="n">later</span><span class="p">(</span><span class="n">t</span> <span class="o">+</span> <span class="n">delay</span><span class="p">[</span><span class="n">c</span><span class="p">],</span> <span class="n">c</span><span class="o">.</span><span class="n">out</span><span class="p">,</span> <span class="n">FUNC</span><span class="p">[</span><span class="n">c</span><span class="o">.</span><span class="n">kind</span><span class="p">](</span><span class="o">*</span><span class="p">[</span><span class="n">val</span><span class="p">[</span><span class="n">p</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">c</span><span class="o">.</span><span class="n">pins</span><span class="p">]))</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="n">chip</span><span class="o">.</span><span class="n">clock_net</span> <span class="ow">and</span> <span class="n">v</span> <span class="ow">and</span> <span class="n">count</span> <span class="o">&gt;</span> <span class="mi">3</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">pcv</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">val</span><span class="p">[</span><span class="n">p</span><span class="p">]</span> <span class="o">&lt;&lt;</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">p</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">pc_nets</span><span class="p">))</span>
+</span><span class="ln">            <span class="k">if</span> <span class="n">program</span><span class="p">[(</span><span class="n">pcv</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="mi">16</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">8</span> <span class="ow">and</span> <span class="n">pcv</span> <span class="o">!=</span> <span class="n">before</span><span class="p">:</span> <span class="n">shown</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">val</span><span class="p">[</span><span class="sa">f</span><span class="s2">"out[</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">]"</span><span class="p">]</span> <span class="o">&lt;&lt;</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)))</span>
+</span><span class="ln">            <span class="n">before</span> <span class="o">=</span> <span class="n">pcv</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">shown</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">fib</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">0</span><span class="p">)]</span>
+</span><span class="ln"><span class="n">fib</span> <span class="o">+=</span> <span class="p">[(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">0</span><span class="p">)]</span> <span class="o">*</span> <span class="p">(</span><span class="mi">16</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">fib</span><span class="p">))</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">3300</span><span class="p">,</span> <span class="mi">2500</span><span class="p">,</span> <span class="mi">2000</span><span class="p">,</span> <span class="mi">1500</span><span class="p">,</span> <span class="mi">1000</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">v</span> <span class="o">=</span> <span class="n">gates_with_delay</span><span class="p">(</span><span class="n">fib</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="mi">48</span><span class="p">)</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"period </span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s2"> ps (</span><span class="si">{</span><span class="mf">1e6</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">p</span><span class="si">:</span><span class="s2">4.0f</span><span class="si">}</span><span class="s2"> MHz): </span><span class="si">{</span><span class="n">v</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'&lt;- Fibonacci'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">13</span><span class="p">]</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">''</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">data</span> <span class="o">=</span> <span class="n">chip</span><span class="o">.</span><span class="n">gds</span><span class="p">()</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"GDS file: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="si">}</span><span class="s2"> bytes, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">chip</span><span class="o">.</span><span class="n">shapes</span><span class="p">())</span><span class="si">}</span><span class="s2"> rectangles. The VLSI House offers it for download, and KLayout opens it."</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import heapq
+import random
+from tinycells import FUNC
+from tinychip import Chip, LIB, R_WIRE
+from tinyverilog import Simulator
+
+TINY4 = &quot;&quot;&quot;
+module tiny4(input clk, input rst_n, input [7:0] ins, input [3:0] in, output reg [3:0] pc, output reg [3:0] out);
+  reg [3:0] a, b; reg c;
+  wire [3:0] op = ins[7:4], n = ins[3:0];
+  wire sub = (op == 4&#x27;d3), imm = (op == 4&#x27;d1);
+  wire [3:0] y = imm ? n : sub ? ~b : b;
+  wire [4:0] sum = {1&#x27;b0, a} + {1&#x27;b0, y} + {4&#x27;b0, sub};       // one adder for three instructions
+  wire arith = (op == 4&#x27;d1) | (op == 4&#x27;d2) | sub;
+  wire jump = (op == 4&#x27;d9) | (op == 4&#x27;d10 &amp; c) | (op == 4&#x27;d11 &amp; a == 4&#x27;d0);
+  always @(posedge clk)
+    if (!rst_n) begin pc &lt;= 0; out &lt;= 0; a &lt;= 0; b &lt;= 0; c &lt;= 0; end
+    else begin
+      if (jump) pc &lt;= n;
+      else if (op != 4&#x27;d15) pc &lt;= pc + 4&#x27;d1;
+      if (arith) c &lt;= sum[4];
+      if (op == 4&#x27;d8) out &lt;= a;
+      if (op == 4&#x27;d4 | op == 4&#x27;d12) b &lt;= a;
+      case (op)
+        4&#x27;d0: a &lt;= n;
+        4&#x27;d1, 4&#x27;d2, 4&#x27;d3: a &lt;= sum[3:0];
+        4&#x27;d5: a &lt;= a &amp; b;
+        4&#x27;d6: a &lt;= a ^ b;
+        4&#x27;d7: a &lt;= in;
+        4&#x27;d12: a &lt;= b;
+        default: a &lt;= a;
+      endcase
+    end
+endmodule&quot;&quot;&quot;
+
+# ------------------------------------------------------------------ 1. random programs: Verilog against the model
+def model(program, inputs, steps):
+    A = B = C = pc = out = 0
+    for _ in range(steps):
+        op, n = program[pc]
+        nxt = (pc + 1) % 16
+        if op == 0: A = n
+        elif op in (1, 2, 3):
+            s = A + (n if op == 1 else B if op == 2 else 16 - B)
+            A, C = s % 16, s // 16
+        elif op == 4: B = A
+        elif op == 5: A &amp;= B
+        elif op == 6: A ^= B
+        elif op == 7: A = inputs
+        elif op == 8: out = A
+        elif op == 9 or op == 10 and C or op == 11 and A == 0: nxt = n
+        elif op == 12: A, B = B, A
+        elif op == 15: nxt = pc
+        pc = nxt
+        yield A, B, C, pc, out
+
+rng = random.Random(1)
+errors = steps = 0
+for _ in range(60):
+    program, inputs = [(rng.randrange(16), rng.randrange(16)) for _ in range(16)], rng.randrange(16)
+    s = Simulator(TINY4, trace=False)
+    s[&quot;rst_n&quot;], s[&quot;in&quot;], s[&quot;ins&quot;] = 0, inputs, 0
+    s.clock(&quot;clk&quot;, 2)
+    s[&quot;rst_n&quot;] = 1
+    for want in model(program, inputs, 25):
+        op, n = program[s[&quot;pc&quot;]]
+        s[&quot;ins&quot;] = op * 16 + n
+        s.clock(&quot;clk&quot;)
+        errors += tuple(s[k] for k in (&quot;a&quot;, &quot;b&quot;, &quot;c&quot;, &quot;pc&quot;, &quot;out&quot;)) != want
+        steps += 1
+print(f&quot;{steps} random instructions: {errors} differences between Verilog and model&quot;)
+
+# ------------------------------------------------------------------ 2. the chip
+chip = Chip(TINY4, top=&quot;tiny4&quot;, period=3.3, utilization=0.55).build()
+print(chip.report().split(&quot;critical path:&quot;)[0])
+print(&quot;READY FOR TAPE-OUT&quot; if chip.ok() else &quot;NOT READY&quot;)
+
+# ------------------------------------------------------------------ 3. the layout computes: gates with delays from the routing
+def gates_with_delay(program, period_ps, cycles):
+    nets = chip.nets()
+    wire = lambda n: chip.info[n]
+    delay = {c: LIB[c.kind][0] + LIB[c.kind][1] * wire(c.out)[0] + 0.5 * R_WIRE * wire(c.out)[1] * wire(c.out)[0] for c in chip.cells}
+    val = {n: 0 for n in nets}
+    val.update(zero=0, one=1)
+    heap, count, shown, seq, before = [], 0, [], 0, -1
+    last = {}
+    def later(t, n, v):
+        nonlocal seq
+        seq += 1
+        last[n] = seq                                       # a newer value cancels an older one that hasn&#x27;t arrived yet
+        heapq.heappush(heap, (t, seq, n, v))
+    for c in chip.cells:
+        if not c.is_ff(): later(0, c.out, FUNC[c.kind](*[val[p] for p in c.pins]))
+    for k in range(cycles):
+        later_edge = (k + 1) * period_ps
+        for v, t in ((1, later_edge), (0, later_edge + period_ps / 2)):
+            seq += 1
+            heapq.heappush(heap, (t, seq, chip.clock_net, v))
+    pc_nets = [f&quot;pc[{i}]&quot; for i in range(4)]
+    def drive(t):                                           # the program memory outside the chip answers after 300 ps
+        op, n = program[sum(val[p] &lt;&lt; i for i, p in enumerate(pc_nets))]
+        for i in range(8):
+            v = (op * 16 + n) &gt;&gt; i &amp; 1
+            later(t + 300, f&quot;ins[{i}]&quot;, v)
+    drive(0)
+    while heap:
+        t, s, n, v = heapq.heappop(heap)
+        if n != chip.clock_net and last.get(n, s) != s or val[n] == v: continue
+        if n == chip.clock_net and v:
+            count += 1
+            if count == 3: later(t + 100, &quot;rst_n&quot;, 1)
+        val[n] = v
+        if n in pc_nets: drive(t)
+        for c, j in nets[n][1]:
+            if c.is_ff():
+                if j == 1 and v:
+                    later(t + delay[c], c.out, val[c.pins[0]])
+            else:
+                later(t + delay[c], c.out, FUNC[c.kind](*[val[p] for p in c.pins]))
+        if n == chip.clock_net and v and count &gt; 3:
+            pcv = sum(val[p] &lt;&lt; i for i, p in enumerate(pc_nets))
+            if program[(pcv - 1) % 16][0] == 8 and pcv != before: shown.append(sum(val[f&quot;out[{i}]&quot;] &lt;&lt; i for i in range(4)))
+            before = pcv
+    return shown
+
+fib = [(0, 1), (4, 0), (0, 0), (8, 0), (2, 0), (12, 0), (10, 8), (9, 3), (8, 0)]
+fib += [(15, 0)] * (16 - len(fib))
+for p in (3300, 2500, 2000, 1500, 1000):
+    v = gates_with_delay(fib, p, 48)
+    print(f&quot;period {p} ps ({1e6 / p:4.0f} MHz): {v} {&#x27;&lt;- Fibonacci&#x27; if v == [0, 1, 1, 2, 3, 5, 8, 13] else &#x27;&#x27;}&quot;)
+
+data = chip.gds()
+print(f&quot;GDS file: {len(data)} bytes, {len(chip.shapes())} rectangles. The VLSI House offers it for download, and KLayout opens it.&quot;)</textarea></div>
+<p><strong>The Verilog</strong> uses <em>one</em> adder for three instructions, with multiplexers in front of it. Three adders would have been easier to write, and a third larger.</p>
+<p><strong>The random programs</strong> also contain the codes 13 and 14: they must do nothing. The specification says so, and the test checks it.</p>
+<p><strong><code>build()</code></strong> runs synthesis, mapping, placement, clock tree, routing, timing, equivalence, power, DRC and LVS. You've built all of these yourself in a simple form.</p>
+<p><strong>The delay simulation</strong> is event-driven (Module 24): a priority queue of future changes. Each cell reacts after its own delay, calculated from its real load and wire length. If its input changes again before the output has reacted, the old event is cancelled.</p>
+<p><strong><code>drive</code></strong> plays the program memory outside the chip, which needs 300 ps to answer.</p>
+<p><strong>Reading the results.</strong> On the layout that you've generated, a program that you've written runs through gates that you've had chosen, and the Fibonacci numbers come out. At the planned clock rate and also somewhat above it. Beyond that, wrong numbers appear. So now you've designed a computer completely, from the instruction set to the last wire. Everything that follows is more of the same: larger, faster, and with more people.</p></div></details>
+<h2 id="fifty-sources-one-chapter"><a class="anchor" href="#fifty-sources-one-chapter">#</a>Fifty sources, one chapter</h2>
+<div class="mergebox"><div class="sc-h">What they agree on</div><p>Specify, write, check, build, check again.</p><div class="sc-h">What each source adds</div><ul class="mergelist"><li><a href="../book-map.html#book-weste"><b>Weste &amp; Harris</b></a> describes complete projects and what they cost.<div class="chaps"><span class="chap">Ch. 14: Design Methodology and Tools <span class="muted">→ 33.1</span></span></div></li><li><a href="../book-map.html#book-harris"><b>Harris &amp; Harris</b></a> has a processor of the same kind.<div class="chaps"></div></li><li><a href="../book-map.html#book-meadconway"><b>Mead &amp; Conway</b></a> showed that students can do it.<div class="chaps"></div></li><li><a href="../book-map.html#book-openroad"><b>OpenROAD</b></a> does the same with real processes.<div class="chaps"></div></li><li><a href="../book-map.html#book-kahng"><b>Kahng, Lienig, Markov &amp; Hu</b></a> orders the physical steps.<div class="chaps"></div></li><li><a href="../book-map.html#book-palnitkar"><b>Palnitkar</b></a> helps with the Verilog.<div class="chaps"></div></li></ul><div class="sc-h">Where they differ</div><p>Books show the way forward, projects go in circles. Plan for the second round.</p><p class="small muted">"Ch. 3 → 5.1" means: the main topics of Chapter 3 of that source are taught in section 5.1 here.</p></div>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="33-capstone">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="32-analog-layout.html">← 32. Analog Layout and Matching</a><a class="next" href="34-real-silicon.html">34. Real Silicon: Open Tools, Shared Wafers, First Light →</a></nav>
+</article><footer class="tenfoot"><details><summary><b>The fifty sources behind this course</b></summary><ol><li><a href="../book-map.html#book-horowitz">The Art of Electronics</a> <span class="muted">Paul Horowitz, Winfield Hill</span></li><li><a href="../book-map.html#book-sedra">Microelectronic Circuits</a> <span class="muted">Adel S. Sedra, Kenneth C. Smith</span></li><li><a href="../book-map.html#book-razavi">Design of Analog CMOS Integrated Circuits</a> <span class="muted">Behzad Razavi</span></li><li><a href="../book-map.html#book-razavimicro">Fundamentals of Microelectronics</a> <span class="muted">Behzad Razavi</span></li><li><a href="../book-map.html#book-razavirf">RF Microelectronics</a> <span class="muted">Behzad Razavi</span></li><li><a href="../book-map.html#book-gray">Analysis and Design of Analog Integrated Circuits</a> <span class="muted">Paul R. Gray, Paul J. Hurst, Stephen H. Lewis, Robert G. Meyer</span></li><li><a href="../book-map.html#book-allen">CMOS Analog Circuit Design</a> <span class="muted">Phillip E. Allen, Douglas R. Holberg</span></li><li><a href="../book-map.html#book-carusone">Analog Integrated Circuit Design</a> <span class="muted">Tony Chan Carusone, David A. Johns, Kenneth W. Martin</span></li><li><a href="../book-map.html#book-baker">CMOS: Circuit Design, Layout, and Simulation</a> <span class="muted">R. Jacob Baker</span></li><li><a href="../book-map.html#book-weste">CMOS VLSI Design</a> <span class="muted">Neil H. E. Weste, David Money Harris</span></li><li><a href="../book-map.html#book-rabaey">Digital Integrated Circuits</a> <span class="muted">Jan M. Rabaey, Anantha Chandrakasan, Borivoje Nikolić</span></li><li><a href="../book-map.html#book-meadconway">Introduction to VLSI Systems</a> <span class="muted">Carver Mead, Lynn Conway</span></li><li><a href="../book-map.html#book-sutherland">Logical Effort: Designing Fast CMOS Circuits</a> <span class="muted">Ivan Sutherland, Bob Sproull, David Harris</span></li><li><a href="../book-map.html#book-harris">Digital Design and Computer Architecture, RISC-V Edition</a> <span class="muted">Sarah L. Harris, David Harris</span></li><li><a href="../book-map.html#book-patterson">Computer Organization and Design, RISC-V Edition</a> <span class="muted">David A. Patterson, John L. Hennessy</span></li><li><a href="../book-map.html#book-riscv">The RISC-V Instruction Set Manual</a> <span class="muted">RISC-V International</span></li><li><a href="../book-map.html#book-mano">Digital Design</a> <span class="muted">M. Morris Mano, Michael D. Ciletti</span></li><li><a href="../book-map.html#book-palnitkar">Verilog HDL: A Guide to Digital Design and Synthesis</a> <span class="muted">Samir Palnitkar</span></li><li><a href="../book-map.html#book-parhami">Computer Arithmetic: Algorithms and Hardware Designs</a> <span class="muted">Behrooz Parhami</span></li><li><a href="../book-map.html#book-agarwal">Foundations of Analog and Digital Electronic Circuits</a> <span class="muted">Anant Agarwal, Jeffrey H. Lang</span></li><li><a href="../book-map.html#book-nilsson">Electric Circuits</a> <span class="muted">James W. Nilsson, Susan A. Riedel</span></li><li><a href="../book-map.html#book-alexander">Fundamentals of Electric Circuits</a> <span class="muted">Charles K. Alexander, Matthew N. O. Sadiku</span></li><li><a href="../book-map.html#book-kuphaldt">Lessons in Electric Circuits</a> <span class="muted">Tony R. Kuphaldt</span></li><li><a href="../book-map.html#book-scherz">Practical Electronics for Inventors</a> <span class="muted">Paul Scherz, Simon Monk</span></li><li><a href="../book-map.html#book-streetman">Solid State Electronic Devices</a> <span class="muted">Ben G. Streetman, Sanjay Kumar Banerjee</span></li><li><a href="../book-map.html#book-sze">Physics of Semiconductor Devices</a> <span class="muted">Simon M. Sze, Kwok K. Ng</span></li><li><a href="../book-map.html#book-neamen">Semiconductor Physics and Devices</a> <span class="muted">Donald A. Neamen</span></li><li><a href="../book-map.html#book-hu">Modern Semiconductor Devices for Integrated Circuits</a> <span class="muted">Chenming Calvin Hu</span></li><li><a href="../book-map.html#book-tsividis">Operation and Modeling of the MOS Transistor</a> <span class="muted">Yannis Tsividis, Colin McAndrew</span></li><li><a href="../book-map.html#book-nagel">SPICE2: A Computer Program to Simulate Semiconductor Circuits</a> <span class="muted">Laurence W. Nagel</span></li><li><a href="../book-map.html#book-najm">Circuit Simulation</a> <span class="muted">Farid N. Najm</span></li><li><a href="../book-map.html#book-erickson">Fundamentals of Power Electronics</a> <span class="muted">Robert W. Erickson, Dragan Maksimović</span></li><li><a href="../book-map.html#book-pelgrom">Analog-to-Digital Conversion</a> <span class="muted">Marcel J. M. Pelgrom</span></li><li><a href="../book-map.html#book-schreier">Understanding Delta-Sigma Data Converters</a> <span class="muted">Shanthi Pavan, Richard Schreier, Gabor C. Temes</span></li><li><a href="../book-map.html#book-carter">Op Amps for Everyone</a> <span class="muted">Bruce Carter, Ron Mancini</span></li><li><a href="../book-map.html#book-gardner">Phaselock Techniques</a> <span class="muted">Floyd M. Gardner</span></li><li><a href="../book-map.html#book-lee">The Design of CMOS Radio-Frequency Integrated Circuits</a> <span class="muted">Thomas H. Lee</span></li><li><a href="../book-map.html#book-pozar">Microwave Engineering</a> <span class="muted">David M. Pozar</span></li><li><a href="../book-map.html#book-demicheli">Synthesis and Optimization of Digital Circuits</a> <span class="muted">Giovanni De Micheli</span></li><li><a href="../book-map.html#book-kahng">VLSI Physical Design: From Graph Partitioning to Timing Closure</a> <span class="muted">Andrew B. Kahng, Jens Lienig, Igor L. Markov, Jin Hu</span></li><li><a href="../book-map.html#book-bhasker">Static Timing Analysis for Nanometer Designs</a> <span class="muted">J. Bhasker, Rakesh Chadha</span></li><li><a href="../book-map.html#book-bushnell">Essentials of Electronic Testing</a> <span class="muted">Michael L. Bushnell, Vishwani D. Agrawal</span></li><li><a href="../book-map.html#book-spear">SystemVerilog for Verification</a> <span class="muted">Chris Spear, Greg Tumbush</span></li><li><a href="../book-map.html#book-hastings">The Art of Analog Layout</a> <span class="muted">Alan Hastings</span></li><li><a href="../book-map.html#book-plummer">Silicon VLSI Technology</a> <span class="muted">James D. Plummer, Michael D. Deal, Peter B. Griffin</span></li><li><a href="../book-map.html#book-openroad">OpenROAD documentation</a> <span class="muted">The OpenROAD Project</span></li><li><a href="../book-map.html#book-bogatin">Signal and Power Integrity – Simplified</a> <span class="muted">Eric Bogatin</span></li><li><a href="../book-map.html#book-johnson">High-Speed Digital Design: A Handbook of Black Magic</a> <span class="muted">Howard Johnson, Martin Graham</span></li><li><a href="../book-map.html#book-ott">Electromagnetic Compatibility Engineering</a> <span class="muted">Henry W. Ott</span></li><li><a href="../book-map.html#book-white">Making Embedded Systems</a> <span class="muted">Elecia White</span></li></ol></details></footer></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js?v=a1f06ff216" defer></script>
+<script src="../assets/widgets.js?v=a1f06ff216" defer></script>
+<script src="../assets/livesim.js?v=a1f06ff216" defer></script>
+<script src="../assets/schematic.js?v=a1f06ff216" defer></script>
+<script src="../assets/studios.js?v=a1f06ff216" defer></script>
+<script src="../assets/app.js?v=a1f06ff216" defer></script>
+<script src="../assets/glossary.js?v=a1f06ff216" defer></script>
+<script src="../assets/booklayer.js?v=a1f06ff216" defer></script>
+</body>
+</html>

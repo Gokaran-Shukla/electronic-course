@@ -271,3 +271,289 @@ baker | simulates them with ideal and real parts.
 allen | gives the circuits for comparators and capacitor arrays.
 horowitz | tells which converter to buy for which job.
 differ: Old designs avoided errors by large, exact parts. New ones accept them and calculate them away, and the project shows how.
+@ 19
+plain: Two transistors, one pushing up, one pulling down: that's all a digital chip is made of. Its speed is the time that a small capacitor needs.
+can: draw the transistors of any gate
+can: size a path for the shortest delay without a simulator
+can: calculate where the power goes
+second: 19.3
+words: CMOS, inverter, noise margin, logical effort, fan-out, activity factor, standard cell, characterisation
+all: One network pulls up, its mirror image pulls down, and never both.
+weste | is the standard on delay, power and circuit families.
+rabaey | derives the delay carefully from the transistor.
+sutherland | is the short original on sizing.
+sedra | connects gates with the transistor theory you know.
+razavimicro | leads from the transistor to the inverter gently.
+agarwal | shows why digital levels restore themselves.
+baker | gives layouts along with the circuits.
+meadconway | thought up the scaled way of designing.
+differ: Rabaey calculates with resistances, Sutherland with effort. For estimates effort is faster; for understanding, the resistances.
+@ 20
+plain: Every question with yes or no can be built from a few gates. The art is to need as few as possible.
+can: calculate with binary numbers and two's complement
+can: simplify logic by hand and by program
+can: use the standard blocks instead of loose gates
+second: 20.3
+words: two's complement, truth table, De Morgan's law, Karnaugh map, multiplexer, decoder, LUT, FPGA, glitch, Gray code
+all: Any function is an OR of ANDs, and NAND alone is enough.
+mano | trains Karnaugh maps and code conversion thoroughly.
+harris | goes from the switch to the building block with humour.
+horowitz | shows real logic families and their pitfalls.
+demicheli | explains what minimisation programs do.
+agarwal | introduces the digital abstraction itself.
+kuphaldt | builds truth tables with switches and relays.
+differ: Older books minimise by hand for pages. Today a program does it, but whoever has never done it can't judge the result.
+@ 21
+plain: With memory a circuit can count, wait and decide. A common clock makes sure that everybody takes the next step together.
+can: calculate the highest clock rate
+can: design a state machine and write it in Verilog
+can: take signals safely from one clock to another
+second: 21.2 21.4
+words: latch, flip-flop, setup time, hold time, clock skew, pipeline, state machine, metastability, synchroniser
+all: Between two clock edges everything must have calmed down.
+harris | has the clearest chapter on timing.
+mano | gives the classical design procedure for sequential circuits.
+weste | opens up the flip-flop and shows its transistors.
+rabaey | compares many kinds of registers.
+horowitz | warns of asynchronous traps.
+palnitkar | shows how to write them.
+differ: Some teach latches as equal citizens. For a beginner's chip: only flip-flops, only one edge.
+@ 22
+plain: Calculating is easy, waiting for the carry is hard. Trees make it fast.
+can: build fast adders and multipliers
+can: choose the right structure for a word length
+can: compare variants by area, speed and power
+second: 22.2
+words: full adder, carry, prefix adder, carry-save, Wallace tree, Booth recoding, MAC
+all: Know in advance who generates and who passes on, and combine in a tree.
+parhami | contains every known way of calculating in hardware.
+weste | shows the trees as circuits and layouts.
+rabaey | optimises the adder down to the transistor.
+harris | explains the essential ones on a few pages.
+patterson | adds floating point and its rounding.
+differ: For theorists the number of levels counts, for chip designers the wires too. With short words the simple adder often wins.
+@ 23
+plain: A memory is a town of tiny houses with streets and house numbers. Reading means listening to a whisper.
+can: explain how SRAM, DRAM and flash store a bit
+can: judge whether a cell can be read and written safely
+can: correct errors with check bits
+second: 23.2
+words: SRAM, DRAM, flash memory, word line, bit line, sense amplifier, cache, Hamming code
+all: A small signal on a long line, amplified at the edge of the array.
+weste | goes through the whole array, with decoders.
+rabaey | explains the stability of the cell best.
+sedra | treats the sense amplifier as an analog circuit.
+harris | puts memories into a hierarchy.
+patterson | calculates what a cache is worth.
+pelgrom | supplies the statistics of billions of cells.
+mano | explains Hamming codes with examples.
+differ: Computer books see a memory as a table with a waiting time, circuit books as an analog problem. Both are true.
+@ 24
+plain: You write down what the hardware is, and a simulator plays it. The rest is discipline and good tests.
+can: write clean Verilog for combinational and clocked logic
+can: write test benches that check themselves
+can: explain why <= exists
+second: 24.2 24.4
+words: Verilog, non-blocking assignment, test bench, delta cycle, UART, RTL
+all: Non-blocking in clocked blocks, blocking in combinational ones.
+palnitkar | teaches the language from the beginning.
+harris | shows Verilog and VHDL next to each other, with the hardware they become.
+mano | uses it for all classical circuits.
+spear | makes test benches a discipline of its own.
+weste | lists which style becomes which circuit.
+differ: Newer books write SystemVerilog, with logic and always_ff. The ideas are the same, and this course's simulator reads both.
+@ 25
+plain: A computer fetches an instruction, does it, and fetches the next. You build exactly that, and it runs programs.
+can: encode and decode RISC-V instructions
+can: build a working processor in Verilog
+can: explain pipelines, prediction and caches
+second: 25.2 25.3
+words: RISC-V, ISA, ALU, register file, forwarding, branch prediction, CPI, cache
+all: State, plus combinational logic that calculates the next state.
+harris | builds the processor step by step, single-cycle to pipelined.
+patterson | is the classic on performance and pipelining.
+riscv | is the reference in cases of doubt.
+mano | designs small computers at the register level.
+weste | shows the data path as a layout.
+differ: Architecture books measure in clocks per instruction, chip books in picoseconds. The product counts.
+@ 26
+plain: Chips are printed with light, layer upon layer. Where two colours cross, there's a transistor.
+can: read a layout
+can: write a design rule check and an extraction
+can: estimate yield and price
+second: 26.3
+words: lithography, mask, wafer, layout, DRC, LVS, yield, latch-up, via
+all: Poly over diffusion makes a transistor.
+plummer | explains each process step with its physics.
+weste | shows what a designer must know of it.
+meadconway | invented the simple, scalable rules.
+baker | draws layouts from the first chapter on.
+hu | shows the modern transistor shapes.
+hastings | tells which failures come from which mistakes.
+rabaey | connects process and wiring.
+differ: Process books are about atoms, layout books about rectangles. The rules are the contract between the two.
+@ 27
+plain: A program reads your text and looks for the gates. Once you know how, you write better text.
+can: explain what synthesis does with your code
+can: map logic onto library cells
+can: prove that two circuits are equal
+second: 27.3
+words: synthesis, AIG, technology mapping, equivalence checking, constraints
+all: First simplify without thinking of cells, then cover with cells, then fix the timing.
+demicheli | is the textbook on the algorithms.
+palnitkar | shows what can be synthesised.
+weste | describes the design flow around it.
+kahng | says what comes next.
+openroad | documents a flow that you can run today.
+differ: Theory asks for the fewest gates, practice for the time on the worst path. Real tools go back and forth.
+@ 28
+plain: Neighbours who talk a lot should live close together. Then the wires look for their way like water in a maze.
+can: place cells by simulated annealing
+can: route with a maze router that negotiates
+can: judge a floorplan
+second: 28.3
+words: floorplan, placement, HPWL, simulated annealing, routing, congestion, utilisation
+all: Short wires first, then room for them.
+kahng | explains every algorithm with small examples.
+openroad | shows the same steps in a real tool.
+weste | treats the floorplan and the wiring layers.
+rabaey | explains why wires dominate.
+demicheli | shows how the netlist comes about.
+differ: Annealing is simple and slow, analytical placement fast and complicated. For small chips you won't see a difference.
+@ 29
+plain: Every path must be fast enough and none too fast. A calculation of milliseconds checks them all.
+can: do a static timing analysis
+can: explain setup, hold, skew and corners
+can: repair a path that is too slow
+second: 29.1 29.2
+words: STA, slack, critical path, clock tree, tape-out, corner, clock skew
+all: Forward the latest arrival, backward the latest permission, and the difference is the slack.
+bhasker | is the practical handbook, report by report.
+weste | derives the timing conditions and the clock network.
+rabaey | deals with jitter and skew in depth.
+kahng | shows how timing steers the layout.
+sutherland | helps to find the right repair.
+harris | explains the two conditions most simply.
+differ: Textbooks use one delay per gate, tools use tables over load and slope at a hundred corners. The principle doesn't change.
+@ 30
+plain: Is the plan right? And is this piece made right? Two questions, two crafts.
+can: plan a verification with coverage and assertions
+can: explain scan and test patterns
+can: write a fault simulator
+second: 30.2 30.3
+words: coverage, assertion, formal verification, stuck-at fault, scan chain, ATPG, LFSR
+all: What hasn't been tested doesn't work.
+spear | builds test benches with random, constrained inputs.
+bushnell | is the textbook on faults and patterns.
+weste | gives the overview for designers.
+harris | teaches the habit of self-checking tests.
+patterson | tells of famous mistakes.
+differ: Verification engineers and test engineers use the word test for different things. Ask which one is meant.
+@ 31
+plain: The limit is no longer space but heat. And the current must reach every corner of the chip.
+can: name the levers against power consumption, from strong to weak
+can: calculate the voltage map of a supply grid
+can: explain why chips need so many supply contacts
+second: 31.2
+words: clock gating, power gating, DVFS, IR drop, decoupling capacitor, electromigration
+all: Voltage squared, and nothing switches that needn't.
+weste | treats power and supply together.
+rabaey | made low power a subject of its own.
+bogatin | follows the supply from the board to the chip.
+kahng | shows how the grid is planned.
+patterson | explains the end of rising clock rates.
+najm | gives the methods for huge networks.
+differ: Architects save power by doing less, circuit designers by lower voltage. The first brings more.
+@ 32
+plain: Equal parts must have equal neighbours. In analog circuits the drawing is half of the design.
+can: arrange matched parts so that gradients cancel
+can: protect quiet circuits from loud neighbours
+can: search for a good arrangement by program
+second: 32.1
+words: common centroid, dummy, guard ring, parasitic extraction, INL, mismatch
+all: Same size, same direction, same neighbours, common centre.
+hastings | is the book on the subject, with everything that can go wrong.
+razavi | ends with the layout rules an analog designer needs.
+baker | shows layouts of complete circuits.
+pelgrom | separates random from systematic errors.
+allen | has layout hints for each circuit.
+carusone | explains the matching of capacitors.
+gray | gives the statistics of offset.
+differ: Some rules are superstition from old processes. When in doubt, extract and simulate both versions.
+@ 33
+plain: From the idea to a file that a factory could read. You go the whole way once, and the chip calculates.
+can: write a specification and a model
+can: take a design through all the steps
+can: judge whether a chip is ready
+second: 33.3
+words: golden model, signoff, GDS, tape-out, equivalence checking
+all: Specify, write, check, build, check again.
+weste | describes complete projects and what they cost.
+harris | has a processor of the same kind.
+meadconway | showed that students can do it.
+openroad | does the same with real processes.
+kahng | orders the physical steps.
+palnitkar | helps with the Verilog.
+differ: Books show the way forward, projects go in circles. Plan for the second round.
+@ 34
+plain: Your chip can become real. Hundreds of people share one wafer, and the tools are free.
+can: choose a way to real silicon
+can: plan the first switching-on of a chip
+can: read a shmoo plot and sort chips
+second: 34.4
+words: shuttle, OpenROAD, PDK, ESD, bring-up, shmoo plot, binning
+all: Design it so that you can look inside.
+openroad | is the tool that most open chips use.
+weste | explains packages, pads and testing in the laboratory.
+hastings | covers pads and protection against discharge.
+bushnell | explains the economics of testing.
+plummer | tells what happens in the months between.
+baker | shows pads and test structures.
+differ: Industry and open community use different words for the same steps. The steps are the ones you know.
+@ 35
+plain: At high speed every wire is a circuit of its own. Waves run along it and come back if nobody stops them.
+can: decide when a wire needs a termination
+can: lay out a board with a clean way back for the current
+can: choose decoupling capacitors
+second: 35.2 35.3
+words: transmission line, characteristic impedance, reflection, termination, crosstalk, return current, differential signal, EMC, decoupling capacitor
+all: The edge counts, not the clock, and the current must come back.
+bogatin | explains it with the fewest formulas and the most insight.
+johnson | gives rules of thumb and shows how to measure.
+ott | is the authority on grounding and interference.
+pozar | contains the full theory of lines.
+horowitz | tells what happens in practice.
+weste | carries it over to wires on the chip.
+scherz | helps with building the first board.
+differ: Old advice on splitting ground planes contradicts the new. Think of the way of the return current, then you can decide yourself.
+@ 36
+plain: Multiply by a fast wave, and a signal can fly. Multiply again, and it lands.
+can: calculate a link budget
+can: explain a receiver with I and Q
+can: simulate a digital radio link
+second: 36.3
+words: mixer, I/Q, QAM, link budget, LNA, sensitivity, constellation, noise figure
+all: Mixing moves frequencies, and the first amplifier decides about the noise.
+razavirf | designs a complete transceiver at transistor level.
+lee | explains with history and simple pictures.
+pozar | is the book on matching and scattering parameters.
+gardner | explains the synchronisation with loops.
+horowitz | has compact radio circuits.
+gray | derives the mixer from the differential pair.
+differ: Communications people begin with bits, circuit people with noise and linearity. A radio is good if both understand the budget.
+@ 37
+plain: Sensing, thinking, acting: now all parts work together, and the device looks after itself.
+can: connect sensors and chips over the usual buses
+can: write a controller that doesn't overshoot
+can: approach any unknown circuit with a method
+second: 37.4 37.6
+words: microcontroller, SPI, I²C, interrupt, PWM, PID controller, anti-windup
+all: Know what each part does, and what would happen without it.
+white | teaches software that respects hardware.
+horowitz | joins sensors, converters and controllers.
+harris | explains memory-mapped devices and buses.
+scherz | knows the parts and the workshop.
+patterson | shows interrupts from the processor's side.
+ott | keeps the disturbances out.
+kuphaldt | explains the sensors simply.
+differ: Hardware people distrust the software, and the other way round. The best devices come from people who can read both.

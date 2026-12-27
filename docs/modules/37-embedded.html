@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sensors, Microcontrollers and a Complete Device · Electronics Mastery</title>
+<meta name="description" content="From Ohm's law to a finished chip: circuits, semiconductors, analog and digital design, Verilog, processors, layout, timing, boards and radio. With four simulators that run in your browser">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text x='50' y='68' text-anchor='middle' fill='white' font-family='serif' font-weight='bold' font-size='54'>E</text></svg>">
+<script>try{var t=localStorage.getItem('electronics-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/katex/katex.min.css?v=a1f06ff216">
+<link rel="stylesheet" href="../assets/style.css?v=a1f06ff216">
+<link rel="stylesheet" href="../assets/pygments.css?v=a1f06ff216">
+<link rel="stylesheet" href="../assets/booklayer.css?v=a1f06ff216">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html"><span class="logo">E</span> <span>Electronics Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../book-map.html">Book Map</a>
+    <a href="../glossary.html">Glossary</a>
+    <a href="../schematic.html">Schematic</a>
+    <a href="../spice.html">SPICE</a>
+    <a href="../verilog.html">Verilog</a>
+    <a href="../vlsi.html">VLSI House</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class="side-part">Part I · Circuits</li><li class=""><a href="../modules/01-voltage-current-power.html" data-mod="01-voltage-current-power"><span class="mnum">1</span><span class="mtitle">Voltage, Current, Resistance, Power</span><span class="mprog" data-mod="01-voltage-current-power"></span></a></li><li class=""><a href="../modules/02-kirchhoff.html" data-mod="02-kirchhoff"><span class="mnum">2</span><span class="mtitle">Kirchhoff&#x27;s Laws and How to Solve Any Circuit</span><span class="mprog" data-mod="02-kirchhoff"></span></a></li><li class=""><a href="../modules/03-theorems.html" data-mod="03-theorems"><span class="mnum">3</span><span class="mtitle">Thinking in Equivalents: Thévenin, Superposition, Controlled Sources</span><span class="mprog" data-mod="03-theorems"></span></a></li><li class=""><a href="../modules/04-transients.html" data-mod="04-transients"><span class="mnum">4</span><span class="mtitle">Capacitors, Inductors and Time</span><span class="mprog" data-mod="04-transients"></span></a></li><li class=""><a href="../modules/05-ac.html" data-mod="05-ac"><span class="mnum">5</span><span class="mtitle">Alternating Current and Phasors</span><span class="mprog" data-mod="05-ac"></span></a></li><li class=""><a href="../modules/06-filters.html" data-mod="06-filters"><span class="mnum">6</span><span class="mtitle">Frequency Response and Filters</span><span class="mprog" data-mod="06-filters"></span></a></li><li class="side-part">Part II · Devices</li><li class=""><a href="../modules/07-diode.html" data-mod="07-diode"><span class="mnum">7</span><span class="mtitle">Semiconductors and the Diode</span><span class="mprog" data-mod="07-diode"></span></a></li><li class=""><a href="../modules/08-bjt.html" data-mod="08-bjt"><span class="mnum">8</span><span class="mtitle">The Bipolar Transistor</span><span class="mprog" data-mod="08-bjt"></span></a></li><li class=""><a href="../modules/09-mosfet.html" data-mod="09-mosfet"><span class="mnum">9</span><span class="mtitle">The MOSFET</span><span class="mprog" data-mod="09-mosfet"></span></a></li><li class=""><a href="../modules/10-simulator.html" data-mod="10-simulator"><span class="mnum">10</span><span class="mtitle">How a Circuit Simulator Works</span><span class="mprog" data-mod="10-simulator"></span></a></li><li class="side-part">Part III · Analog</li><li class=""><a href="../modules/11-amplifiers.html" data-mod="11-amplifiers"><span class="mnum">11</span><span class="mtitle">Single-Stage Amplifiers</span><span class="mprog" data-mod="11-amplifiers"></span></a></li><li class=""><a href="../modules/12-opamp-design.html" data-mod="12-opamp-design"><span class="mnum">12</span><span class="mtitle">Differential Pairs, Current Mirrors, and an Op-Amp Inside</span><span class="mprog" data-mod="12-opamp-design"></span></a></li><li class=""><a href="../modules/13-opamps.html" data-mod="13-opamps"><span class="mnum">13</span><span class="mtitle">Circuits with Operational Amplifiers</span><span class="mprog" data-mod="13-opamps"></span></a></li><li class=""><a href="../modules/14-feedback.html" data-mod="14-feedback"><span class="mnum">14</span><span class="mtitle">Feedback and Stability</span><span class="mprog" data-mod="14-feedback"></span></a></li><li class=""><a href="../modules/15-noise.html" data-mod="15-noise"><span class="mnum">15</span><span class="mtitle">Noise and Distortion</span><span class="mprog" data-mod="15-noise"></span></a></li><li class=""><a href="../modules/16-oscillators.html" data-mod="16-oscillators"><span class="mnum">16</span><span class="mtitle">Oscillators, Clocks and Phase-Locked Loops</span><span class="mprog" data-mod="16-oscillators"></span></a></li><li class=""><a href="../modules/17-power.html" data-mod="17-power"><span class="mnum">17</span><span class="mtitle">Power Supplies and Converters</span><span class="mprog" data-mod="17-power"></span></a></li><li class=""><a href="../modules/18-converters.html" data-mod="18-converters"><span class="mnum">18</span><span class="mtitle">Between Analog and Digital: Data Converters</span><span class="mprog" data-mod="18-converters"></span></a></li><li class="side-part">Part IV · Digital</li><li class=""><a href="../modules/19-cmos-gates.html" data-mod="19-cmos-gates"><span class="mnum">19</span><span class="mtitle">CMOS Gates: Delay, Power, Size</span><span class="mprog" data-mod="19-cmos-gates"></span></a></li><li class=""><a href="../modules/20-boolean.html" data-mod="20-boolean"><span class="mnum">20</span><span class="mtitle">Boolean Algebra and Combinational Logic</span><span class="mprog" data-mod="20-boolean"></span></a></li><li class=""><a href="../modules/21-sequential.html" data-mod="21-sequential"><span class="mnum">21</span><span class="mtitle">Flip-Flops, State Machines and Timing</span><span class="mprog" data-mod="21-sequential"></span></a></li><li class=""><a href="../modules/22-arithmetic.html" data-mod="22-arithmetic"><span class="mnum">22</span><span class="mtitle">Arithmetic Circuits</span><span class="mprog" data-mod="22-arithmetic"></span></a></li><li class=""><a href="../modules/23-memories.html" data-mod="23-memories"><span class="mnum">23</span><span class="mtitle">Memories</span><span class="mprog" data-mod="23-memories"></span></a></li><li class=""><a href="../modules/24-verilog.html" data-mod="24-verilog"><span class="mnum">24</span><span class="mtitle">Verilog and Test Benches</span><span class="mprog" data-mod="24-verilog"></span></a></li><li class=""><a href="../modules/25-processor.html" data-mod="25-processor"><span class="mnum">25</span><span class="mtitle">Build a Processor</span><span class="mprog" data-mod="25-processor"></span></a></li><li class="side-part">Part V · The Chip</li><li class=""><a href="../modules/26-fabrication.html" data-mod="26-fabrication"><span class="mnum">26</span><span class="mtitle">How a Chip Is Made, and How It&#x27;s Drawn</span><span class="mprog" data-mod="26-fabrication"></span></a></li><li class=""><a href="../modules/27-synthesis.html" data-mod="27-synthesis"><span class="mnum">27</span><span class="mtitle">Synthesis: From Verilog to Gates</span><span class="mprog" data-mod="27-synthesis"></span></a></li><li class=""><a href="../modules/28-place-route.html" data-mod="28-place-route"><span class="mnum">28</span><span class="mtitle">Placement and Routing</span><span class="mprog" data-mod="28-place-route"></span></a></li><li class=""><a href="../modules/29-timing.html" data-mod="29-timing"><span class="mnum">29</span><span class="mtitle">Timing Closure and the Clock</span><span class="mprog" data-mod="29-timing"></span></a></li><li class=""><a href="../modules/30-verification.html" data-mod="30-verification"><span class="mnum">30</span><span class="mtitle">Verification and Test</span><span class="mprog" data-mod="30-verification"></span></a></li><li class=""><a href="../modules/31-power.html" data-mod="31-power"><span class="mnum">31</span><span class="mtitle">Low Power and the Power Grid</span><span class="mprog" data-mod="31-power"></span></a></li><li class=""><a href="../modules/32-analog-layout.html" data-mod="32-analog-layout"><span class="mnum">32</span><span class="mtitle">Analog Layout and Matching</span><span class="mprog" data-mod="32-analog-layout"></span></a></li><li class=""><a href="../modules/33-capstone.html" data-mod="33-capstone"><span class="mnum">33</span><span class="mtitle">Capstone: Your Own Chip, from the Idea to the GDS File</span><span class="mprog" data-mod="33-capstone"></span></a></li><li class=""><a href="../modules/34-real-silicon.html" data-mod="34-real-silicon"><span class="mnum">34</span><span class="mtitle">Real Silicon: Open Tools, Shared Wafers, First Light</span><span class="mprog" data-mod="34-real-silicon"></span></a></li><li class="side-part">Part VI · Systems</li><li class=""><a href="../modules/35-signal-integrity.html" data-mod="35-signal-integrity"><span class="mnum">35</span><span class="mtitle">Boards, Cables and Signal Integrity</span><span class="mprog" data-mod="35-signal-integrity"></span></a></li><li class=""><a href="../modules/36-radio.html" data-mod="36-radio"><span class="mnum">36</span><span class="mtitle">Radio: Circuits at Gigahertz</span><span class="mprog" data-mod="36-radio"></span></a></li><li class="active"><a href="../modules/37-embedded.html" data-mod="37-embedded"><span class="mnum">37</span><span class="mtitle">Sensors, Microcontrollers and a Complete Device</span><span class="mprog" data-mod="37-embedded"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a> · <a href="../book-map.html">Book map</a> · <a href="../glossary.html">Glossary</a> <br>Studios: <a href="../schematic.html">Schematic</a> · <a href="../spice.html">SPICE</a> · <a href="../verilog.html">Verilog</a> · <a href="../vlsi.html">VLSI House</a> · <a href="../lab.html">Python lab</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="37-embedded">
+  <div class="module-hero">
+    <div class="kicker">Module 37 <span class="pill focus">★★★ Capstone</span><span class="pill">⏱ 8 h</span><span class="pill">2 quizzes</span><span class="pill">2 exercises</span><span class="pill">0 interactive</span></div>
+    <h1>Sensors, Microcontrollers and a Complete Device</h1>
+    <p class="lede">Bringing it all together. Sensors for light, temperature, force and motion; buses that connect chips with two or three wires; registers, interrupts and timers, the border between software and hardware; control loops; how to live for years on a coin cell; and the plan with which to approach any circuit. Project - a thermostat from the sensor to the heater, everything simulated together.</p>
+    <div class="mod-score" data-mod="37-embedded"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#37-1-sensing">37.1 Sensing</a></li><li><a href="#37-2-talking">37.2 Talking</a></li><li><a href="#37-3-software-meets-hardware">37.3 Software meets hardware</a></li><li><a href="#37-4-control">37.4 Control</a></li><li><a href="#37-5-years-on-a-coin-cell">37.5 Years on a coin cell</a></li><li><a href="#37-6-how-to-approach-any-circuit">37.6 How to approach any circuit</a></li><li><a href="#challenge-questions">Challenge questions</a></li><li><a href="#plan-your-project-a-complete-thermostat">Plan your project: a complete thermostat</a></li><li><a href="#fifty-sources-one-chapter">Fifty sources, one chapter</a></li></ol></details>
+  <p>A device senses something, thinks, and acts. You now have all the pieces: analog circuits for the first, digital ones for the second, power electronics for the third. This last module joins them.</p>
+<div class="startcard" data-second="37.4 37.6"><div class="sc-h">In plain words</div><p>Sensing, thinking, acting: now all parts work together, and the device looks after itself.</p><div class="sc-h">When you finish, you can</div><ul><li>connect sensors and chips over the usual buses</li><li>write a controller that doesn't overshoot</li><li>approach any unknown circuit with a method</li></ul><div class="sc-h">Words you will meet <span class="sc-tip">tap one for its meaning</span></div><div class="chips"><button type="button" class="gl chip" data-g="microcontroller">microcontroller</button><button type="button" class="gl chip" data-g="spi">SPI</button><button type="button" class="gl chip" data-g="i-c">I²C</button><button type="button" class="gl chip" data-g="interrupt">interrupt</button><button type="button" class="gl chip" data-g="pwm">PWM</button><button type="button" class="gl chip" data-g="pid-controller">PID controller</button><button type="button" class="gl chip" data-g="anti-windup">anti-windup</button></div></div>
+
+<h2 id="37-1-sensing"><a class="anchor" href="#37-1-sensing">#</a>37.1 Sensing</h2>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Sensor</th>
+<th>Signal</th>
+<th>Circuit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>temperature</td>
+<td>NTC, diode, platinum</td>
+<td>resistance, 2 mV/K</td>
+<td>divider, bridge</td>
+</tr>
+<tr>
+<td>light</td>
+<td>photodiode</td>
+<td>pA–mA</td>
+<td>transimpedance amplifier</td>
+</tr>
+<tr>
+<td>force, pressure</td>
+<td>strain gauge</td>
+<td>mV</td>
+<td>bridge + instrumentation amplifier</td>
+</tr>
+<tr>
+<td>motion</td>
+<td>MEMS (a mass on silicon springs)</td>
+<td>fF</td>
+<td>capacitance to voltage</td>
+</tr>
+<tr>
+<td>magnetic field</td>
+<td>Hall element, TMR</td>
+<td>mV</td>
+<td>differential amplifier</td>
+</tr>
+<tr>
+<td>sound</td>
+<td>MEMS microphone</td>
+<td>capacitance</td>
+<td>built in</td>
+</tr>
+</tbody>
+</table>
+<p>The chain is always: sensor → amplifier → filter → converter → calibration in software. Think <em>backwards</em>: which resolution do I need → how many bits → how much noise is allowed → which gain.</p>
+<h2 id="37-2-talking"><a class="anchor" href="#37-2-talking">#</a>37.2 Talking</h2>
+<table>
+<thead>
+<tr>
+<th>Bus</th>
+<th>Wires</th>
+<th>Speed</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>UART</strong></td>
+<td>2</td>
+<td>0.1–1 Mbit/s</td>
+<td>debugging, modules</td>
+</tr>
+<tr>
+<td><strong>SPI</strong></td>
+<td>3 + 1 per device</td>
+<td>10–100 Mbit/s</td>
+<td>memories, converters, displays</td>
+</tr>
+<tr>
+<td><strong>I²C</strong></td>
+<td>2 for all</td>
+<td>0.1–1 Mbit/s</td>
+<td>many slow sensors</td>
+</tr>
+<tr>
+<td><strong>CAN</strong></td>
+<td>1 pair</td>
+<td>1–8 Mbit/s</td>
+<td>cars: robust, with priorities</td>
+</tr>
+<tr>
+<td><strong>USB</strong></td>
+<td>1 pair</td>
+<td>up to Gbit/s</td>
+<td>the outside world</td>
+</tr>
+</tbody>
+</table>
+<p><strong>I²C</strong>: both lines are <em>open drain</em>: devices can only pull down, a resistor pulls up. So nobody can destroy anybody, and the lines are an AND of all. Start (data falls while the clock is high), 7 address bits, read/write, acknowledge by the receiver, data. Rise time: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>⋅</mo><msub><mi>C</mi><mrow><mi>b</mi><mi>u</mi><mi>s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">R\cdot C_{bus}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">b</span><span class="mord mathnormal mtight">u</span><span class="mord mathnormal mtight">s</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> limits the speed.</p>
+<div class="quiz" data-qid="37-embedded-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>On an I²C bus everything stays at 0 V. What's the most likely cause?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="radio" name="37-embedded-q1"><span class="opt-text">The pull-up resistors are missing (or a device holds the line down)</span></label><label class="opt" data-correct="0"><input type="radio" name="37-embedded-q1"><span class="opt-text">The address is wrong</span></label><label class="opt" data-correct="0"><input type="radio" name="37-embedded-q1"><span class="opt-text">The clock is too fast</span></label><label class="opt" data-correct="0"><input type="radio" name="37-embedded-q1"><span class="opt-text">Two devices have the same address</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>With wrong addresses only the acknowledge would be missing; the lines would still move.</p></div></div>
+<div class="exercise" data-eid="37-embedded-ex1"><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">SPI, bit by bit</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>SPI in mode 0: the master puts out a bit on MOSI (highest first) while the clock is low; at the rising edge <em>both</em> sides sample. Master and slave are two shift registers in a ring. Write <code>transfer(m, s)</code>: after 8 clocks return (byte received by the master, byte received by the slave), and the list of the MOSI bits. Do it with shift registers, not by swapping.</p></div><textarea class="ex-starter" hidden>def transfer(m, s):
+    mosi = []
+    for _ in range(8):
+        mosi.append(m &amp; 1)
+        m &gt;&gt;= 1
+    return s, m, mosi</textarea><textarea class="ex-tests" hidden>r = transfer(0xA5, 0x3C)
+check(r[0] == 0x3C and r[1] == 0xA5, &quot;the contents have been exchanged&quot;)
+check(r[2] == [1, 0, 1, 0, 0, 1, 0, 1], &quot;highest bit first&quot;)
+check(all(transfer(a, 255 - a)[:2] == (255 - a, a) for a in range(256)), &quot;all bytes&quot;)</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · Python with NumPy and the course simulators runs in your browser · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 3 checks your code must pass</summary><div class="answer-body"><ul><li>the contents have been exchanged</li><li>highest bit first</li><li>all bytes</li></ul><div class="code" data-lang="python" data-mode="norun"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">r</span> <span class="o">=</span> <span class="n">transfer</span><span class="p">(</span><span class="mh">0xA5</span><span class="p">,</span> <span class="mh">0x3C</span><span class="p">)</span>
+</span><span class="ln"><span class="n">check</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mh">0x3C</span> <span class="ow">and</span> <span class="n">r</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mh">0xA5</span><span class="p">,</span> <span class="s2">"the contents have been exchanged"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">check</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="s2">"highest bit first"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">check</span><span class="p">(</span><span class="nb">all</span><span class="p">(</span><span class="n">transfer</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="mi">255</span> <span class="o">-</span> <span class="n">a</span><span class="p">)[:</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="p">(</span><span class="mi">255</span> <span class="o">-</span> <span class="n">a</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">256</span><span class="p">)),</span> <span class="s2">"all bytes"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>r = transfer(0xA5, 0x3C)
+check(r[0] == 0x3C and r[1] == 0xA5, &quot;the contents have been exchanged&quot;)
+check(r[2] == [1, 0, 1, 0, 0, 1, 0, 1], &quot;highest bit first&quot;)
+check(all(transfer(a, 255 - a)[:2] == (255 - a, a) for a in range(256)), &quot;all bytes&quot;)</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="python" data-mode="norun"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">transfer</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">s</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">mosi</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">8</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">m</span> <span class="o">&gt;&gt;</span> <span class="mi">7</span> <span class="o">&amp;</span> <span class="mi">1</span><span class="p">,</span> <span class="n">s</span> <span class="o">&gt;&gt;</span> <span class="mi">7</span> <span class="o">&amp;</span> <span class="mi">1</span>
+</span><span class="ln">        <span class="n">mosi</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">m</span> <span class="o">=</span> <span class="p">(</span><span class="n">m</span> <span class="o">&lt;&lt;</span> <span class="mi">1</span> <span class="o">&amp;</span> <span class="mh">0xFF</span><span class="p">)</span> <span class="o">|</span> <span class="n">b</span>
+</span><span class="ln">        <span class="n">s</span> <span class="o">=</span> <span class="p">(</span><span class="n">s</span> <span class="o">&lt;&lt;</span> <span class="mi">1</span> <span class="o">&amp;</span> <span class="mh">0xFF</span><span class="p">)</span> <span class="o">|</span> <span class="n">a</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">m</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">mosi</span>
+</span></code></pre><textarea class="raw" hidden>def transfer(m, s):
+    mosi = []
+    for _ in range(8):
+        a, b = m &gt;&gt; 7 &amp; 1, s &gt;&gt; 7 &amp; 1
+        mosi.append(a)
+        m = (m &lt;&lt; 1 &amp; 0xFF) | b
+        s = (s &lt;&lt; 1 &amp; 0xFF) | a
+    return m, s, mosi</textarea></div><p><strong>Line by line.</strong> SPI <em>always</em> exchanges: whoever wants to read must send something, and whoever sends gets something back. In hardware each side is a shift register of 8 flip-flops. That's the reason for its speed and simplicity.</p></div></details></div>
+<h2 id="37-3-software-meets-hardware"><a class="anchor" href="#37-3-software-meets-hardware">#</a>37.3 Software meets hardware</h2>
+<p>A microcontroller: processor (Module 25), flash, SRAM, and <strong>peripherals</strong> on a common bus. Each one has <strong>registers</strong> at fixed addresses. <code>*(volatile uint32_t*)0x40020014 = 1</code> switches on an LED. <code>volatile</code> tells the compiler not to optimise this away.</p>
+<ul>
+<li><strong>Interrupt</strong>: an event interrupts the program, a short function runs, then it goes on. Rules: keep it short; protect shared data; never wait inside.</li>
+<li><strong>Timer</strong>: counts clocks: exact times, and <strong>PWM</strong> (a pulse with variable duty cycle) for motors, light and converters.</li>
+<li><strong>DMA</strong>: copies data without the processor.</li>
+<li><strong>Watchdog</strong>: restarts the device if the software hangs.</li>
+</ul>
+<p><strong>Real time</strong> doesn't mean fast, but <em>punctual</em>. With periodic tasks and priorities by rate, everything is guaranteed punctual if the utilisation stays below <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo stretchy="false">(</mo><msup><mn>2</mn><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mi>n</mi></mrow></msup><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">n(2^{1/n}-1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.138em;vertical-align:-0.25em;"></span><span class="mord mathnormal">n</span><span class="mopen">(</span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.888em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1/</span><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span> (→ 69 %).</p>
+<h2 id="37-4-control"><a class="anchor" href="#37-4-control">#</a>37.4 Control</h2>
+<p>The loop of Module 14 in software: <strong>PID</strong>.</p>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>u</mi><mo>=</mo><msub><mi>K</mi><mi>p</mi></msub><mi>e</mi><mo>+</mo><msub><mi>K</mi><mi>i</mi></msub><mo>∫</mo><mi>e</mi><mtext> </mtext><mi>d</mi><mi>t</mi><mo>+</mo><msub><mi>K</mi><mi>d</mi></msub><mfrac><mrow><mi>d</mi><mi>e</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">u = K_pe+K_i\int e\,dt+K_d\frac{de}{dt} .</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord mathnormal">e</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.2222em;vertical-align:-0.8622em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-symbol large-op" style="margin-right:0.4445em;position:relative;top:-0.0011em;">∫</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">e</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">d</span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.0574em;vertical-align:-0.686em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="mord mathnormal">t</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="mord mathnormal">e</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord">.</span></span></span></span></span></div>
+<p>Details that decide: limit the integral when the output is at its limit (<strong>anti-windup</strong>), otherwise it overshoots for a long time; take the derivative of the <em>measured value</em>, not of the error (no kick when the target changes); a constant sampling time.</p>
+<div class="exercise" data-eid="37-embedded-ex2"><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Anti-windup</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>Write a class <code>PI(kp, ki, dt, lo, hi)</code> with <code>step(error)</code>: returns the output limited to [lo, hi]. The integral may only change if the output isn't at its limit, or if the change leads away from the limit.</p></div><textarea class="ex-starter" hidden>class PI:
+    def __init__(self, kp, ki, dt, lo, hi):
+        self.kp, self.ki, self.dt, self.lo, self.hi, self.i = kp, ki, dt, lo, hi, 0.0
+    def step(self, e):
+        self.i += self.ki * e * self.dt
+        return min(max(self.kp * e + self.i, self.lo), self.hi)</textarea><textarea class="ex-tests" hidden>def heat(c, target=60.0, n=6000):
+    T, top = 20.0, 0.0
+    for _ in range(n):
+        T += (c.step(target - T) * 50 - (T - 20)) / 100 * 0.5      # at full power 50 degrees warmer in the end
+        top = max(top, T)
+    return T, top
+T, top = heat(PI(0.1, 0.002, 0.5, 0, 1))
+check_close(T, 60.0, &quot;the target is reached exactly&quot;, tol=0.05)
+check(top &lt; 62.5, f&quot;overshoot small: {top:.1f} °C&quot;)
+class Naive(PI):
+    def step(self, e):
+        self.i += self.ki * e * self.dt
+        return min(max(self.kp * e + self.i, self.lo), self.hi)
+check(heat(Naive(0.1, 0.002, 0.5, 0, 1))[1] &gt; top + 1, &quot;without the limit it overshoots more&quot;)</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · Python with NumPy and the course simulators runs in your browser · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 2 checks your code must pass</summary><div class="answer-body"><ul><li>the target is reached exactly</li><li>without the limit it overshoots more</li></ul><div class="code" data-lang="python" data-mode="norun"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">heat</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="mf">60.0</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">6000</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">T</span><span class="p">,</span> <span class="n">top</span> <span class="o">=</span> <span class="mf">20.0</span><span class="p">,</span> <span class="mf">0.0</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">T</span> <span class="o">+=</span> <span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">target</span> <span class="o">-</span> <span class="n">T</span><span class="p">)</span> <span class="o">*</span> <span class="mi">50</span> <span class="o">-</span> <span class="p">(</span><span class="n">T</span> <span class="o">-</span> <span class="mi">20</span><span class="p">))</span> <span class="o">/</span> <span class="mi">100</span> <span class="o">*</span> <span class="mf">0.5</span>      <span class="c1"># at full power 50 degrees warmer in the end</span>
+</span><span class="ln">        <span class="n">top</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">top</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">T</span><span class="p">,</span> <span class="n">top</span>
+</span><span class="ln"><span class="n">T</span><span class="p">,</span> <span class="n">top</span> <span class="o">=</span> <span class="n">heat</span><span class="p">(</span><span class="n">PI</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.002</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+</span><span class="ln"><span class="n">check_close</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="mf">60.0</span><span class="p">,</span> <span class="s2">"the target is reached exactly"</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>
+</span><span class="ln"><span class="n">check</span><span class="p">(</span><span class="n">top</span> <span class="o">&lt;</span> <span class="mf">62.5</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"overshoot small: </span><span class="si">{</span><span class="n">top</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> °C"</span><span class="p">)</span>
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Naive</span><span class="p">(</span><span class="n">PI</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">e</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">i</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ki</span> <span class="o">*</span> <span class="n">e</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">dt</span>
+</span><span class="ln">        <span class="k">return</span> <span class="nb">min</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">kp</span> <span class="o">*</span> <span class="n">e</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">i</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">lo</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">hi</span><span class="p">)</span>
+</span><span class="ln"><span class="n">check</span><span class="p">(</span><span class="n">heat</span><span class="p">(</span><span class="n">Naive</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.002</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">top</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"without the limit it overshoots more"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>def heat(c, target=60.0, n=6000):
+    T, top = 20.0, 0.0
+    for _ in range(n):
+        T += (c.step(target - T) * 50 - (T - 20)) / 100 * 0.5      # at full power 50 degrees warmer in the end
+        top = max(top, T)
+    return T, top
+T, top = heat(PI(0.1, 0.002, 0.5, 0, 1))
+check_close(T, 60.0, &quot;the target is reached exactly&quot;, tol=0.05)
+check(top &lt; 62.5, f&quot;overshoot small: {top:.1f} °C&quot;)
+class Naive(PI):
+    def step(self, e):
+        self.i += self.ki * e * self.dt
+        return min(max(self.kp * e + self.i, self.lo), self.hi)
+check(heat(Naive(0.1, 0.002, 0.5, 0, 1))[1] &gt; top + 1, &quot;without the limit it overshoots more&quot;)</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="python" data-mode="norun"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">PI</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">kp</span><span class="p">,</span> <span class="n">ki</span><span class="p">,</span> <span class="n">dt</span><span class="p">,</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">kp</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ki</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">dt</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">lo</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">hi</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">i</span> <span class="o">=</span> <span class="n">kp</span><span class="p">,</span> <span class="n">ki</span><span class="p">,</span> <span class="n">dt</span><span class="p">,</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">,</span> <span class="mf">0.0</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">e</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">new</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">i</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">ki</span> <span class="o">*</span> <span class="n">e</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">dt</span>
+</span><span class="ln">        <span class="n">u</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">kp</span> <span class="o">*</span> <span class="n">e</span> <span class="o">+</span> <span class="n">new</span>
+</span><span class="ln">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">lo</span> <span class="o">&lt;=</span> <span class="n">u</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">hi</span> <span class="ow">or</span> <span class="p">(</span><span class="n">u</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">hi</span> <span class="ow">and</span> <span class="n">e</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="n">u</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">lo</span> <span class="ow">and</span> <span class="n">e</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">):</span>
+</span><span class="ln">            <span class="bp">self</span><span class="o">.</span><span class="n">i</span> <span class="o">=</span> <span class="n">new</span>
+</span><span class="ln">        <span class="k">return</span> <span class="nb">min</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">kp</span> <span class="o">*</span> <span class="n">e</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">i</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">lo</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">hi</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>class PI:
+    def __init__(self, kp, ki, dt, lo, hi):
+        self.kp, self.ki, self.dt, self.lo, self.hi, self.i = kp, ki, dt, lo, hi, 0.0
+    def step(self, e):
+        new = self.i + self.ki * e * self.dt
+        u = self.kp * e + new
+        if self.lo &lt;= u &lt;= self.hi or (u &gt; self.hi and e &lt; 0) or (u &lt; self.lo and e &gt; 0):
+            self.i = new
+        return min(max(self.kp * e + self.i, self.lo), self.hi)</textarea></div><p><strong>Line by line.</strong> While the heater already runs at full power, a growing integral changes nothing: it only collects debts that must be paid back later as overshoot. The condition "leads away from the limit" is needed so that it can get out again.</p></div></details></div>
+<h2 id="37-5-years-on-a-coin-cell"><a class="anchor" href="#37-5-years-on-a-coin-cell">#</a>37.5 Years on a coin cell</h2>
+<p>A CR2032 has 220 mAh. For two years that's 12.5 µA on average. The recipe: <strong>sleep</strong>. Wake up every minute for 5 ms at 8 mA: 0.67 µA on average; plus sleep current 1–2 µA. So it's <em>not</em> the active current that matters, but what flows while sleeping: the pull-up resistors, the regulator, a sensor that somebody forgot to switch off, the self-discharge.</p>
+<div class="quiz" data-qid="37-embedded-q2" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements are correct?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="37-embedded-q2"><span class="opt-text">With battery devices the sleep current often determines the lifetime</span></label><label class="opt" data-correct="1"><input type="checkbox" name="37-embedded-q2"><span class="opt-text">I²C needs pull-up resistors</span></label><label class="opt" data-correct="0"><input type="checkbox" name="37-embedded-q2"><span class="opt-text">An interrupt routine should wait until the sensor has finished</span></label><label class="opt" data-correct="1"><input type="checkbox" name="37-embedded-q2"><span class="opt-text">Registers of peripherals must be accessed as <code>volatile</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>While it waits, nothing else runs.</p></div></div>
+<h2 id="37-6-how-to-approach-any-circuit"><a class="anchor" href="#37-6-how-to-approach-any-circuit">#</a>37.6 How to approach any circuit</h2>
+<p>You've reached the end of the path. What remains is the method. For <strong>reading</strong> an unknown circuit:</p>
+<ol>
+<li>Find supply, ground, inputs, outputs.</li>
+<li>Divide into blocks: what's a mirror, a differential pair, a filter, a register?</li>
+<li>DC first: voltages and currents at rest.</li>
+<li>Then the signal: gain, frequencies, times.</li>
+<li>Ask of each part: <em>what happens without it?</em></li>
+</ol>
+<p>For <strong>designing</strong>:</p>
+<ol>
+<li>Write the specification with numbers. 2. Look at what others have done. 3. Block diagram with a budget (gain, noise, time, power). 4. Calculate each block by hand. 5. Simulate; if hand and computer disagree, find out why. 6. Vary: temperature, tolerances, worst cases. 7. Layout with parasitics, simulate again. 8. Let somebody else check. 9. Build, measure, compare. 10. Write down what you've learned.</li>
+</ol>
+<p>No course makes you able to build <em>everything</em>: a modern processor is the work of a thousand people over years. But you now know every floor of the building, and can walk into any room and understand what's being done there.</p>
+<h2 id="challenge-questions"><a class="anchor" href="#challenge-questions">#</a>Challenge questions</h2>
+<ol>
+<li><strong>Where's the mistake?</strong> A temperature logger shows values that are 3 °C too high as soon as the radio transmits. Name three possible causes and a test for each.</li>
+</ol>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>(1) Self-heating: the radio warms the board. Test: does the error come slowly (minutes) and fade slowly? (2) The supply sags while transmitting, and the converter uses it as its reference. Test: measure the reference; or a ratiometric connection (sensor divider and converter from the same voltage). (3) The radio signal is rectified in the sensor amplifier (its junctions are nonlinear). Test: does the error change if you touch or shield the sensor's cable? A small capacitor at the input helps. <em>Change one thing at a time.</em></p></div></details>
+<ol start="2">
+<li><strong>FPGA, microcontroller or own chip?</strong> Choose: (a) a coffee machine, 100 000 pieces; (b) a radar signal processor, 50 pieces, 10 billion operations/s; (c) a hearing aid, a million pieces, 1 mW.</li>
+</ol>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>(a) Microcontroller for under one dollar: slow, simple, changeable. (b) FPGA: enormous parallelism, no mask costs. (c) Own chip: only there do 1 mW and the size fit, and a million pieces pay for the development. The questions are always the same: number of pieces, speed, power, how probable are changes, how much time is there?</p></div></details>
+<h2 id="plan-your-project-a-complete-thermostat"><a class="anchor" href="#plan-your-project-a-complete-thermostat">#</a>Plan your project: a complete thermostat</h2>
+<p>A heater for a small incubator: NTC sensor → divider → 12-bit ADC → microcontroller with PI controller → PWM → MOSFET → heater → box → back to the sensor. Simulate all of it together: circuit parts with <em>tinyspice</em>, the controller in <em>Verilog</em>, the box as a thermal model. Target 37.0 °C, room 20 °C, the lid is opened after a while.</p>
+<p><strong>What to build.</strong> (1) The sensor with its divider and its error in counts per degree. (2) The controller as hardware in fixed point. (3) The output stage: check temperature and voltage at the MOSFET. (4) The closed loop.</p>
+<p><strong>Milestones.</strong> ±0.2 °C in the steady state, and recovery after opening the lid.</p>
+<details class="answer"><summary>Full solution with line-by-line explanation</summary><div class="answer-body"><div class="code runnable" data-lang="python" data-mode=""><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">tinyspice</span><span class="w"> </span><span class="kn">import</span> <span class="n">Circuit</span><span class="p">,</span> <span class="n">plot</span>
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">tinyverilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">Simulator</span>
+</span><span class="ln">
+</span><span class="ln"><span class="c1"># ------------------------------------------------ 1. sensor: NTC 10k (B = 3950) above, 5.1k below, 12 bits, 3.3 V</span>
+</span><span class="ln"><span class="n">ntc</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">T</span><span class="p">:</span> <span class="mf">10e3</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">3950</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="n">T</span> <span class="o">+</span> <span class="mf">273.15</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">/</span> <span class="mf">298.15</span><span class="p">))</span>
+</span><span class="ln"><span class="n">adc</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">T</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="mi">4095</span> <span class="o">*</span> <span class="mf">5.1e3</span> <span class="o">/</span> <span class="p">(</span><span class="mf">5.1e3</span> <span class="o">+</span> <span class="n">ntc</span><span class="p">(</span><span class="n">T</span><span class="p">)))</span>
+</span><span class="ln"><span class="n">target</span> <span class="o">=</span> <span class="n">adc</span><span class="p">(</span><span class="mf">37.0</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"37.0 °C = </span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2"> counts, </span><span class="si">{</span><span class="n">adc</span><span class="p">(</span><span class="mf">37.5</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">adc</span><span class="p">(</span><span class="mf">36.5</span><span class="p">)</span><span class="si">}</span><span class="s2"> counts per degree -&gt; resolution </span><span class="si">{</span><span class="mi">1</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">adc</span><span class="p">(</span><span class="mf">37.5</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">adc</span><span class="p">(</span><span class="mf">36.5</span><span class="p">))</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> °C"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="c1"># ------------------------------------------------ 2. output stage: 12 V, heater 14.4 ohm (10 W), logic-level MOSFET, 1 kHz PWM</span>
+</span><span class="ln"><span class="n">c</span> <span class="o">=</span> <span class="n">Circuit</span><span class="p">(</span><span class="s2">"""</span>
+</span><span class="ln"><span class="s2">VS bat 0 12</span>
+</span><span class="ln"><span class="s2">RH bat d 14.4</span>
+</span><span class="ln"><span class="s2">M1 d g 0 0 NM w=1 l=1u</span>
+</span><span class="ln"><span class="s2">VG u 0 pulse(0 3.3 10u 50n 50n 0.5m 1m)</span>
+</span><span class="ln"><span class="s2">RG u g 100</span>
+</span><span class="ln"><span class="s2">RP g 0 10k</span>
+</span><span class="ln"><span class="s2">CG g 0 1n</span>
+</span><span class="ln"><span class="s2">.model NM NMOS(vto=1.4 kp=20u lambda=0.01)</span>
+</span><span class="ln"><span class="s2">"""</span><span class="p">)</span>
+</span><span class="ln"><span class="n">r</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">tran</span><span class="p">(</span><span class="mf">1.5e-3</span><span class="p">,</span> <span class="mf">1e-6</span><span class="p">)</span>
+</span><span class="ln"><span class="n">i</span> <span class="o">=</span> <span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"bat"</span><span class="p">]</span> <span class="o">-</span> <span class="n">r</span><span class="p">[</span><span class="s2">"d"</span><span class="p">])</span> <span class="o">/</span> <span class="mf">14.4</span>
+</span><span class="ln"><span class="n">on</span> <span class="o">=</span> <span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">t</span> <span class="o">&gt;</span> <span class="mf">0.2e-3</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">t</span> <span class="o">&lt;</span> <span class="mf">0.4e-3</span><span class="p">)</span>
+</span><span class="ln"><span class="n">p</span> <span class="o">=</span> <span class="n">r</span><span class="p">[</span><span class="s2">"d"</span><span class="p">]</span> <span class="o">*</span> <span class="n">i</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"heater current </span><span class="si">{</span><span class="n">i</span><span class="p">[</span><span class="n">on</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> A, voltage at the MOSFET </span><span class="si">{</span><span class="mi">1000</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">r</span><span class="p">[</span><span class="s1">'d'</span><span class="p">][</span><span class="n">on</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> mV, its mean power </span><span class="si">{</span><span class="mi">1000</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="n">r</span><span class="o">.</span><span class="n">t</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">1e-3</span><span class="p">])</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> mW: no heat sink needed"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="c1"># ------------------------------------------------ 3. PI controller in hardware, fixed point with 8 fractional bits</span>
+</span><span class="ln"><span class="n">CTRL</span> <span class="o">=</span> <span class="s2">"""</span>
+</span><span class="ln"><span class="s2">module pi(input clk, input rst_n, input tick, input [11:0] meas, input [11:0] goal, output reg [7:0] duty);</span>
+</span><span class="ln"><span class="s2">  // duty = Kp*e + integral;  Kp = 1.25 per count, Ki = 0.016 per count and tick (one tick per second)</span>
+</span><span class="ln"><span class="s2">  wire signed [12:0] e = $signed({1'b0, goal}) - $signed({1'b0, meas});</span>
+</span><span class="ln"><span class="s2">  reg  signed [19:0] integ;</span>
+</span><span class="ln"><span class="s2">  wire signed [19:0] ex = e;                                  // sign-extended</span>
+</span><span class="ln"><span class="s2">  wire signed [19:0] inew = integ + (ex &lt;&lt;&lt; 2);</span>
+</span><span class="ln"><span class="s2">  wire signed [19:0] u = (ex &lt;&lt;&lt; 8) + (ex &lt;&lt;&lt; 6) + inew;</span>
+</span><span class="ln"><span class="s2">  wire over = (u &gt; 20'sd65280), under = (u &lt; 0);</span>
+</span><span class="ln"><span class="s2">  always @(posedge clk)</span>
+</span><span class="ln"><span class="s2">    if (!rst_n) begin integ &lt;= 0; duty &lt;= 0; end</span>
+</span><span class="ln"><span class="s2">    else if (tick) begin</span>
+</span><span class="ln"><span class="s2">      if (!(over &amp;&amp; e &gt; 0) &amp;&amp; !(under &amp;&amp; e &lt; 0)) integ &lt;= inew;     // anti-windup</span>
+</span><span class="ln"><span class="s2">      duty &lt;= over ? 8'd255 : under ? 8'd0 : u[15:8];</span>
+</span><span class="ln"><span class="s2">    end</span>
+</span><span class="ln"><span class="s2">endmodule"""</span>
+</span><span class="ln"><span class="n">ctl</span> <span class="o">=</span> <span class="n">Simulator</span><span class="p">(</span><span class="n">CTRL</span><span class="p">,</span> <span class="n">trace</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</span><span class="ln"><span class="n">ctl</span><span class="p">[</span><span class="s2">"goal"</span><span class="p">],</span> <span class="n">ctl</span><span class="p">[</span><span class="s2">"tick"</span><span class="p">],</span> <span class="n">ctl</span><span class="p">[</span><span class="s2">"rst_n"</span><span class="p">],</span> <span class="n">ctl</span><span class="p">[</span><span class="s2">"meas"</span><span class="p">]</span> <span class="o">=</span> <span class="n">target</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span>
+</span><span class="ln"><span class="n">ctl</span><span class="o">.</span><span class="n">clock</span><span class="p">(</span><span class="s2">"clk"</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="n">ctl</span><span class="p">[</span><span class="s2">"rst_n"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+</span><span class="ln">
+</span><span class="ln"><span class="c1"># ------------------------------------------------ 4. the box: heater plate and air as two heat stores, the sensor is slow</span>
+</span><span class="ln"><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln"><span class="n">plate</span> <span class="o">=</span> <span class="n">air</span> <span class="o">=</span> <span class="n">sensor</span> <span class="o">=</span> <span class="mf">20.0</span>
+</span><span class="ln"><span class="n">log</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3600</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">lid</span> <span class="o">=</span> <span class="mf">6.0</span> <span class="k">if</span> <span class="mi">2000</span> <span class="o">&lt;=</span> <span class="n">s</span> <span class="o">&lt;</span> <span class="mi">2060</span> <span class="k">else</span> <span class="mf">1.0</span>                  <span class="c1"># the lid is open for a minute</span>
+</span><span class="ln">    <span class="n">ctl</span><span class="p">[</span><span class="s2">"meas"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="mi">4095</span><span class="p">,</span> <span class="n">adc</span><span class="p">(</span><span class="n">sensor</span><span class="p">)</span> <span class="o">+</span> <span class="nb">int</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)))))</span>
+</span><span class="ln">    <span class="n">ctl</span><span class="o">.</span><span class="n">clock</span><span class="p">(</span><span class="s2">"clk"</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">P</span> <span class="o">=</span> <span class="mf">10.0</span> <span class="o">*</span> <span class="n">ctl</span><span class="p">[</span><span class="s2">"duty"</span><span class="p">]</span> <span class="o">/</span> <span class="mi">256</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">):</span>                                      <span class="c1"># 0.25 s per step</span>
+</span><span class="ln">        <span class="n">q1</span><span class="p">,</span> <span class="n">q2</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">plate</span> <span class="o">-</span> <span class="n">air</span><span class="p">),</span> <span class="mf">0.15</span> <span class="o">*</span> <span class="n">lid</span> <span class="o">*</span> <span class="p">(</span><span class="n">air</span> <span class="o">-</span> <span class="mi">20</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">plate</span> <span class="o">+=</span> <span class="p">(</span><span class="n">P</span> <span class="o">-</span> <span class="n">q1</span><span class="p">)</span> <span class="o">/</span> <span class="mi">40</span> <span class="o">*</span> <span class="mf">0.25</span>
+</span><span class="ln">        <span class="n">air</span> <span class="o">+=</span> <span class="p">(</span><span class="n">q1</span> <span class="o">-</span> <span class="n">q2</span><span class="p">)</span> <span class="o">/</span> <span class="mi">25</span> <span class="o">*</span> <span class="mf">0.25</span>
+</span><span class="ln">        <span class="n">sensor</span> <span class="o">+=</span> <span class="p">(</span><span class="n">air</span> <span class="o">-</span> <span class="n">sensor</span><span class="p">)</span> <span class="o">/</span> <span class="mi">8</span> <span class="o">*</span> <span class="mf">0.25</span>
+</span><span class="ln">    <span class="n">log</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">air</span><span class="p">,</span> <span class="n">ctl</span><span class="p">[</span><span class="s2">"duty"</span><span class="p">]))</span>
+</span><span class="ln"><span class="n">T</span><span class="p">,</span> <span class="n">D</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">log</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
+</span><span class="ln"><span class="n">reached</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">T</span> <span class="o">-</span> <span class="mi">37</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.3</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"37 °C reached after </span><span class="si">{</span><span class="n">reached</span><span class="si">}</span><span class="s2"> s, highest value </span><span class="si">{</span><span class="n">T</span><span class="p">[:</span><span class="mi">2000</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> °C, steady state </span><span class="si">{</span><span class="n">T</span><span class="p">[</span><span class="mi">1200</span><span class="p">:</span><span class="mi">2000</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> ± </span><span class="si">{</span><span class="n">T</span><span class="p">[</span><span class="mi">1200</span><span class="p">:</span><span class="mi">2000</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> °C at </span><span class="si">{</span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">D</span><span class="p">[</span><span class="mi">1200</span><span class="p">:</span><span class="mi">2000</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">256</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> % power"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">back</span> <span class="o">=</span> <span class="mi">2060</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">T</span><span class="p">[</span><span class="mi">2060</span><span class="p">:]</span> <span class="o">-</span> <span class="mi">37</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">0.2</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"lid open: down to </span><span class="si">{</span><span class="n">T</span><span class="p">[</span><span class="mi">2000</span><span class="p">:</span><span class="mi">2200</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> °C, back within 0.2 °C after </span><span class="si">{</span><span class="n">back</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2060</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">plot</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">3600</span><span class="p">)[::</span><span class="mi">10</span><span class="p">],</span> <span class="n">T</span><span class="p">[::</span><span class="mi">10</span><span class="p">],</span> <span class="n">title</span><span class="o">=</span><span class="s2">"air temperature over seconds"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import math
+import numpy as np
+from tinyspice import Circuit, plot
+from tinyverilog import Simulator
+
+# ------------------------------------------------ 1. sensor: NTC 10k (B = 3950) above, 5.1k below, 12 bits, 3.3 V
+ntc = lambda T: 10e3 * math.exp(3950 * (1 / (T + 273.15) - 1 / 298.15))
+adc = lambda T: round(4095 * 5.1e3 / (5.1e3 + ntc(T)))
+target = adc(37.0)
+print(f&quot;37.0 °C = {target} counts, {adc(37.5) - adc(36.5)} counts per degree -&gt; resolution {1 / (adc(37.5) - adc(36.5)):.3f} °C&quot;)
+
+# ------------------------------------------------ 2. output stage: 12 V, heater 14.4 ohm (10 W), logic-level MOSFET, 1 kHz PWM
+c = Circuit(&quot;&quot;&quot;
+VS bat 0 12
+RH bat d 14.4
+M1 d g 0 0 NM w=1 l=1u
+VG u 0 pulse(0 3.3 10u 50n 50n 0.5m 1m)
+RG u g 100
+RP g 0 10k
+CG g 0 1n
+.model NM NMOS(vto=1.4 kp=20u lambda=0.01)
+&quot;&quot;&quot;)
+r = c.tran(1.5e-3, 1e-6)
+i = (r[&quot;bat&quot;] - r[&quot;d&quot;]) / 14.4
+on = (r.t &gt; 0.2e-3) &amp; (r.t &lt; 0.4e-3)
+p = r[&quot;d&quot;] * i
+print(f&quot;heater current {i[on].mean():.2f} A, voltage at the MOSFET {1000 * r[&#x27;d&#x27;][on].mean():.0f} mV, its mean power {1000 * np.mean(p[r.t &lt; 1e-3]):.0f} mW: no heat sink needed&quot;)
+
+# ------------------------------------------------ 3. PI controller in hardware, fixed point with 8 fractional bits
+CTRL = &quot;&quot;&quot;
+module pi(input clk, input rst_n, input tick, input [11:0] meas, input [11:0] goal, output reg [7:0] duty);
+  // duty = Kp*e + integral;  Kp = 1.25 per count, Ki = 0.016 per count and tick (one tick per second)
+  wire signed [12:0] e = $signed({1&#x27;b0, goal}) - $signed({1&#x27;b0, meas});
+  reg  signed [19:0] integ;
+  wire signed [19:0] ex = e;                                  // sign-extended
+  wire signed [19:0] inew = integ + (ex &lt;&lt;&lt; 2);
+  wire signed [19:0] u = (ex &lt;&lt;&lt; 8) + (ex &lt;&lt;&lt; 6) + inew;
+  wire over = (u &gt; 20&#x27;sd65280), under = (u &lt; 0);
+  always @(posedge clk)
+    if (!rst_n) begin integ &lt;= 0; duty &lt;= 0; end
+    else if (tick) begin
+      if (!(over &amp;&amp; e &gt; 0) &amp;&amp; !(under &amp;&amp; e &lt; 0)) integ &lt;= inew;     // anti-windup
+      duty &lt;= over ? 8&#x27;d255 : under ? 8&#x27;d0 : u[15:8];
+    end
+endmodule&quot;&quot;&quot;
+ctl = Simulator(CTRL, trace=False)
+ctl[&quot;goal&quot;], ctl[&quot;tick&quot;], ctl[&quot;rst_n&quot;], ctl[&quot;meas&quot;] = target, 1, 0, 0
+ctl.clock(&quot;clk&quot;, 2)
+ctl[&quot;rst_n&quot;] = 1
+
+# ------------------------------------------------ 4. the box: heater plate and air as two heat stores, the sensor is slow
+rng = np.random.default_rng(0)
+plate = air = sensor = 20.0
+log = []
+for s in range(3600):
+    lid = 6.0 if 2000 &lt;= s &lt; 2060 else 1.0                  # the lid is open for a minute
+    ctl[&quot;meas&quot;] = max(0, min(4095, adc(sensor) + int(round(rng.normal(0, 1)))))
+    ctl.clock(&quot;clk&quot;)
+    P = 10.0 * ctl[&quot;duty&quot;] / 256
+    for _ in range(4):                                      # 0.25 s per step
+        q1, q2 = 0.5 * (plate - air), 0.15 * lid * (air - 20)
+        plate += (P - q1) / 40 * 0.25
+        air += (q1 - q2) / 25 * 0.25
+        sensor += (air - sensor) / 8 * 0.25
+    log.append((air, ctl[&quot;duty&quot;]))
+T, D = np.array(log).T
+reached = np.flatnonzero(np.abs(T - 37) &lt; 0.3)[0]
+print(f&quot;37 °C reached after {reached} s, highest value {T[:2000].max():.2f} °C, steady state {T[1200:2000].mean():.2f} ± {T[1200:2000].std():.3f} °C at {100 * D[1200:2000].mean() / 256:.0f} % power&quot;)
+back = 2060 + np.flatnonzero(np.abs(T[2060:] - 37) &gt; 0.2)[-1]
+print(f&quot;lid open: down to {T[2000:2200].min():.1f} °C, back within 0.2 °C after {back - 2060} s&quot;)
+plot(np.arange(3600)[::10], T[::10], title=&quot;air temperature over seconds&quot;)</textarea></div>
+<p><strong>The sensor</strong> isn't linear. Since the target is converted into counts <em>too</em>, this doesn't matter: the controller compares counts with counts, and the resolution near 37 °C is good.</p>
+<p><strong>The output stage</strong>: a MOSFET with a low threshold, directly driven by 3.3 V. <code>RG</code> limits the current from the pin, <code>RP</code> keeps the gate at 0 while the controller starts (otherwise the heater could be on!).</p>
+<p><strong>The controller in Verilog</strong> multiplies by shifting: 256 + 64 = 1.25·256. The clock would be much faster; <code>tick</code> comes once a second. It would run through the VLSI House and become a chip of some hundred gates.</p>
+<p><strong>The box</strong> has two heat stores and a slow sensor: three poles. That's why the gain can't be chosen as high as you like (Module 14).</p>
+<p><strong>Reading the results.</strong> The temperature is reached with a small overshoot and then held to a few hundredths of a degree, although the ADC has noise, and although nobody has measured the box exactly: feedback pays the bill. After the lid has been opened, it recovers by itself. Sensor, amplifier, converter, logic, power stage and control in one simulation: that's what's called a <em>system</em>. You built every part of it.</p></div></details>
+<h2 id="fifty-sources-one-chapter"><a class="anchor" href="#fifty-sources-one-chapter">#</a>Fifty sources, one chapter</h2>
+<div class="mergebox"><div class="sc-h">What they agree on</div><p>Know what each part does, and what would happen without it.</p><div class="sc-h">What each source adds</div><ul class="mergelist"><li><a href="../book-map.html#book-white"><b>White</b></a> teaches software that respects hardware.<div class="chaps"></div></li><li><a href="../book-map.html#book-horowitz"><b>Horowitz &amp; Hill</b></a> joins sensors, converters and controllers.<div class="chaps"><span class="chap">Ch. 14: Computers, Controllers, and Data Links <span class="muted">→ 37.2</span></span><span class="chap">Ch. 15: Microcontrollers <span class="muted">→ 37.3</span></span></div></li><li><a href="../book-map.html#book-harris"><b>Harris &amp; Harris</b></a> explains memory-mapped devices and buses.<div class="chaps"><span class="chap">Ch. 9: Embedded I/O Systems <span class="muted">→ 37.2, 37.3</span></span></div></li><li><a href="../book-map.html#book-scherz"><b>Scherz &amp; Monk</b></a> knows the parts and the workshop.<div class="chaps"></div></li><li><a href="../book-map.html#book-patterson"><b>Patterson &amp; Hennessy</b></a> shows interrupts from the processor's side.<div class="chaps"></div></li><li><a href="../book-map.html#book-ott"><b>Ott</b></a> keeps the disturbances out.<div class="chaps"></div></li><li><a href="../book-map.html#book-kuphaldt"><b>Kuphaldt</b></a> explains the sensors simply.<div class="chaps"></div></li></ul><div class="sc-h">Where they differ</div><p>Hardware people distrust the software, and the other way round. The best devices come from people who can read both.</p><p class="small muted">"Ch. 3 → 5.1" means: the main topics of Chapter 3 of that source are taught in section 5.1 here.</p></div>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="37-embedded">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="36-radio.html">← 36. Radio: Circuits at Gigahertz</a><a class="next" href="../progress.html">See your progress →</a></nav>
+</article><footer class="tenfoot"><details><summary><b>The fifty sources behind this course</b></summary><ol><li><a href="../book-map.html#book-horowitz">The Art of Electronics</a> <span class="muted">Paul Horowitz, Winfield Hill</span></li><li><a href="../book-map.html#book-sedra">Microelectronic Circuits</a> <span class="muted">Adel S. Sedra, Kenneth C. Smith</span></li><li><a href="../book-map.html#book-razavi">Design of Analog CMOS Integrated Circuits</a> <span class="muted">Behzad Razavi</span></li><li><a href="../book-map.html#book-razavimicro">Fundamentals of Microelectronics</a> <span class="muted">Behzad Razavi</span></li><li><a href="../book-map.html#book-razavirf">RF Microelectronics</a> <span class="muted">Behzad Razavi</span></li><li><a href="../book-map.html#book-gray">Analysis and Design of Analog Integrated Circuits</a> <span class="muted">Paul R. Gray, Paul J. Hurst, Stephen H. Lewis, Robert G. Meyer</span></li><li><a href="../book-map.html#book-allen">CMOS Analog Circuit Design</a> <span class="muted">Phillip E. Allen, Douglas R. Holberg</span></li><li><a href="../book-map.html#book-carusone">Analog Integrated Circuit Design</a> <span class="muted">Tony Chan Carusone, David A. Johns, Kenneth W. Martin</span></li><li><a href="../book-map.html#book-baker">CMOS: Circuit Design, Layout, and Simulation</a> <span class="muted">R. Jacob Baker</span></li><li><a href="../book-map.html#book-weste">CMOS VLSI Design</a> <span class="muted">Neil H. E. Weste, David Money Harris</span></li><li><a href="../book-map.html#book-rabaey">Digital Integrated Circuits</a> <span class="muted">Jan M. Rabaey, Anantha Chandrakasan, Borivoje Nikolić</span></li><li><a href="../book-map.html#book-meadconway">Introduction to VLSI Systems</a> <span class="muted">Carver Mead, Lynn Conway</span></li><li><a href="../book-map.html#book-sutherland">Logical Effort: Designing Fast CMOS Circuits</a> <span class="muted">Ivan Sutherland, Bob Sproull, David Harris</span></li><li><a href="../book-map.html#book-harris">Digital Design and Computer Architecture, RISC-V Edition</a> <span class="muted">Sarah L. Harris, David Harris</span></li><li><a href="../book-map.html#book-patterson">Computer Organization and Design, RISC-V Edition</a> <span class="muted">David A. Patterson, John L. Hennessy</span></li><li><a href="../book-map.html#book-riscv">The RISC-V Instruction Set Manual</a> <span class="muted">RISC-V International</span></li><li><a href="../book-map.html#book-mano">Digital Design</a> <span class="muted">M. Morris Mano, Michael D. Ciletti</span></li><li><a href="../book-map.html#book-palnitkar">Verilog HDL: A Guide to Digital Design and Synthesis</a> <span class="muted">Samir Palnitkar</span></li><li><a href="../book-map.html#book-parhami">Computer Arithmetic: Algorithms and Hardware Designs</a> <span class="muted">Behrooz Parhami</span></li><li><a href="../book-map.html#book-agarwal">Foundations of Analog and Digital Electronic Circuits</a> <span class="muted">Anant Agarwal, Jeffrey H. Lang</span></li><li><a href="../book-map.html#book-nilsson">Electric Circuits</a> <span class="muted">James W. Nilsson, Susan A. Riedel</span></li><li><a href="../book-map.html#book-alexander">Fundamentals of Electric Circuits</a> <span class="muted">Charles K. Alexander, Matthew N. O. Sadiku</span></li><li><a href="../book-map.html#book-kuphaldt">Lessons in Electric Circuits</a> <span class="muted">Tony R. Kuphaldt</span></li><li><a href="../book-map.html#book-scherz">Practical Electronics for Inventors</a> <span class="muted">Paul Scherz, Simon Monk</span></li><li><a href="../book-map.html#book-streetman">Solid State Electronic Devices</a> <span class="muted">Ben G. Streetman, Sanjay Kumar Banerjee</span></li><li><a href="../book-map.html#book-sze">Physics of Semiconductor Devices</a> <span class="muted">Simon M. Sze, Kwok K. Ng</span></li><li><a href="../book-map.html#book-neamen">Semiconductor Physics and Devices</a> <span class="muted">Donald A. Neamen</span></li><li><a href="../book-map.html#book-hu">Modern Semiconductor Devices for Integrated Circuits</a> <span class="muted">Chenming Calvin Hu</span></li><li><a href="../book-map.html#book-tsividis">Operation and Modeling of the MOS Transistor</a> <span class="muted">Yannis Tsividis, Colin McAndrew</span></li><li><a href="../book-map.html#book-nagel">SPICE2: A Computer Program to Simulate Semiconductor Circuits</a> <span class="muted">Laurence W. Nagel</span></li><li><a href="../book-map.html#book-najm">Circuit Simulation</a> <span class="muted">Farid N. Najm</span></li><li><a href="../book-map.html#book-erickson">Fundamentals of Power Electronics</a> <span class="muted">Robert W. Erickson, Dragan Maksimović</span></li><li><a href="../book-map.html#book-pelgrom">Analog-to-Digital Conversion</a> <span class="muted">Marcel J. M. Pelgrom</span></li><li><a href="../book-map.html#book-schreier">Understanding Delta-Sigma Data Converters</a> <span class="muted">Shanthi Pavan, Richard Schreier, Gabor C. Temes</span></li><li><a href="../book-map.html#book-carter">Op Amps for Everyone</a> <span class="muted">Bruce Carter, Ron Mancini</span></li><li><a href="../book-map.html#book-gardner">Phaselock Techniques</a> <span class="muted">Floyd M. Gardner</span></li><li><a href="../book-map.html#book-lee">The Design of CMOS Radio-Frequency Integrated Circuits</a> <span class="muted">Thomas H. Lee</span></li><li><a href="../book-map.html#book-pozar">Microwave Engineering</a> <span class="muted">David M. Pozar</span></li><li><a href="../book-map.html#book-demicheli">Synthesis and Optimization of Digital Circuits</a> <span class="muted">Giovanni De Micheli</span></li><li><a href="../book-map.html#book-kahng">VLSI Physical Design: From Graph Partitioning to Timing Closure</a> <span class="muted">Andrew B. Kahng, Jens Lienig, Igor L. Markov, Jin Hu</span></li><li><a href="../book-map.html#book-bhasker">Static Timing Analysis for Nanometer Designs</a> <span class="muted">J. Bhasker, Rakesh Chadha</span></li><li><a href="../book-map.html#book-bushnell">Essentials of Electronic Testing</a> <span class="muted">Michael L. Bushnell, Vishwani D. Agrawal</span></li><li><a href="../book-map.html#book-spear">SystemVerilog for Verification</a> <span class="muted">Chris Spear, Greg Tumbush</span></li><li><a href="../book-map.html#book-hastings">The Art of Analog Layout</a> <span class="muted">Alan Hastings</span></li><li><a href="../book-map.html#book-plummer">Silicon VLSI Technology</a> <span class="muted">James D. Plummer, Michael D. Deal, Peter B. Griffin</span></li><li><a href="../book-map.html#book-openroad">OpenROAD documentation</a> <span class="muted">The OpenROAD Project</span></li><li><a href="../book-map.html#book-bogatin">Signal and Power Integrity – Simplified</a> <span class="muted">Eric Bogatin</span></li><li><a href="../book-map.html#book-johnson">High-Speed Digital Design: A Handbook of Black Magic</a> <span class="muted">Howard Johnson, Martin Graham</span></li><li><a href="../book-map.html#book-ott">Electromagnetic Compatibility Engineering</a> <span class="muted">Henry W. Ott</span></li><li><a href="../book-map.html#book-white">Making Embedded Systems</a> <span class="muted">Elecia White</span></li></ol></details></footer></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js?v=a1f06ff216" defer></script>
+<script src="../assets/widgets.js?v=a1f06ff216" defer></script>
+<script src="../assets/livesim.js?v=a1f06ff216" defer></script>
+<script src="../assets/schematic.js?v=a1f06ff216" defer></script>
+<script src="../assets/studios.js?v=a1f06ff216" defer></script>
+<script src="../assets/app.js?v=a1f06ff216" defer></script>
+<script src="../assets/glossary.js?v=a1f06ff216" defer></script>
+<script src="../assets/booklayer.js?v=a1f06ff216" defer></script>
+</body>
+</html>

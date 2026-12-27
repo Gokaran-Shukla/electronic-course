@@ -12,6 +12,7 @@ Values have four states: 0, 1, x (unknown) and z (not driven).
 """
 import heapq
 import re
+import struct
 
 TOKEN = re.compile(r"""
    (?P<ws>\s+|//[^\n]*|/\*.*?\*/|\(\*.*?\*\))
@@ -548,6 +549,15 @@ class Parser:
 
 
 # ---------------------------------------------------------------- the elaborated design
+def std_random(seed):
+    """$random as the Verilog standard defines it, so that every simulator gives the same numbers. -> (number, new seed)"""
+    seed = (69069 * (seed or 259341593) + 1) & 0xFFFFFFFF
+    c = struct.unpack("f", struct.pack("I", seed >> 9 | 0x3F800000))[0]
+    c = (2.0 ** 32 - 1) * (c * (1 + 0.00000011920928955078125) - 1.0) - 2.0 ** 31
+    r = (c + 2.0 ** 31) / (2.0 ** 32 - 1) * 2.0 ** 32 - 2.0 ** 31
+    return int(r if r >= 0 else r - 1) & 0xFFFFFFFF, seed
+
+
 class Signal:
     __slots__ = ("name", "w", "lsb", "down", "signed", "v", "x", "fan", "pos", "neg", "mem", "base", "log", "drivers", "kind", "wait", "depth")
 
@@ -606,7 +616,7 @@ class Finish(Exception):
 class Simulator:
     """Elaborates a design and runs it event by event."""
 
-    def __init__(self, source, top=None, params=None, trace=True, max_events=5_000_000, seed=1):
+    def __init__(self, source, top=None, params=None, trace=True, max_events=5_000_000, seed=0):
         self.modules = Parser(source).modules()
         if not self.modules:
             raise VerilogError("no module found")
@@ -1211,7 +1221,16 @@ class Simulator:
         if n in ("$time", "$stime", "$realtime"):
             return lambda: (self.time & mask, 0)
         if n in ("$random", "$urandom"):
-            return lambda: (self.random() & mask, 0)
+            if n == "$random" and args:                             # $random(seed): the seed is read and written back
+                g, t = self.comp(args[0], scope, 32, True, reads), self._target(args[0], scope, reads)
+
+                def rnd():
+                    r, new = std_random(g()[0])
+                    t()(new, 0)
+                    return r
+            else:
+                rnd = self.random
+            return fit(lambda: (rnd(), 0), 32, n == "$random")
         if n == "$clog2":
             v = self.const(args[0], scope)
             c = max(v - 1, 0).bit_length()
@@ -1238,9 +1257,8 @@ class Simulator:
         return fit(f, r.w, r.signed)
 
     def random(self):
-        self.rand = (self.rand * 1664525 + 1013904223) & 0xffffffff
-        a = self.rand
-        return (a ^ a >> 15) & 0xffffffff
+        r, self.rand = std_random(self.rand)
+        return r
 
     # ------------------------------------------------------------ writing to signals
     def lsize(self, lhs, scope):

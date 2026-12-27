@@ -163,7 +163,7 @@ Design a buck converter: 12 V → 3.3 V, up to 2 A, 500 kHz. Losses: switches 50
 
 **What to build.** (1) L, C from the exercise (more C for the load step). (2) A fast step-by-step simulation in Python. (3) Integral controller, then PID. (4) The dip and the settling.
 
-**Milestones.** Dip below 150 mV; without the derivative part it's slow or it rings.
+**Milestones.** Dip below 200 mV; without the derivative part it's slow or it rings.
 
 :::answer Full solution with line-by-line explanation
 ```python

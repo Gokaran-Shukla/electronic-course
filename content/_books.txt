@@ -1,26 +1,195 @@
 ! things sources
 = horowitz | Horowitz & Hill | The Art of Electronics | Paul Horowitz, Winfield Hill | 3rd, 2015 | designing circuits that work, with rules of thumb instead of long calculations. | https://artofelectronics.net/
+1 | Foundations | 1.1 1.4 3.2 4.2 6.1
+2 | Bipolar Transistors | 8.1 8.2 8.3 8.4
+3 | Field-Effect Transistors | 9.1 9.2 11.2
+4 | Operational Amplifiers | 13.1 13.2 13.5
+5 | Precision Circuits | 13.3 13.5
+6 | Filters | 6.4 13.4
+7 | Oscillators and Timers | 16.1
+8 | Low-Noise Techniques | 15.1 15.2 15.3
+9 | Voltage Regulation and Power Conversion | 17.1 17.2 17.3
+10 | Digital Logic | 20.4 21.1 21.2
+11 | Programmable Logic Devices | 20.4 24.3
+12 | Logic Interfacing | 35.2 35.3
+13 | Digital meets Analog | 18.1 18.3 18.4 16.3
+14 | Computers, Controllers, and Data Links | 25.1 37.2
+15 | Microcontrollers | 37.3
 = sedra | Sedra & Smith | Microelectronic Circuits | Adel S. Sedra, Kenneth C. Smith | 7th, 2014 | the standard textbook from the diode to CMOS memories. | https://openlibrary.org/search?q=Microelectronic+Circuits+Sedra
+1 | Signals and Amplifiers | 3.4 6.1
+2 | Operational Amplifiers | 13.1 13.2 13.5
+3 | Semiconductors | 7.1 7.2
+4 | Diodes | 7.3 7.4 7.5
+5 | MOS Field-Effect Transistors (MOSFETs) | 9.1 9.2
+6 | Bipolar Junction Transistors (BJTs) | 8.1 8.2
+7 | Transistor Amplifiers | 8.3 8.4 11.1 11.2
+8 | Building Blocks of Integrated-Circuit Amplifiers | 11.3 12.1
+9 | Differential and Multistage Amplifiers | 12.2 12.3
+10 | Frequency Response | 11.4
+11 | Feedback | 14.1 14.2 14.3
+13 | Operational-Amplifier Circuits | 12.4
+14 | CMOS Digital Logic Circuits | 19.1 19.2 19.3
+16 | Memory Circuits | 23.2 23.3
+17 | Filters and Tuned Amplifiers | 6.4 13.4
+18 | Signal Generators and Waveform-Shaping Circuits | 16.1
 = razavi | Razavi, Analog | Design of Analog CMOS Integrated Circuits | Behzad Razavi | 2nd, 2016 | analog chip design with intuition first. | https://openlibrary.org/search?q=Design+of+Analog+CMOS+Integrated+Circuits+Razavi
+1 | Introduction to Analog Design | 15.5
+2 | Basic MOS Device Physics | 9.1 9.2 9.3
+3 | Single-Stage Amplifiers | 11.1 11.2 11.3
+4 | Differential Amplifiers | 12.2
+5 | Current Mirrors and Biasing Techniques | 12.1 12.3
+6 | Frequency Response of Amplifiers | 11.4
+7 | Noise | 15.1 15.2 15.3
+8 | Feedback | 14.1
+9 | Operational Amplifiers | 12.3 12.4
+10 | Stability and Frequency Compensation | 14.2 14.3
+12 | Bandgap References | 12.5
+14 | Nonlinearity and Mismatch | 15.4 32.1
+15 | Oscillators | 16.1 16.2
+16 | Phase-Locked Loops | 16.3
+17 | Short-Channel Effects and Device Models | 9.4 9.5
+18 | CMOS Processing Technology | 26.1
+19 | Layout and Packaging | 32.1 32.3 34.3
 = razavimicro | Razavi, Microelectronics | Fundamentals of Microelectronics | Behzad Razavi | 2nd, 2013 | first steps with transistors, explained very patiently. | https://openlibrary.org/search?q=Fundamentals+of+Microelectronics+Razavi
+2 | Basic Physics of Semiconductors | 7.1 7.2
+3 | Diode Models and Circuits | 7.3 7.5
+4 | Physics of Bipolar Transistors | 8.1
+5 | Bipolar Amplifiers | 8.3 8.4
+6 | Physics of MOS Transistors | 9.1 9.2
+7 | CMOS Amplifiers | 11.1 11.2
+8 | Operational Amplifier as a Black Box | 13.1 13.2
+9 | Cascode Stages and Current Mirrors | 11.3 12.1
+10 | Differential Amplifiers | 12.2
+11 | Frequency Response | 11.4
+12 | Feedback | 14.1 14.2
 = razavirf | Razavi, RF | RF Microelectronics | Behzad Razavi | 2nd, 2011 | radio circuits on a chip. | https://openlibrary.org/search?q=RF+Microelectronics+Razavi
+2 | Basic Concepts in RF Design | 15.4 36.3
+3 | Communication Concepts | 36.2
+4 | Transceiver Architectures | 36.1
+5 | Low-Noise Amplifiers | 36.4
+6 | Mixers | 36.1
+7 | Passive Devices | 32.2
+8 | Oscillators | 16.1 16.2
+9 | Phase-Locked Loops | 16.3
+12 | Power Amplifiers | 36.4
 = gray | Gray, Hurst, Lewis & Meyer | Analysis and Design of Analog Integrated Circuits | Paul R. Gray, Paul J. Hurst, Stephen H. Lewis, Robert G. Meyer | 5th, 2009 | bipolar and MOS analog circuits side by side, with every derivation. | https://openlibrary.org/search?q=Analysis+and+Design+of+Analog+Integrated+Circuits+Gray
+1 | Models for Integrated-Circuit Active Devices | 8.4 9.3
+2 | Bipolar, MOS, and BiCMOS Integrated-Circuit Technology | 26.1
+3 | Single-Transistor and Multiple-Transistor Amplifiers | 11.2 11.3 12.2
+4 | Current Mirrors, Active Loads, and References | 12.1 12.3 12.5
+6 | Operational Amplifiers with Single-Ended Outputs | 12.4
+7 | Frequency Response of Integrated Circuits | 11.4
+8 | Feedback | 14.1
+9 | Frequency Response and Stability of Feedback Amplifiers | 14.2 14.3
+11 | Noise in Integrated Circuits | 15.1 15.2 15.3
 = allen | Allen & Holberg | CMOS Analog Circuit Design | Phillip E. Allen, Douglas R. Holberg | 3rd, 2011 | design recipes for op-amps and comparators, step by step. | https://openlibrary.org/search?q=CMOS+Analog+Circuit+Design+Allen
+2 | CMOS Technology | 26.1 32.2
+3 | CMOS Device Modeling | 9.2 9.3 9.4
+4 | Analog CMOS Subcircuits | 12.1 12.5
+5 | CMOS Amplifiers | 11.2 12.2 12.3
+6 | CMOS Operational Amplifiers | 12.4
+8 | Comparators | 13.5
 = carusone | Carusone, Johns & Martin | Analog Integrated Circuit Design | Tony Chan Carusone, David A. Johns, Kenneth W. Martin | 2nd, 2011 | switched-capacitor circuits and converters. | https://openlibrary.org/search?q=Analog+Integrated+Circuit+Design+Carusone
 = baker | Baker | CMOS: Circuit Design, Layout, and Simulation | R. Jacob Baker | 4th, 2019 | the way from the schematic to the layout, with many simulations. | https://openlibrary.org/search?q=CMOS+Baker
 = weste | Weste & Harris | CMOS VLSI Design | Neil H. E. Weste, David Money Harris | 4th, 2010 | the most complete book on digital chips. | https://openlibrary.org/search?q=CMOS+VLSI+Design+Weste
+1 | Introduction | 26.2 19.2
+2 | MOS Transistor Theory | 9.2 9.4
+3 | CMOS Processing Technology | 26.1 26.3
+4 | Delay | 19.3
+5 | Power | 19.4 31.1
+6 | Interconnect | 29.4 32.3
+7 | Robustness | 31.4 29.2
+8 | Circuit Simulation | 10.4
+9 | Combinational Circuit Design | 19.2 19.3
+10 | Sequential Circuit Design | 21.1 21.2 21.4
+11 | Datapath Subsystems | 22.1 22.2
+12 | Array Subsystems | 23.1 23.2 23.3
+13 | Special-Purpose Subsystems | 31.2 29.3 34.3
+14 | Design Methodology and Tools | 33.1 27.1
+15 | Testing, Debugging, and Verification | 30.1 30.2 30.3 34.4
 = rabaey | Rabaey, Chandrakasan & Nikolić | Digital Integrated Circuits | Jan M. Rabaey, Anantha Chandrakasan, Borivoje Nikolić | 2nd, 2003 | understanding delay, energy and wires. | https://openlibrary.org/search?q=Digital+Integrated+Circuits+Rabaey
+2 | The Manufacturing Process | 26.1 26.3
+3 | The Devices | 7.2 9.2 9.5
+4 | The Wire | 29.4 35.1
+5 | The CMOS Inverter | 19.1 19.3 19.4
+6 | Designing Combinational Logic Gates in CMOS | 19.2 19.3
+7 | Designing Sequential Logic Circuits | 21.1
+8 | Implementation Strategies for Digital ICs | 27.1 28.1
+9 | Coping with Interconnect | 31.2 32.3
+10 | Timing Issues in Digital Circuits | 21.2 29.3
+11 | Designing Arithmetic Building Blocks | 22.1 22.2
+12 | Designing Memory and Array Structures | 23.1 23.2 23.3 23.4
 = meadconway | Mead & Conway | Introduction to VLSI Systems | Carver Mead, Lynn Conway | 1980 | the book that made chip design teachable. | https://openlibrary.org/search?q=Introduction+to+VLSI+Systems+Mead
 = sutherland | Sutherland, Sproull & Harris | Logical Effort: Designing Fast CMOS Circuits | Ivan Sutherland, Bob Sproull, David Harris | 1999 | sizing gates on the back of an envelope. | https://openlibrary.org/search?q=Logical+Effort+Sutherland
 = harris | Harris & Harris | Digital Design and Computer Architecture, RISC-V Edition | Sarah L. Harris, David Harris | 2021 | from logic gates to a processor of your own. | https://openlibrary.org/search?q=Digital+Design+and+Computer+Architecture+RISC-V+Edition+Harris
+1 | From Zero to One | 20.1 19.2
+2 | Combinational Logic Design | 20.2 20.3 20.4 20.5
+3 | Sequential Logic Design | 21.1 21.2 21.3 21.4
+4 | Hardware Description Languages | 24.1 24.2 24.4
+5 | Digital Building Blocks | 22.1 23.1
+6 | Architecture | 25.1
+7 | Microarchitecture | 25.2 25.3
+8 | Memory Systems | 23.5 25.4
+9 | Embedded I/O Systems | 37.2 37.3
 = patterson | Patterson & Hennessy | Computer Organization and Design, RISC-V Edition | David A. Patterson, John L. Hennessy | 2nd, 2020 | how processors work, and how one measures them. | https://openlibrary.org/search?q=Computer+Organization+and+Design+RISC-V+Edition+Patterson
 = riscv | RISC-V specification | The RISC-V Instruction Set Manual | RISC-V International | ongoing | the exact definition of the instructions. | free https://riscv.org/specifications/
 = mano | Mano & Ciletti | Digital Design | M. Morris Mano, Michael D. Ciletti | 5th, 2012 | Boolean algebra, Karnaugh maps and state machines with many examples. | https://openlibrary.org/search?q=Digital+Design+Mano
+1 | Digital Systems and Binary Numbers | 20.1
+2 | Boolean Algebra and Logic Gates | 20.2
+3 | Gate-Level Minimization | 20.3
+4 | Combinational Logic | 20.4 22.1 22.2
+5 | Synchronous Sequential Logic | 21.1 21.3
+6 | Registers and Counters | 21.1 24.2
+7 | Memory and Programmable Logic | 23.1 23.5 20.4
+8 | Design at the Register Transfer Level | 24.3 21.3
 = palnitkar | Palnitkar | Verilog HDL: A Guide to Digital Design and Synthesis | Samir Palnitkar | 2nd, 2003 | the Verilog language from the ground up. | https://openlibrary.org/search?q=Verilog+HDL+Palnitkar
 = parhami | Parhami | Computer Arithmetic: Algorithms and Hardware Designs | Behrooz Parhami | 2nd, 2010 | every way to add, multiply and divide in hardware. | https://openlibrary.org/search?q=Computer+Arithmetic+Parhami
 = agarwal | Agarwal & Lang | Foundations of Analog and Digital Electronic Circuits | Anant Agarwal, Jeffrey H. Lang | 2005 | one line of thought from resistors to logic gates. | https://openlibrary.org/search?q=Foundations+of+Analog+and+Digital+Electronic+Circuits+Agarwal
+1 | The Circuit Abstraction | 1.1 1.2 1.3
+2 | Resistive Networks | 1.4 2.1
+3 | Network Theorems | 2.2 3.1 3.2
+4 | Analysis of Nonlinear Circuits | 7.3 3.3
+5 | The Digital Abstraction | 19.1 20.2
+6 | The MOSFET Switch | 9.1 19.2
+7 | The MOSFET Amplifier | 9.2 11.1
+8 | The Small-Signal Model | 9.3 3.4
+9 | Energy Storage Elements | 4.1 4.3
+10 | First-Order Transients in Linear Electrical Networks | 4.2
+11 | Energy and Power in Digital Circuits | 19.4
+12 | Transients in Second-Order Circuits | 4.4
+13 | Sinusoidal Steady State | 5.1 6.1
+14 | Sinusoidal Steady State: Resonance | 6.3
+15 | The Operational Amplifier Abstraction | 13.1 13.2
+16 | Diodes | 7.2 7.3
 = nilsson | Nilsson & Riedel | Electric Circuits | James W. Nilsson, Susan A. Riedel | 10th, 2014 | circuit analysis with hundreds of worked problems. | https://openlibrary.org/search?q=Electric+Circuits+Nilsson
+1 | Circuit Variables | 1.1 1.3
+2 | Circuit Elements | 1.2 2.1 3.4
+3 | Simple Resistive Circuits | 1.4
+4 | Techniques of Circuit Analysis | 2.2 2.3 3.1 3.2 3.3
+5 | The Operational Amplifier | 13.1 13.2
+6 | Inductance, Capacitance, and Mutual Inductance | 4.1 4.3 5.4
+7 | Response of First-Order RL and RC Circuits | 4.2
+8 | Natural and Step Responses of RLC Circuits | 4.4
+9 | Sinusoidal Steady-State Analysis | 5.1
+10 | Sinusoidal Steady-State Power Calculations | 5.2 5.3
+11 | Balanced Three-Phase Circuits | 5.4
+14 | Introduction to Frequency Selective Circuits | 6.1 6.3
+15 | Active Filter Circuits | 13.4 6.4
 = alexander | Alexander & Sadiku | Fundamentals of Electric Circuits | Charles K. Alexander, Matthew N. O. Sadiku | 5th, 2012 | circuit analysis in small, clear steps. | https://openlibrary.org/search?q=Fundamentals+of+Electric+Circuits+Alexander
+1 | Basic Concepts | 1.1 1.3
+2 | Basic Laws | 1.2 1.4 2.1
+3 | Methods of Analysis | 2.2 2.3
+4 | Circuit Theorems | 3.1 3.2 3.3
+5 | Operational Amplifiers | 13.1 13.2
+6 | Capacitors and Inductors | 4.1 4.3
+7 | First-Order Circuits | 4.2
+8 | Second-Order Circuits | 4.4
+9 | Sinusoids and Phasors | 5.1
+10 | Sinusoidal Steady-State Analysis | 5.1
+11 | AC Power Analysis | 5.2 5.3
+12 | Three-Phase Circuits | 5.4
+13 | Magnetically Coupled Circuits | 5.4
+14 | Frequency Response | 6.1 6.2 6.3
 = kuphaldt | Kuphaldt | Lessons in Electric Circuits | Tony R. Kuphaldt | online | a free start without higher mathematics. | free https://www.allaboutcircuits.com/textbook/
 = scherz | Scherz & Monk | Practical Electronics for Inventors | Paul Scherz, Simon Monk | 4th, 2016 | parts, tools and building. | https://openlibrary.org/search?q=Practical+Electronics+for+Inventors+Scherz
 = streetman | Streetman & Banerjee | Solid State Electronic Devices | Ben G. Streetman, Sanjay Kumar Banerjee | 7th, 2014 | the physics of devices at an undergraduate level. | https://openlibrary.org/search?q=Solid+State+Electronic+Devices+Streetman
@@ -31,6 +200,15 @@
 = nagel | Nagel, SPICE2 | SPICE2: A Computer Program to Simulate Semiconductor Circuits | Laurence W. Nagel | 1975 | the report behind the program that everyone uses. | https://openlibrary.org/search?q=SPICE2+Nagel
 = najm | Najm | Circuit Simulation | Farid N. Najm | 2010 | the mathematics inside a circuit simulator. | https://openlibrary.org/search?q=Circuit+Simulation+Najm
 = erickson | Erickson & Maksimović | Fundamentals of Power Electronics | Robert W. Erickson, Dragan Maksimović | 3rd, 2020 | switching converters, from the principle to the control loop. | https://openlibrary.org/search?q=Fundamentals+of+Power+Electronics+Erickson
+1 | Introduction | 17.1
+2 | Principles of Steady-State Converter Analysis | 17.2 17.3
+3 | Steady-State Equivalent Circuit Modeling, Losses, and Efficiency | 17.4
+4 | Switch Realization | 17.4
+5 | The Discontinuous Conduction Mode | 17.2
+6 | Converter Circuits | 17.3
+7 | AC Equivalent Circuit Modeling | 17.5
+8 | Converter Transfer Functions | 17.5 6.2
+9 | Controller Design | 17.5 14.3
 = pelgrom | Pelgrom | Analog-to-Digital Conversion | Marcel J. M. Pelgrom | 3rd, 2017 | converters and the matching of parts. | https://openlibrary.org/search?q=Analog-to-Digital+Conversion+Pelgrom
 = schreier | Pavan, Schreier & Temes | Understanding Delta-Sigma Data Converters | Shanthi Pavan, Richard Schreier, Gabor C. Temes | 2nd, 2017 | getting many bits out of a very coarse converter. | https://openlibrary.org/search?q=Understanding+Delta-Sigma+Data+Converters+Pavan
 = carter | Carter & Mancini | Op Amps for Everyone | Bruce Carter, Ron Mancini | 5th, 2017 | op-amp circuits for practical use. | https://openlibrary.org/search?q=Op+Amps+for+Everyone+Carter
@@ -39,6 +217,14 @@
 = pozar | Pozar | Microwave Engineering | David M. Pozar | 4th, 2011 | transmission lines, S-parameters, matching. | https://openlibrary.org/search?q=Microwave+Engineering+Pozar
 = demicheli | De Micheli | Synthesis and Optimization of Digital Circuits | Giovanni De Micheli | 1994 | the algorithms that turn descriptions into gates. | https://openlibrary.org/search?q=Synthesis+and+Optimization+of+Digital+Circuits+Micheli
 = kahng | Kahng, Lienig, Markov & Hu | VLSI Physical Design: From Graph Partitioning to Timing Closure | Andrew B. Kahng, Jens Lienig, Igor L. Markov, Jin Hu | 2nd, 2022 | the algorithms behind placement and routing. | https://openlibrary.org/search?q=VLSI+Physical+Design+Kahng
+1 | Introduction | 27.1 26.3
+2 | Netlist and System Partitioning | 28.1
+3 | Chip Planning | 28.1 31.2
+4 | Global and Detailed Placement | 28.2
+5 | Global Routing | 28.3 28.4
+6 | Detailed Routing | 28.3
+7 | Specialized Routing | 29.3 28.4
+8 | Timing Closure | 29.1 29.4
 = bhasker | Bhasker & Chadha | Static Timing Analysis for Nanometer Designs | J. Bhasker, Rakesh Chadha | 2009 | timing analysis as it's done in companies. | https://openlibrary.org/search?q=Static+Timing+Analysis+for+Nanometer+Designs+Bhasker
 = bushnell | Bushnell & Agrawal | Essentials of Electronic Testing | Michael L. Bushnell, Vishwani D. Agrawal | 2000 | finding faulty chips. | https://openlibrary.org/search?q=Essentials+of+Electronic+Testing+Bushnell
 = spear | Spear & Tumbush | SystemVerilog for Verification | Chris Spear, Greg Tumbush | 3rd, 2012 | test benches that find mistakes nobody thought of. | https://openlibrary.org/search?q=SystemVerilog+for+Verification+Spear
