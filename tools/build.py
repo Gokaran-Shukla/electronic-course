@@ -38,6 +38,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import booklayer  # noqa: E402
+import atlas  # noqa: E402
 
 import markdown
 from pygments import highlight
@@ -466,6 +467,7 @@ def page(title: str, body: str, nav: str, depth: str = "", extra_head: str = "",
   <nav class="top-links">
     <a href="{depth}book-map.html">Book Map</a>
     <a href="{depth}glossary.html">Glossary</a>
+    <a href="{depth}components.html">Components</a>
     <a href="{depth}suite.html">Design Suite</a>
     <a href="{depth}vlsi.html">VLSI House</a>
     <a href="{depth}computer.html">Devices</a>
@@ -550,6 +552,7 @@ plot(np.log10(f), db(r["out"]), title="gain in dB over log10(f)")'''
 STUDIOS = {
     "suite": ("Design Suite", """<h1>The open design suite</h1>
 <p class="lede">Nine programs that cover the way from an idea to the factory files, for circuits, boards and chips. They run in your browser, on a phone too, without an account. All source code is open (MIT license): use it, change it, build on it.</p>
+<p>Looking for a certain part? The <a href="components.html"><b>Component Atlas</b></a> explains 75 of them: function, design, manufacture, choice, failure.</p>
 <h2>The way of a design</h2>
 <table><tr><th>Step</th><th>Program</th><th>What comes out</th></tr>
 <tr><td>1. Design the parts</td><td><a href="component.html"><b>Component Lab</b></a></td><td>Sizes and values of 24 components, from a coil to a DRAM cell, with SPICE models</td></tr>
@@ -795,6 +798,7 @@ def build() -> None:
   <a href="layout.html"><b>📐 Layout Studio</b><span>Draw chip masks: DRC, extraction, LVS, and a memory compiler.</span></a>
   <a href="board.html"><b>🟩 Board Studio</b><span>Place and route circuit boards; download the Gerber files.</span></a>
   <a href="fab.html"><b>🧪 Fab Lab</b><span>Make a transistor step by step and watch the wafer from the side.</span></a>
+  <a href="components.html"><b>🔎 Component Atlas</b><span>75 parts from the inside: how they work, are designed, are made, and fail.</span></a>
   <a href="component.html"><b>🧲 Component Lab</b><span>Design 24 kinds of components, from a coil to a DRAM cell.</span></a>
   <a href="field.html"><b>〰️ Field Lab</b><span>The impedance of tracks, pairs and cables.</span></a>
 </section>
@@ -808,6 +812,8 @@ def build() -> None:
 
     lab = LAB_BODY.replace("CODEBLOCK", Renderer("lab").code_block(LAB_PY, "python", ""))
     (OUT / "lab.html").write_text(page("Python Lab", lab, nav, "", page_id="lab"))
+    ab, an = atlas.page((CONTENT / "_components.txt").read_text(), {m["num"]: (m["id"], m["title"]) for m in manifest}, {})
+    (OUT / "components.html").write_text(page("Component Atlas", f'<div class="studio-page atlas">{ab}</div>', nav, "", extra_head=f'<script src="assets/atlas.js?v={ASSET_VER}" defer></script>', page_id="studio"))
     for key, (title, body) in STUDIOS.items():
         (OUT / f"{key}.html").write_text(page(title, f'<div class="studio-page">{body}</div>', nav, "", extra_head="".join(f'<script src="assets/{f}.js?v={ASSET_VER}" defer></script>' for f in ("eda-layout", "eda-board", "eda-fab", "eda-parts", "eda-ui")) if key in ("layout", "board", "fab", "field", "component") else "", page_id="studio"))
     arena = """

@@ -1,0 +1,767 @@
+# Resistors and heat
+
+== Film resistor | R | lab=film | mod=1
+draw: 5,30,90,12,ceramic,ceramic body; 14,24,72,6,resist,resistive film; 5,22,12,22,metal,; 83,22,12,22,metal,terminal; 14,19,72,5,glass,glass cover
+how: A thin film of nickel-chromium, or a printed paste of ruthenium oxide in glass, lies on a small ceramic plate. The longer and narrower the film, the higher the resistance.
+rule: R = Rs · length / width, where Rs is the resistance of one square of film
+design: 470 Ω from a paste of 100 Ω per square: 4.7 squares. On a film 1.4 mm long that means 0.3 mm of width. The laser trims it, so print it wider: 0.35 mm.
+check: 100*1.4/0.3 = 467
+made: Print silver terminals on a ceramic plate > print or sputter the film > fire at 850 °C > a laser cuts into the film while the value is measured > cover with glass and print the value > break the plate into chips > wrap nickel and tin around the ends > test and put on tape
+choose: Thin film (0.1 %, 25 ppm/K) for measuring; thick film (1 %, 100 ppm/K) for all else. Check the power at your temperature and the highest voltage: an 0603 bears about 75 V, whatever its value.
+fails: Pulses burn a hole at the tip of the laser cut. Bending the board cracks the body. Sulphur from the air eats the silver.
+
+== Wire-wound resistor | R | lab=wirewound | mod=1
+draw: 10,16,80,18,ceramic,ceramic rod; 16,12,4,26,copper,; 28,12,4,26,copper,; 40,12,4,26,copper,wire; 52,12,4,26,copper,; 64,12,4,26,copper,; 76,12,4,26,copper,; 2,20,8,10,metal,; 90,20,8,10,metal,cap
+how: Resistance wire (constantan or nichrome) wound on ceramic. The metal hardly changes with temperature, and the body takes large pulses.
+rule: R = ρ · length / area; ρ = 1.1 µΩ·m for nichrome
+design: 10 Ω from wire of 0.5 mm: the area is 0.196 mm², so 1.78 m of wire, about 67 turns on an 8 mm rod.
+check: 10*0.196e-6/1.1e-6 = 1.78
+made: Press caps on a ceramic rod > weld the wire to one cap > wind with a fixed pitch > weld the other end > cover with cement or glass enamel > measure
+choose: For braking, start-up current and power above 3 W. Wound back and forth (bifilar) it has little inductance.
+fails: It's a coil: in a fast switch the voltage overshoots. The surface may reach 300 °C, so keep plastic and the board away.
+
+== Current shunt | R | mod=1,18
+draw: 5,22,24,14,copper,copper; 29,22,42,14,resist,manganin; 71,22,24,14,copper,copper; 30,14,3,8,metal,; 67,14,3,8,metal,sense
+how: A resistor of a milliohm or less: the small voltage across it tells the current. Four connections keep the solder joints out of the measurement.
+rule: V = I · R; heat = I² · R
+design: 50 A should give 50 mV: 1 mΩ. The heat is 2.5 W: choose a 5 W part.
+check: 50**2*0.001 = 2.5
+made: Weld a strip of manganin between two copper strips with an electron beam > punch out the shapes > trim by grinding or sawing notches > tin the ends
+choose: Manganin changes by less than 50 ppm/K; copper by 3900. Look for "Kelvin" or four-terminal types.
+fails: Sensing at the wrong place on the pad measures the solder too: an error of several percent.
+
+== Potentiometer | R | mod=1
+draw: 10,30,80,6,ceramic,carrier; 14,26,72,4,resist,carbon or cermet track; 46,10,8,16,metal,wiper; 10,24,6,8,metal,; 84,24,6,8,metal,end
+how: A sliding contact divides a resistive track into two parts.
+rule: V = Vin · R2 / (R1 + R2); a load RL pulls the middle down
+design: 10 kΩ track, wiper in the middle, load 100 kΩ: 5 kΩ parallel 100 kΩ is 4.76 kΩ, so 0.488 instead of 0.5 of the input: 2.4 % too low.
+check: 4.762/(5+4.762) = 0.488
+made: Print a carbon or cermet track in a ring > fire > rivet the terminals > mount the wiper with its spring > grease the shaft > check for noise while turning
+choose: Linear for settings, logarithmic for volume. For settings by software use a digital potentiometer or a DAC.
+fails: The track wears out and crackles. Use it as a divider, never as the only path of a large current.
+
+== Thermistor (NTC) | R sensor | lab=ntc | mod=18
+draw: 25,14,50,22,ceramic,metal-oxide ceramic; 19,14,6,22,metal,; 75,14,6,22,metal,silver; 2,24,17,3,copper,; 81,24,17,3,copper,wire
+how: Oxides of manganese, nickel and cobalt conduct by electrons that hop. Heat helps them hop, so the resistance falls by about 4 % per degree.
+rule: R(T) = R25 · exp(B · (1/T − 1/298 K))
+design: 10 kΩ with B = 3950 K at 60 °C: 2.49 kΩ. With 10 kΩ to 3.3 V the divider gives 0.66 V.
+check: 10000*2.71828**(3950*(1/333.15-1/298.15)) = 2486
+made: Mix and grind the oxides > press into discs or cast thin sheets > sinter at 1200 °C > burn silver contacts on > sort by value > solder wires, cover with epoxy or glass
+choose: The most sensitive cheap thermometer from −40 to 125 °C. Large ones limit the inrush current of power supplies.
+fails: The measuring current heats it. Moisture creeps under epoxy: use glass outdoors.
+
+== Varistor (MOV) | R protection | mod=37
+draw: 20,8,60,34,ceramic,zinc-oxide grains; 14,8,6,34,metal,; 80,8,6,34,metal,silver
+how: Grains of zinc oxide with a thin barrier between each pair. Every barrier breaks through at about 3 V; the stack adds them. Below that voltage it insulates, above it conducts thousands of amperes.
+rule: V = 3 V · number of grain boundaries in series; I ∝ V^α with α of 30 to 50
+design: For 230 V mains (peak 325 V plus tolerance) take a 430 V type. With grains of 20 µm and 3 V each: 143 grains, 2.9 mm thick.
+check: 430/3*0.02 = 2.87
+made: Mix zinc oxide with a little bismuth, cobalt and manganese > press discs > sinter at 1200 °C, bismuth gathers between the grains > silver > solder wires > epoxy
+choose: Voltage above the highest normal peak, diameter after the energy of the surge.
+fails: Every surge ages it: it begins to leak, gets warm, and may burn. That's why good protectors have a thermal fuse beside it.
+
+== Fuse | protection | mod=17,37
+draw: 14,12,72,26,glass,glass or ceramic tube; 4,10,12,30,metal,; 84,10,12,30,metal,cap; 16,24,68,2,copper,thin wire
+how: A thin wire that melts before anything else does. The time matters as much as the current.
+rule: Melting energy: I² · t is about constant for short pulses
+design: Capacitor inrush 40 A for 2 ms, triangular, gives about 40² · 0.002 / 3 = 1.07 A²s. The fuse needs at least three times that for thousands of starts: 3.2 A²s.
+check: 1600*0.002/3 = 1.07
+made: Draw the wire, with a drop of tin on slow types > stretch it in the tube > fill with sand for high breaking capacity > press on the caps and solder > test the resistance of each
+choose: Rated current 1.5 times the normal one; voltage at least that of the circuit; breaking capacity above the possible short-circuit current.
+fails: A fuse for 32 V keeps burning as an arc at 230 V. "Slow" and "fast" aren't interchangeable.
+
+== Resettable fuse (PPTC) | protection | mod=17
+draw: 12,18,76,14,polymer,plastic with carbon; 12,13,76,5,metal,nickel foil; 12,32,76,5,metal,nickel foil
+how: Plastic filled with carbon conducts. When it gets hot the crystals melt, the plastic swells and pulls the carbon chains apart: the resistance rises a thousand times.
+rule: It trips when I² · R reaches the heat that it can give away
+design: 0.5 A hold current, cold resistance 0.4 Ω: 0.1 W and 0.2 V are lost in normal use.
+check: 0.5**2*0.4 = 0.1
+made: Knead polyethylene with carbon black > roll to a sheet between nickel foils > cross-link with an electron beam, so it doesn't flow > punch > solder the terminals
+choose: For USB ports and batteries. It limits; it doesn't disconnect.
+fails: Slow (seconds near the limit), and its cold resistance is doubled after the first trip.
+
+== Heat sink | cooling | lab=heatsink | mod=17
+draw: 10,34,80,8,metal,base; 14,6,5,28,metal,; 27,6,5,28,metal,fin; 40,6,5,28,metal,; 53,6,5,28,metal,; 66,6,5,28,metal,; 79,6,5,28,metal,; 36,42,28,4,polymer,pad; 38,46,24,4,semi,chip
+how: Heat flows like current: from hot to cold, through resistances in K/W.
+rule: Tjunction = Tair + P · (Rjc + Rcs + Rsa)
+design: 8 W, air 40 °C, junction limit 125 °C, 1.5 + 0.8 K/W inside: at most 8.3 K/W for the heat sink.
+check: 85/8-2.3 = 8.33
+made: Press aluminium through a die at 480 °C > stretch and saw > drill > anodise black (it radiates better) > for high power solder in heat pipes
+choose: Still air needs fins at least 6 mm apart; with a fan they may be close.
+fails: A dry or tilted pad leaves an air gap: the chip runs 30 °C hotter than calculated.
+
+# Capacitors
+
+== Ceramic capacitor (MLCC) | C | lab=mlcc | mod=4,37
+draw: 12,8,76,34,ceramic,; 12,13,68,2,metal,; 20,18,68,2,metal,plates; 12,23,68,2,metal,; 20,28,68,2,metal,; 12,33,68,2,metal,; 4,8,10,34,copper,; 86,8,10,34,copper,terminal
+how: Hundreds of layers of ceramic and nickel, each thinner than a hair, all connected side by side.
+rule: C = n · ε0 · εr · A / d
+design: 200 layers, 1.4 × 0.9 mm, 2 µm thick, εr = 2500: 2.8 µF. At 5 V some 20 % are lost, because the field turns the domains of the ceramic.
+check: 200*2500*8.854e-12*1.26e-6/2e-6*1e6 = 2.79
+made: Mill barium titanate to grains of 0.2 µm > cast sheets of a micrometre > print nickel plates > stack hundreds > press and cut > burn out the binder > sinter at 1200 °C without oxygen > dip the ends in copper, plate nickel and tin
+choose: C0G for filters and timing (stable), X7R for supplies, Y5V never. Read the curve of capacitance against voltage.
+fails: Bending the board cracks it, and the crack becomes a short circuit. It also sings: the ceramic is piezoelectric.
+
+== Aluminium electrolytic capacitor | C | lab=elco | mod=4,17
+draw: 8,10,84,6,metal,etched foil (+); 8,16,84,2,oxide,oxide; 8,18,84,14,polymer,paper with electrolyte; 8,32,84,6,metal,foil (−)
+how: The insulator is a grown oxide, 1.4 nm per volt. Etching gives the foil a surface thirty times larger. The liquid is the real second plate.
+rule: C = ε0 · 9 · A / d; life doubles for every 10 °C less
+design: 4000 h at 105 °C, used at 55 °C: 5 steps of 10 °C, 32 times longer: 128 000 h, about 15 years.
+check: 4000*2**5/8766 = 14.6
+made: Etch aluminium foil electrochemically > grow the oxide in a bath at 1.3 times the voltage > wind with paper > soak with electrolyte in vacuum > close the can with rubber > heal the oxide under voltage
+choose: By ripple current and life, not by capacitance alone. Polymer types have a tenth of the series resistance.
+fails: It dries out: capacitance falls, series resistance rises. Reversed it gets hot and opens at the vent. After years in a drawer, raise the voltage slowly.
+
+== Tantalum capacitor | C | mod=4,37
+draw: 16,10,60,30,resist,sponge of tantalum; 16,10,60,3,oxide,oxide 1.7 nm per volt; 76,8,8,34,metal,silver; 2,22,14,5,metal,wire (+)
+how: A sponge of sintered tantalum powder has an enormous surface. Its oxide is the insulator, manganese dioxide or a polymer the other plate.
+rule: C = ε0 · 26 · A / d
+design: 100 µF with 17 nm of oxide needs 74 cm² of surface, inside a grain of 3 mm.
+check: 100e-6*17e-9/(8.854e-12*26)*1e4 = 73.8
+made: Press tantalum powder around a wire > sinter at 1500 °C in vacuum > grow the oxide > dip in manganese nitrate and heat, ten times > graphite, silver > glue to the frame > mould
+choose: Small, long-lived, no drying. Use it at half its voltage.
+fails: A short with manganese dioxide burns with a flame, because the oxide feeds the fire. Polymer types don't.
+
+== Film capacitor | C | mod=4,17
+draw: 14,10,68,3,metal,; 14,13,74,5,polymer,polypropylene; 20,18,68,3,metal,metal layer; 14,21,74,5,polymer,; 14,26,68,3,metal,; 14,29,74,5,polymer,; 20,34,68,3,metal,; 4,8,10,32,copper,; 88,8,8,32,copper,sprayed end
+how: Plastic film with a metal layer of 20 nm. A breakdown evaporates the metal around the hole: it heals itself.
+rule: C = ε0 · εr · A / d; loss: tan δ of 0.0002 (polypropylene) to 0.005 (polyester)
+design: 1 µF from polypropylene (εr 2.2) of 6 µm: 0.31 m² of film, for example 3 cm wide and 10 m long.
+check: 1e-6*6e-6/(8.854e-12*2.2) = 0.308
+made: Stretch the film to 3 to 10 µm > evaporate aluminium or zinc in vacuum, leaving one edge free > wind two films shifted to each other > press flat > spray metal on the ends > heal under voltage > cast in resin
+choose: Polypropylene for pulses and audio. At the mains only X types (between the wires) and Y types (to earth).
+fails: Moisture eats the thin metal: capacitance shrinks over the years. This is the usual death of small mains power supplies.
+
+== Supercapacitor | C energy | mod=17,37
+draw: 6,10,14,32,metal,foil; 20,10,24,32,poly,active carbon; 44,10,12,32,polymer,separator, electrolyte; 56,10,24,32,poly,active carbon; 80,10,14,32,metal,foil
+how: Ions of the liquid settle on carbon with 2000 m² of surface per gram. The distance is one molecule, so the capacitance is thousands of farads.
+rule: E = ½ · C · V²; two layers in series give half the capacitance of one
+design: 100 F from 2.7 V down to 1.35 V gives ½ · 100 · (7.29 − 1.82) = 273 J: 1 W for four and a half minutes.
+check: 0.5*100*(2.7**2-1.35**2) = 273
+made: Mix active carbon with binder > coat aluminium foil > dry in vacuum > wind with a separator > fill with electrolyte in dry air > weld the can
+choose: For seconds to minutes: memory backup, braking energy, starting engines.
+fails: Above 2.7 V the liquid decomposes. In series each cell needs balancing. It loses charge within weeks.
+
+== Trimmer and varactor | C radio | mod=36
+draw: 10,28,80,12,semi,n-silicon; 34,24,32,5,poly,p+; 26,29,48,6,oxide,depletion layer; 34,18,32,6,metal,; 10,40,80,5,metal,
+how: A trimmer turns two plates against each other. A varactor is a diode in reverse: more voltage makes the depletion layer wider, and the capacitance smaller.
+rule: C = C0 / (1 + V/0.7)^m; m = 0.5 for a plain junction
+design: C0 = 20 pF at 4 V: 20 / √6.71 = 7.7 pF. An oscillator tuned by it changes its frequency by up to 1.6.
+check: 20/(1+4/0.7)**0.5 = 7.72
+made: Grow a thin n layer on n+ silicon > implant a steep doping profile, which gives a larger range > p+ > metal > package with little stray capacitance
+choose: Ratio of largest to smallest capacitance, and the quality factor at your frequency.
+fails: The signal itself changes the capacitance and makes harmonics: use two diodes back to back.
+
+== Capacitor on a chip (MIM, MOM) | C chip | mod=32
+draw: 8,34,84,6,metal,metal; 20,29,50,3,nitride,nitride 40 nm; 20,22,50,7,metal,top plate; 74,14,10,20,tungsten,via; 14,10,76,5,metal,
+how: Either two flat plates with a thin layer between them (MIM), or combs of narrow wires side by side on many layers (MOM), which costs no extra mask.
+rule: C = ε · A / d: 1 to 2 fF per µm²; mismatch in % ≈ 1 / √(area in µm²)
+design: 1 pF at 1.5 fF/µm²: 667 µm², a square of 26 µm. Two of them agree within about 0.04 %.
+check: (1000/1.5)**0.5 = 25.8
+made: Deposit nitride on the metal > deposit the top plate > one extra mask and etch > continue with the next insulator and vias
+choose: MIM for precision, MOM for density in modern processes. See the finger capacitor in the Layout Studio.
+fails: The bottom plate sees the substrate: some 5 to 10 % of stray capacitance. Connect it to the node that matters less.
+
+# Coils, transformers and other magnetic parts
+
+== Air-core coil | L radio | lab=aircoil | mod=4,36
+draw: 14,20,6,12,copper,; 26,20,6,12,copper,; 38,20,6,12,copper,wire; 50,20,6,12,copper,; 62,20,6,12,copper,; 74,20,6,12,copper,
+how: Current makes a magnetic field; the field stores energy and resists changes. Without a core nothing saturates.
+rule: L = µ0 · N² · A / (length + 0.45 · diameter)
+design: 12 turns, 10 mm diameter, 14 mm long: 0.77 µH.
+check: 4e-7*3.14159*144*3.14159*25e-6/(0.014+0.0045)*1e6 = 0.768
+made: Wind the wire on a mandrel > heat it, so that its varnish glues the turns > cut and tin the ends > bend the turns apart to tune it
+choose: For radio, above some 10 MHz. The best quality factor has a length about equal to the diameter.
+fails: Two coils near each other couple. Turn them by 90°.
+
+== Power inductor | L power | lab=choke | mod=17
+draw: 8,6,84,8,ferrite,ferrite; 8,36,84,8,ferrite,; 8,14,10,22,ferrite,; 82,14,10,22,ferrite,; 40,14,20,10,ferrite,; 40,28,20,8,ferrite,; 40,24,20,4,air,gap; 20,16,18,18,copper,winding; 62,16,18,18,copper,winding
+how: The core leads the field, the gap stores the energy. Too much current saturates the core and the inductance collapses.
+rule: N = L · Ipeak / (Bmax · A); gap = µ0 · N² · A / L
+design: 22 µH, 4 A, 52 mm², 0.3 T: 6 turns and about 0.1 mm of gap.
+check: 22e-6*4/(0.3*52e-6) = 5.64
+made: Press ferrite powder (manganese, zinc, iron oxides) > sinter at 1300 °C > grind the gap > wind copper wire or press a flat coil > glue and clamp > or press iron powder around the coil (composite types)
+choose: Saturation current above the peak current, heating current above the RMS current. Ferrite saturates suddenly, iron powder gently.
+fails: Hot ferrite saturates 25 % earlier. Loose turns whistle.
+
+== Transformer | L power | lab=trafo | mod=5,17
+draw: 8,4,84,8,metal,steel sheets; 8,38,84,8,metal,; 8,12,10,26,metal,; 82,12,10,26,metal,; 42,12,16,26,metal,; 20,14,9,22,copper,1; 30,14,10,22,resist,2; 60,14,9,22,copper,1; 70,14,10,22,resist,2
+how: Two coils share one field. Each turn has the same voltage, so the numbers of turns set the voltages.
+rule: V per turn = 4.44 · f · B · A; V2 / V1 = N2 / N1
+design: 30 W at 50 Hz: core 6.3 cm², 1.2 T: 0.168 V per turn; 230 V needs 1370 turns.
+check: 230/(4.44*50*1.2*6.3e-4) = 1370
+made: Punch thin silicon steel, insulated on both sides > wind primary, insulation, secondary > stack the sheets into the coil > soak in varnish in vacuum > bake > high-voltage test of every piece
+choose: At 100 kHz a ferrite core of a twentieth of the size does the same: that's a switching supply.
+fails: Shorted turns get hot at once. DC in the winding saturates the core. A safe transformer has 6 mm of creepage or three layers of insulation between the sides.
+
+== Common-mode choke and ferrite bead | L filter | mod=37
+draw: 20,8,60,34,ferrite,ferrite ring; 34,18,32,14,air,; 26,10,6,30,copper,; 68,10,6,30,copper,
+how: Two windings carry the current there and back: their fields cancel. Only interference, which runs in both wires in the same direction, sees the inductance. A bead turns high frequencies into heat.
+rule: For the useful current L = 0; for common-mode current L = AL · N²
+design: 2 × 12 turns on a core with AL = 5 µH: 720 µH, or 680 Ω at 150 kHz, where the emission rules begin.
+check: 2*3.14159*150e3*720e-6 = 679
+made: Sinter a ring of high-permeability ferrite > coat it > wind both sides apart from each other (safety distance) > glue to the base. Beads: print silver spirals between ferrite sheets, sinter together
+choose: The curve of impedance against frequency. A bead loses half its effect at a third of its rated current.
+fails: A bead and a ceramic capacitor can ring together. Add a resistor.
+
+== Spiral inductor on a chip | L chip radio | lab=spiral | mod=36
+draw: 4,38,92,8,semi,silicon; 4,16,92,22,oxide,; 10,10,8,6,copper,; 22,10,8,6,copper,; 34,10,8,6,copper,top metal; 60,10,8,6,copper,; 72,10,8,6,copper,; 84,10,8,6,copper,; 30,24,60,3,metal,way out
+how: A flat spiral in the thickest metal. Eddy currents in the silicon below eat part of the energy.
+rule: L ≈ 2.34 · µ0 · N² · davg / (1 + 2.75 · ρ), where ρ is the filling
+design: 4 turns, 200 µm, 10 µm wide: 4 nH; with 1.1 pF it resonates at 2.4 GHz.
+check: 1/((2*3.14159*2.4e9)**2*3.98e-9)*1e12 = 1.105
+made: Like all other wires, but in copper or aluminium of 3 µm at the very top; a slotted shield below keeps the field out of the silicon
+choose: For oscillators and matching above 1 GHz. It takes the area of 10 000 logic gates.
+fails: Everything within 100 µm couples to it. Nothing belongs below it.
+
+== Relay | switch | mod=9,17
+draw: 8,30,30,14,copper,coil; 16,22,14,8,metal,core; 8,16,70,4,metal,armature; 78,12,6,4,tungsten,contact; 78,22,14,4,metal,
+how: A coil pulls a lever, and the lever moves a contact. The two circuits touch only through a magnetic field.
+rule: Force ∝ (N · I / gap)²: once closed, a third of the current is enough
+design: 12 V, 400 Ω coil: 30 mA. A transistor with gain 100 needs 0.3 mA of base current; give it 1 mA. Put a diode across the coil.
+check: 12/400*1000 = 30
+made: Wind the coil on a plastic bobbin > insert the iron core > punch springs, rivet the silver contacts > assemble and adjust the gap > plastic cover, sealed or vented > test 100 %
+choose: By the kind of load: motors and lamps need contacts rated for ten times their current.
+fails: The arc welds or burns the contacts: 100 000 switchings with load against ten million without. Very small currents need gold contacts.
+
+== Loudspeaker and microphone | sound | mod=13,15
+draw: 30,30,40,14,magnet,magnet; 44,14,12,30,metal,pole; 38,14,3,18,copper,coil; 59,14,3,18,copper,; 8,8,84,3,polymer,cone
+how: A coil in a magnetic field is pushed by its current and moves a cone. The other way round, sound moves a coil, or the plate of a capacitor, and makes a voltage.
+rule: F = B · l · I
+design: B · l = 6 T·m and 1 A (8 W in 8 Ω): 6 N. On a moving mass of 15 g that's 400 m/s², forty times gravity.
+check: 6/0.015 = 400
+made: Wind the coil on foil > press the cone from paper pulp > glue coil, cone and centring ring > press magnet and poles together > align with a gauge > magnetise last. MEMS microphones: etch a membrane of 1 µm into silicon
+choose: Speakers by resonance frequency and sensitivity (dB at 1 W); microphones by noise (dBA) and by analog or digital (I²S, PDM) output.
+fails: Too much power melts the glue of the coil. A clipped amplifier kills the tweeter first.
+
+== Motor | motion | mod=17,50
+draw: 10,6,80,8,metal,iron ring; 14,14,72,5,magnet,magnets N S N S; 14,21,72,14,metal,teeth; 20,23,8,12,copper,; 38,23,8,12,copper,windings; 56,23,8,12,copper,; 74,23,8,12,copper,
+how: Current in a field gives a force; many wires around a shaft give a torque. The turning motor makes a voltage of its own that opposes the supply.
+rule: Torque = k · I; own voltage = k · ω; the same k
+design: k = 0.02 N·m/A at 12 V without load: 600 rad/s, 5730 turns per minute. Blocked, with 0.5 Ω: 24 A and 0.48 N·m.
+check: 12/0.02*60/6.28318 = 5730
+made: Punch steel sheets of 0.35 mm > stack and insulate > wind the teeth > soak in resin > glue magnets on the rotor > balance > mount bearings
+choose: Brushed: cheap, two wires. Brushless: quiet, long life, needs a three-phase driver. Stepper: positions without a sensor.
+fails: The start-up current is many times the normal one. Switching off gives back energy: the supply must take it.
+
+# Quartz, filters, antennas and lines
+
+== Quartz crystal | timing | lab=quartz | mod=16
+draw: 14,22,72,6,quartz,quartz; 28,19,44,3,metal,electrode; 28,28,44,3,metal,; 6,36,88,6,ceramic,ceramic case; 10,28,6,8,metal,; 84,28,6,8,metal,
+how: Voltage bends quartz, bending quartz makes voltage. A slice of it rings like a bell, with a quality factor of 100 000.
+rule: Thickness = 1661 / f (AT cut, in metres and hertz)
+design: 16 MHz: 104 µm. With 10 pF of load and 5 pF of stray capacitance put 10 pF on each side.
+check: 1661/16e6*1e6 = 103.8
+made: Grow quartz in an autoclave for weeks > saw at 35.25° to the axis > lap and etch to thickness > evaporate gold electrodes > glue into a ceramic case > add or remove gold until the frequency fits > close in vacuum
+choose: 32.768 kHz tuning forks for clocks, AT cuts for 4 to 50 MHz, a finished oscillator (TCXO) if the software needs ±2 ppm.
+fails: Too little gain: it doesn't start in the cold. Wrong load capacitors: the clock runs 50 ppm off. A fall breaks it.
+
+== MEMS resonator | timing chip | mod=16
+draw: 6,34,88,10,semi,silicon; 30,18,40,8,semi,ring of silicon; 47,26,6,8,semi,; 20,18,6,8,metal,; 74,18,6,8,metal,electrode; 6,8,88,5,oxide,cap
+how: A ring of silicon of 0.1 mm vibrates in vacuum, moved by electric fields. A phase-locked loop turns it into any frequency and corrects the temperature.
+rule: f = 1/(2π) · √(k / m)
+design: k = 10 000 N/m and 2.8 µg: 300 kHz. A stiffer and lighter ring reaches many megahertz.
+check: (1e4/2.8e-9)**0.5/6.28318/1000 = 301
+made: Etch the ring into silicon on oxide with deep plasma > remove the oxide below > close it with silicon and heat it for a clean vacuum > stack on a CMOS chip
+choose: Shock-proof and programmable; quartz still has less phase noise for radio.
+fails: Helium creeps through the cap and stops it. This has happened to phones near MRI scanners.
+
+== SAW and BAW filter | radio | mod=36,49
+draw: 6,28,88,14,quartz,lithium niobate; 18,23,3,5,metal,; 24,23,3,5,metal,comb in; 30,23,3,5,metal,; 62,23,3,5,metal,; 68,23,3,5,metal,comb out; 74,23,3,5,metal,
+how: A comb of electrodes turns the signal into sound on the surface of a crystal. Sound is 100 000 times slower than light, so a sharp filter fits on a square millimetre.
+rule: f = speed of sound / (2 · pitch of the fingers)
+design: 3800 m/s at 900 MHz: wavelength 4.2 µm, so fingers of 1.06 µm width.
+check: 3800/900e6/4*1e6 = 1.056
+made: Polish lithium tantalate or niobate > sputter aluminium > expose and lift off the combs > trim each filter with an ion beam > cap with an air cavity. BAW: aluminium nitride between two electrodes, over an etched hole
+choose: SAW up to 2 GHz, BAW above. A phone holds fifty to a hundred of them.
+fails: It drifts by 40 ppm/K without a compensating layer. Too much power tears the fingers.
+
+== Antenna | radio | lab=antenna | mod=36
+draw: 6,30,88,10,polymer,board; 6,40,88,3,copper,ground; 26,27,48,3,copper,patch; 48,30,3,10,copper,feed
+how: A conductor in resonance whose fields don't close on themselves: part of the energy leaves.
+rule: Half a wavelength: 0.475 · c / f for a thin dipole; range: received power falls with the square of the distance
+design: 2.44 GHz: 58 mm for the dipole, 29 mm for a patch on FR-4.
+check: 0.475*2.998e8/2.44e9*1000 = 58.4
+made: Etch it with the other copper, or stamp it from sheet, or plate it on plastic with a laser (phones)
+choose: A tested module antenna, if you have no measuring instrument. Keep the free area that the data sheet asks for.
+fails: A hand, a battery or a metal case detunes it. Then most of the power comes back.
+
+== Cable, coax and twisted pair | line | field=coax | mod=37
+draw: 6,8,88,34,polymer,insulation; 6,8,88,4,copper,shield; 6,38,88,4,copper,; 6,21,88,8,copper,conductor
+how: Two conductors guide the field between them. For fast signals a cable is a resistor, 50 or 100 Ω, until the echo comes back.
+rule: Z = 60 Ω / √εr · ln(D / d)
+design: d = 0.9 mm, D = 2.95 mm, εr = 2.1: 49 Ω.
+check: 60/2.1**0.5*1.1872 = 49.15
+made: Draw the copper wire > press polyethylene around it, foamed for low loss > braid the shield > press on the jacket > measure the impedance along the whole length
+choose: Loss in dB per metre at your frequency; 75 Ω for television, 50 Ω for transmitters, 100 Ω pairs for networks.
+fails: A sharp bend changes the impedance. Water under the jacket ruins it slowly.
+
+== Circuit board | carrier | lab=track | field=microstrip | mod=37
+draw: 6,10,30,3,copper,track; 60,10,34,3,copper,; 6,13,88,10,polymer,glass and resin; 6,23,88,2,copper,ground; 6,25,88,10,polymer,; 6,35,88,3,copper,; 46,10,3,28,copper,; 53,10,3,28,copper,via
+how: Copper patterns on glass fibre with epoxy, connected by plated holes. It holds the parts, carries the current and leads the heat.
+rule: 35 µm copper has 0.5 mΩ per square; 1 A per mm of width warms by about 2 °C
+design: A track of 50 × 1 mm: 50 squares, 25 mΩ; at 2 A it loses 50 mV.
+check: 1.72e-8*0.05/(1e-3*35e-6)*1000 = 24.6
+made: Print resist on copper-clad sheets, expose, develop, etch > press the inner layers together under heat > drill > plate the holes with copper > etch the outer layers > green solder mask > tin, or nickel with gold > print the names > test every connection
+choose: Two layers for simple, four for everything with a fast clock: a complete ground plane is worth its price. Design it in the Board Studio.
+fails: Cracked vias after many temperature cycles; tracks too close to the edge; no tooling holes; wrong footprint (the most frequent mistake of all).
+
+== Connector, switch and button | contact | mod=37
+draw: 10,24,34,6,metal,spring; 44,21,46,5,metal,blade; 40,18,6,4,copper,gold; 6,34,88,8,polymer,plastic
+how: Two metals pressed together touch only at a few tiny peaks. The force and the clean surface decide the resistance.
+rule: Contact resistance ∝ ρ / √force
+design: A gold contact of 10 mΩ carries 3 A: 30 mV, 90 mW. Twenty pins make 1.8 W in one plug.
+check: 20*9*0.01 = 1.8
+made: Punch phosphor bronze > bend > plate nickel, then gold at the contact and tin at the solder end > press into moulded plastic > test
+choose: Tin with tin for power and few matings, gold with gold for signals. Never mix them.
+fails: A button bounces for some milliseconds: filter it in software. Vibration grinds tin to insulating powder.
+
+# Diodes and light
+
+== Diode (pn junction) | D | lab=diode | fab=pn diode | mod=7
+draw: 6,30,88,8,semi,n+ silicon; 6,16,88,14,semi2,n layer; 34,14,32,6,poly,p+; 6,11,28,4,oxide,; 66,11,28,4,oxide,oxide; 32,7,36,5,metal,; 6,38,88,4,metal,
+how: Where p- and n-silicon meet, the carriers cancel and leave a field. Forward voltage lowers this wall, reverse voltage raises it.
+rule: I = Is · (exp(V / 25.9 mV) − 1); 60 mV more give ten times the current
+design: Doping 10¹⁵ per cm³ blocks about 340 V with a layer of 21 µm.
+check: 60*(1e15/1e16)**-0.75 = 337
+made: Grow a pure layer on doped silicon > oxidise > open a window > implant and drive in the other dopant > passivate the edge > metal on both sides > saw, solder, mould
+choose: Reverse voltage twice what appears; recovery time for switching (50 Hz types are useless at 100 kHz).
+fails: Too hot, or a voltage spike. When it turns off it conducts backwards for a moment: the switch on the other side pays.
+
+== Schottky diode | D power | mod=7,17
+draw: 6,32,88,8,semi,n+ silicon; 6,18,88,14,semi2,n layer; 24,13,52,5,metal,barrier metal; 18,18,8,5,poly,; 74,18,8,5,poly,guard ring p; 6,40,88,4,metal,
+how: Metal on lightly doped silicon. Only electrons move: no stored charge, so it switches at once, with 0.3 to 0.5 V.
+rule: I = A · R* · T² · exp(−barrier / kT)
+design: 3 A at 0.45 V instead of 0.9 V: 1.35 W less heat. On a 5 V supply that's 9 %.
+check: 3*0.45 = 1.35
+made: Grow the n layer > implant the guard ring > open the window > sputter titanium, platinum or molybdenum > heat to form a silicide > thick aluminium > back metal
+choose: Up to 100 V in silicon, 650 to 1700 V in silicon carbide.
+fails: The leakage doubles every 10 °C: hot diodes with poor cooling run away.
+
+== Zener and TVS diode | D protection | mod=7,37
+draw: 6,28,88,14,semi,n+ silicon, heavily doped; 30,22,40,7,poly,p+; 6,18,24,4,oxide,; 70,18,24,4,oxide,; 28,14,44,8,metal,
+how: Heavy doping makes the junction so thin that it breaks through at a chosen voltage: by tunnelling below 5 V, by avalanche above 6 V. A TVS diode is a large one for short surges.
+rule: Series resistor R = (Vin − Vz) / I
+design: 5.1 V from 12 V with 10 mA: 690 Ω. Use it as a reference, not as a supply.
+check: (12-5.1)/0.01 = 690
+made: Choose silicon of exactly the right doping > diffuse a deep p+ region > adjust the depth > sort by voltage after the test
+choose: 5.6 V types hardly depend on temperature. TVS: working voltage above the supply, clamping voltage below the limit of the chip.
+fails: A TVS far from the connector is useless: 1 cm of track is 8 nH, and at 30 A/ns that's 240 V.
+
+== Light-emitting diode | D light | lab=led | mod=7
+draw: 6,34,88,10,quartz,sapphire; 6,26,88,8,semi2,n-GaN; 6,24,60,2,resist,quantum wells; 6,18,60,6,poly,p-GaN; 6,15,60,3,oxide,transparent contact; 74,20,12,6,metal,; 14,10,12,5,metal,
+how: Electrons fall into holes, and the energy leaves as a photon. The band gap gives the colour. White: a blue chip under yellow phosphor.
+rule: Wavelength in nm = 1240 / band gap in eV; series resistor = (V − Vf) / I
+design: 5 V, blue, 3.0 V, 20 mA: 100 Ω.
+check: 2/0.02 = 100
+made: Grow gallium nitride on sapphire from gas (MOCVD), with wells of 3 nm > activate the magnesium by heat > etch down to the n layer > contacts > lift off or thin the sapphire > cut with a laser > phosphor in silicone
+choose: By luminous flux and thermal path. Drive it with a constant current, never with a constant voltage.
+fails: Heat: 10 °C more halve the life of the phosphor. Reverse voltage above 5 V kills it.
+
+== Laser diode | D light | mod=7
+draw: 6,34,88,10,semi,n substrate; 6,28,88,6,semi2,; 40,25,20,3,resist,wells; 6,22,88,6,poly,; 42,16,16,6,poly,ridge; 40,12,20,4,metal,; 2,12,4,32,glass,mirror; 94,12,4,32,glass,
+how: An LED between two mirrors. Above a threshold current each photon makes copies of itself: the light becomes narrow and strong.
+rule: P = slope · (I − Ithreshold)
+design: Threshold 30 mA, 0.9 W/A, 80 mA: 45 mW.
+check: 0.9*50 = 45
+made: Grow the layers > etch a ridge of 2 µm > contacts > cleave the crystal: its broken faces are perfect mirrors > coat them > mount upside down on a heat spreader. VCSEL: mirrors of 30 layers above and below, light leaves upwards
+choose: Edge emitters for fibre and power, VCSELs for faces, mice and short fibre links.
+fails: A nanosecond of too much current burns the mirror. The threshold rises with heat, so a photodiode must control it. Eye safety is the law, not advice.
+
+== Photodiode | D light sensor | lab=photodiode | mod=13,52
+draw: 6,36,88,6,semi,n+; 6,16,88,20,semi2,pure silicon (i); 24,14,52,4,poly,p+; 24,11,52,3,nitride,anti-reflection; 18,8,8,6,metal,; 6,42,88,3,metal,
+how: A photon frees an electron in the depletion layer, and the field pulls it out: one electron per photon at best.
+rule: Sensitivity = efficiency · wavelength / 1240 (A/W, nm)
+design: 850 nm, 80 %: 0.55 A/W. 1 µW gives 0.55 µA; with 100 kΩ, 55 mV.
+check: 0.8*850/1239.84 = 0.548
+made: Start with very pure silicon > oxidise > implant p+ thinly > anti-reflection coating > contact ring > thin the back
+choose: Area against speed. For single photons an avalanche photodiode or a silicon photomultiplier.
+fails: It sees the lamps too: filter the light, or modulate the signal.
+
+== Solar cell | D energy | lab=solar | mod=7,17
+draw: 6,14,88,3,nitride,nitride; 6,17,88,3,semi2,n emitter; 6,20,88,18,semi,silicon 150 µm; 6,38,88,2,oxide,; 6,40,88,4,metal,back contact; 20,9,3,8,metal,; 48,9,3,8,metal,finger; 76,9,3,8,metal,
+how: Light makes pairs of carriers, the junction separates them: a current source in parallel with a diode.
+rule: P = fill factor · Voc · Isc
+design: 330 cm² at 40 mA/cm²: 13.2 A; 0.73 V; fill factor 0.83: 8 W, 24 %.
+check: 0.83*0.728*13.2 = 7.98
+made: Pull a crystal > saw wafers with diamond wire > etch pyramids against reflection > diffuse phosphorus > passivate with oxide and nitride > print silver fingers > fire > sort > solder 60 to 144 cells between glass and foil
+choose: By watts per area and by the temperature coefficient (−0.3 % per °C). A tracker (MPPT) finds the best point.
+fails: One shaded cell blocks the whole string and gets hot: bypass diodes save it.
+
+== Optocoupler | isolation | mod=17
+draw: 6,6,88,38,polymer,black plastic; 18,14,16,6,resist,LED; 18,20,16,4,metal,; 40,12,20,14,glass,clear silicone; 66,14,16,6,semi,transistor; 66,20,16,4,metal,
+how: An LED shines on a transistor in the same case. Light crosses, current doesn't: 5000 V between the sides.
+rule: Current transfer ratio CTR = output current / LED current
+design: CTR 50 % (worst case, aged), 5 mA in: 2.5 mA out; with 10 kΩ to 5 V only 0.5 mA are needed: safe by a factor of five.
+check: 5*0.5/0.5 = 5
+made: Glue both chips on separate frames > bond > cover with clear silicone > mould in white, then black plastic > high-voltage test
+choose: Digital isolators (capacitors or coils on a chip) are a hundred times faster and don't age.
+fails: The LED fades by half over ten years at full current.
+
+== Display (LCD, OLED, microLED) | light | mod=49,51
+draw: 6,38,88,5,glass,glass; 6,33,88,5,semi2,transistors; 10,27,22,6,poly,R; 39,27,22,6,semi2,G; 68,27,22,6,metal,B; 6,23,88,4,oxide,cathode; 6,17,88,6,nitride,encapsulation; 6,10,88,6,glass,cover
+how: LCD: liquid crystals turn the light of a lamp behind them. OLED: each pixel is an LED of organic molecules. In both, one to seven thin-film transistors per colour hold the value until the next picture.
+rule: Pixels per second = width · height · 3 · frames
+design: 1080 × 2400 × 3 colours × 120 Hz: 933 million values per second.
+check: 1080*2400*3*120/1e6 = 933
+made: Coat glass or plastic with silicon > turn it into crystals with a laser > make the transistors with 7 to 12 masks > evaporate the organic layers in vacuum through a metal mask > seal against water > laminate polariser and touch layer
+choose: OLED for black and contrast, LCD for bright and cheap, e-paper for zero power.
+fails: OLED: blue fades first, still pictures burn in. LCD: slow in the cold.
+
+# Transistors and power switches
+
+== Bipolar transistor | Q | lab=bjt | fab=Bipolar transistor | mod=8
+draw: 6,36,88,8,semi,n+ buried layer; 6,20,88,16,semi2,n collector; 26,18,44,8,poly,p base; 34,16,16,5,semi,n+ emitter; 38,10,8,6,metal,E; 58,10,8,8,metal,B; 80,10,8,10,metal,C
+how: A small current into the base lets a hundred times larger one flow from collector to emitter, because nearly all electrons cross the thin base before they meet a hole.
+rule: Ic = Is · exp(Vbe / 25.9 mV); gm = Ic / 25.9 mV; β = Ic / Ib
+design: 1 mA gives gm = 39 mS. A load of 5 kΩ amplifies 193 times.
+check: 1e-3/0.02585*5000 = 193
+made: Implant the buried layer > grow the collector > isolate with trenches > implant the base > open the emitter window > dope the emitter from polysilicon > silicide, contacts, metal
+choose: For low noise at low source resistance, exact ratios, references. As a switch the MOSFET has won.
+fails: The hotter, the more current: transistors side by side need emitter resistors. Beyond the safe area it breaks through locally.
+
+== MOSFET | M chip | lab=mosfet | fab=NMOS transistor | mod=9
+draw: 6,22,88,22,semi2,p silicon; 16,22,22,7,semi,n+ source; 62,22,22,7,semi,n+ drain; 38,19,24,3,oxide,oxide 2 nm; 38,9,24,10,poly,gate; 32,12,6,10,nitride,; 62,12,6,10,nitride,; 22,10,8,12,tungsten,; 70,10,8,12,tungsten,; 6,22,10,12,oxide,; 84,22,10,12,oxide,
+how: The gate voltage pulls a layer of electrons under the oxide: a channel appears where there was none. No current flows into the gate.
+rule: I = ½ · k · W/L · (Vg − Vth)²; k = mobility · oxide capacitance
+design: k = 250 µA/V², W/L = 7.7, 0.75 V above threshold: 541 µA in the simple model; velocity saturation leaves about 60 %.
+check: 0.5*250*7.7*0.5625 = 541
+made: Trenches of oxide between the islands > wells > gate oxide > gate > thin extensions > spacers > deep source and drain > flash anneal > silicide > contacts. The Fab Lab shows all 35 steps
+choose: On a chip: L for speed or matching, W for current. As a part: see the power MOSFET.
+fails: Static electricity punches the oxide at some 10 V. Hot electrons, bias at high temperature and slow oxide wear change it over years.
+
+== FinFET and gate-all-around transistor | M chip | mod=9,35
+draw: 6,36,88,8,semi,silicon; 6,30,88,6,oxide,oxide; 28,12,7,24,semi2,fin; 46,12,7,24,semi2,fin; 64,12,7,24,semi2,fin; 20,8,60,4,metal,gate around three sides; 21,12,6,18,metal,; 36,12,9,18,metal,; 54,12,9,18,metal,; 72,12,8,18,metal,
+how: Below 20 nm a flat gate loses control. So the channel stands up as a fin with the gate on three sides, or lies as a stack of sheets with the gate all around.
+rule: Effective width of a fin = 2 · height + thickness
+design: Fins 50 nm high, 6 nm thick, pitch 27 nm: 106 nm of width per 27 nm of chip: almost four times.
+check: 106/27 = 3.93
+made: Etch fins with patterns made by spacers > fill with oxide and etch back > dummy gate > grow source and drain from crystal > replace the dummy by high-k oxide and metal. Sheets: grow silicon and silicon-germanium in turn, then etch the germanium layers away
+choose: Widths come in whole fins or sheets only. Analog designers use long stacks of short transistors.
+fails: The heat can hardly leave the thin fin. Exposure needs extreme ultraviolet light of 13.5 nm.
+
+== Power MOSFET | M power | lab=power | mod=9,17
+draw: 6,38,88,6,semi,n+; 6,18,88,20,semi2,n drift layer; 14,16,22,9,poly,p body; 64,16,22,9,poly,p body; 20,15,8,4,semi,; 72,15,8,4,semi,n+ source; 40,8,20,12,resist,gate in a trench; 6,44,88,4,metal,drain
+how: Thousands of small transistors side by side; the current flows down through the chip. The drift layer below bears the voltage.
+rule: Loss = I² · Rds + ½ · V · I · (tr + tf) · f + charge of the gate · Vg · f
+design: 10 A, 10 mΩ: 1 W. Gate charge 50 nC at 10 V and 200 kHz: 0.1 W for the driver.
+check: 50e-9*10*200e3 = 0.1
+made: Grow the drift layer > etch trenches > thick oxide at the bottom > gate oxide > polysilicon > implant body and source > thick aluminium > grind the wafer to 50 µm > solderable back
+choose: Resistance at 125 °C (1.6 times that at 25 °C), gate voltage that your driver really delivers, gate charge.
+fails: Its body diode is slow. A long gate track makes it ring. Never exceed ±20 V at the gate.
+
+== IGBT | Q power | lab=power | mod=17,50
+draw: 6,40,88,5,poly,p+ collector; 6,36,88,4,semi,n; 6,18,88,18,semi2,n drift layer; 14,16,22,9,poly,p; 64,16,22,9,poly,p; 20,15,8,4,semi,; 72,15,8,4,semi,; 40,8,20,12,resist,gate
+how: A MOSFET whose bottom is p-doped: holes flood the thick drift layer and make it conduct. It blocks thousands of volts, but the charge must leave before it's off.
+rule: Loss = Vce,sat · I + (Eon + Eoff) · f
+design: 100 A at 1.7 V: 170 W; 20 mJ per cycle at 8 kHz: 160 W more.
+check: 20e-3*8000 = 160
+made: Like a trench MOSFET on a thin wafer of pure silicon (120 µm for 1200 V) > implant the thin p layer from the back > laser anneal > solder to a ceramic with copper > bond > gel
+choose: From 600 V and 20 A, below 20 kHz: trains, welding, large drives.
+fails: Tail current when it turns off. A short circuit must end within 10 µs.
+
+== Silicon carbide MOSFET | M power | lab=power | mod=17,50
+draw: 6,38,88,7,semi,n+ SiC; 6,22,88,16,semi2,n SiC, 5 to 10 µm; 14,20,26,9,poly,p; 60,20,26,9,poly,p; 20,19,10,4,semi,; 70,19,10,4,semi,; 32,16,36,3,oxide,; 34,8,32,8,resist,gate
+how: Silicon carbide bears ten times the field, so the drift layer is ten times thinner and a hundred times more doped.
+rule: Resistance · area ∝ V² / (ε · µ · E³)
+design: 650 V: 0.045 Ω·cm² in simple silicon, 0.0001 in SiC: the chip is hundreds of times smaller at the limit.
+check: 4*650**2/(9.7*8.854e-12*0.09*(2.8e8)**3)*1e4*1e4 = 0.996
+made: Grow crystals from vapour at 2300 °C, millimetres per day > saw with diamond > grow the drift layer > implant at 500 °C > anneal at 1700 °C under a carbon cap > oxide in nitrogen monoxide
+choose: Electric cars at 800 V, solar inverters, chargers: 650 to 3300 V.
+fails: The threshold drifts with negative gate voltage. Short circuits must end within 3 µs. Price.
+
+== Gallium nitride transistor (HEMT) | M power radio | lab=power | mod=17,36
+draw: 6,38,88,7,semi,silicon; 6,28,88,10,oxide,buffer; 6,20,88,8,semi2,GaN; 6,16,88,4,resist,AlGaN; 14,10,12,7,metal,S; 44,9,14,3,poly,p-GaN; 44,5,14,4,metal,G; 78,10,12,7,metal,D
+how: At the border of two crystals electrons gather by themselves, without doping: a thin sheet with a mobility of 2000 cm²/Vs. There is no body diode, so no recovery charge.
+rule: Switching loss ∝ charge · voltage · frequency
+design: 150 mΩ GaN has 3 nC, silicon 30 nC for the same resistance: at 500 kHz and 6 V drive 9 mW instead of 90.
+check: 3e-9*6*500e3*1000 = 9
+made: Grow buffer, GaN and AlGaN on silicon wafers by MOCVD > p-doped GaN under the gate, so that it's off at 0 V > etch > contacts > field plates > thick copper
+choose: Small chargers, 48 V converters, radio up to 40 GHz.
+fails: The gate bears only 7 V. It doesn't survive avalanche. Trapped charge raises the resistance after high voltage.
+
+== Junction FET | J | lab=jfet | mod=9,15
+draw: 6,32,88,12,semi,p+ gate; 6,18,88,14,semi2,n channel; 40,16,20,7,poly,p+ gate; 14,14,12,6,semi,; 74,14,12,6,semi,n+; 14,8,12,6,metal,S; 44,10,12,6,metal,G; 74,8,12,6,metal,D
+how: A reverse-biased junction squeezes the channel with its depletion layer. It conducts without any gate voltage.
+rule: I = Idss · (1 − Vg / Voff)²
+design: Idss = 8 mA, Voff = −2 V, −0.5 V at the gate: 4.5 mA.
+check: 8*(1-0.25)**2 = 4.5
+made: Grow the channel layer > diffuse the top gate > contacts > sort: the values scatter by a factor of three
+choose: Microphone and sensor amplifiers: 1 nV/√Hz, picoamperes at the input.
+fails: The gate must never become positive: then it's a diode.
+
+== Thyristor and triac | power | mod=17
+draw: 6,38,88,7,poly,p anode; 6,24,88,14,semi2,n; 6,16,88,8,poly,p; 16,14,40,5,semi,n+ cathode; 16,9,40,5,metal,; 66,10,12,6,metal,gate
+how: Four layers: two transistors that feed each other. A short pulse turns it on, and it stays on until the current stops. A triac works in both directions.
+rule: Power of a dimmer: P = Pfull · (1 − α/π + sin(2α)/(2π))
+design: Fired at 90°: half of the power.
+check: 1-0.5+0 = 0.5
+made: Diffuse p from both sides into an n wafer > diffuse the cathode > etch the edge and cover with glass > metal > solder; the largest are whole wafers of 150 mm for 8 kV and 5 kA
+choose: Triacs for heaters and lamps, thyristor discs for high-voltage DC lines.
+fails: A fast voltage rise turns it on by itself: add an RC snubber. It can't be switched off by the gate.
+
+== Vacuum tube | history radio | mod=11
+draw: 6,6,88,38,glass,glass, vacuum inside; 22,22,56,4,resist,cathode 800 °C; 24,16,3,3,metal,; 36,16,3,3,metal,; 48,16,3,3,metal,grid; 60,16,3,3,metal,; 72,16,3,3,metal,; 22,9,56,4,metal,anode
+how: A hot cathode boils off electrons, and a wire grid with a small voltage controls how many reach the anode.
+rule: I = K · (Vg + Va / µ)^1.5
+design: µ = 100, Va = 250 V, Vg = −2 V: (0.5)^1.5 · K; with K = 3 mA/V^1.5: 1.06 mA.
+check: 3*0.5**1.5 = 1.06
+made: Punch the anode > wind the grids > coat the cathode with barium oxide > assemble by hand > melt into glass > pump and heat > burn a getter that eats the last gas
+choose: Guitar amplifiers; magnetrons in microwave ovens; klystrons and travelling-wave tubes for radar and satellites.
+fails: The cathode is used up after some thousand hours. The voltages are deadly, even minutes after switching off.
+
+# Integrated circuits and memories
+
+== Operational amplifier | IC analog | mod=12,13
+draw: 6,34,88,10,semi,silicon; 10,28,16,6,poly,input pair; 30,28,16,6,semi2,mirror; 50,24,18,10,oxide,capacitor; 72,28,18,6,poly,output; 6,18,84,4,metal,
+how: A differential pair, a second stage, an output stage, and a small capacitor that keeps it stable. Feedback makes the exact gain from two resistors.
+rule: Bandwidth = gain-bandwidth product / gain; slew rate = tail current / capacitor
+design: 10 MHz product, gain 20: 500 kHz. A 5 V swing at 100 kHz needs 1.6 V/µs.
+check: 3.14159*5*0.1 = 1.57
+made: A CMOS or bipolar process with good resistors and capacitors > after the test a laser or a memory trims the offset
+choose: Offset for DC, noise for sensors, slew rate for speed, rail-to-rail for 3 V supplies. Start with one good general type.
+fails: A capacitor at the output makes it oscillate. Inputs beyond the supply lock it up.
+
+== Voltage regulator (LDO) | IC power | mod=17
+draw: 6,34,88,10,semi,silicon; 10,26,44,8,poly,wide pass transistor; 58,26,14,8,semi2,amplifier; 76,26,14,8,resist,reference; 6,18,84,4,metal,
+how: An amplifier compares the output with a reference and drives a transistor in series: the rest of the voltage turns into heat.
+rule: Efficiency = Vout / Vin; heat = (Vin − Vout) · I
+design: 5 V to 3.3 V at 0.4 A: 0.68 W, in a SOT-223 with 60 K/W 41 °C warmer.
+check: 1.7*0.4*60 = 40.8
+made: Standard CMOS or bipolar; the pass transistor takes most of the area, and the reference is trimmed with fuses
+choose: Small voltage difference, quiet output, small current. Otherwise a switching converter.
+fails: Without the right output capacitor it oscillates. Read the data sheet: some need series resistance, some none.
+
+== Data converter (ADC, DAC) | IC mixed | mod=18
+draw: 6,34,88,10,semi,silicon; 8,14,9,18,oxide,C; 19,18,9,14,oxide,C/2; 30,22,9,10,oxide,C/4; 41,24,9,8,oxide,C/8; 56,26,14,8,poly,comparator; 74,26,16,8,semi2,logic
+how: A successive-approximation converter weighs the input against capacitors of 1, ½, ¼ ... like a balance. Sigma-delta converters measure fast and coarse and average.
+rule: Best SNR = 6.02 · N + 1.76 dB; noise of a sampled capacitor = √(kT / C)
+design: 12 bits: 74 dB. At 1 V a step is 244 µV; 1 pF samples 64 µV of noise: fine.
+check: (1.38e-23*300/1e-12)**0.5*1e6 = 64.3
+made: CMOS with matched metal capacitors; all unit capacitors have equal neighbours; calibration in memory
+choose: SAR up to some MS/s, sigma-delta for 16 to 24 bits, pipeline for radio. Compare the effective bits (ENOB), not the bits in the title.
+fails: A noisy reference or a shaky clock is worse than any converter.
+
+== Logic gate and standard cell | IC digital | mod=19,33
+draw: 6,34,88,10,semi,silicon; 10,28,34,6,semi2,NMOS; 54,28,34,6,poly,PMOS; 22,16,5,18,resist,; 66,16,5,18,resist,gate; 6,10,84,4,metal,out
+how: NMOS transistors pull the output to 0, PMOS transistors pull it to 1; never both.
+rule: Delay ≈ 0.69 · R · C; energy per switching = C · V²
+design: 5 kΩ and 5 fF: 17 ps. A million gates with 5 fF at 1 V and 1 GHz, 10 % active: 0.5 W.
+check: 1e6*5e-15*1e9*0.1 = 0.5
+made: 60 to 100 masks in a modern factory, three months; a thousand steps without a single failure in billions of transistors
+choose: Let the synthesis choose. Look into the cells in the VLSI House.
+fails: Setup and hold violations; supply droops; heat.
+
+== SRAM | memory chip | mod=23
+draw: 6,34,88,10,semi,silicon; 10,28,20,6,semi2,; 38,28,24,6,poly,; 70,28,20,6,semi2,; 18,14,4,20,resist,; 44,14,4,20,resist,cross-coupled; 54,14,4,20,resist,; 78,14,4,20,resist,; 6,8,84,3,metal,word line
+how: Two inverters hold each other: a bit stays as long as there is power. Two more transistors open the door to the bit lines.
+rule: Read: pull-down stronger than access; write: access stronger than pull-up
+design: 60 µA discharge a bit line of 50 fF by 100 mV in 83 ps: then the sense amplifier decides.
+check: 50e-15*0.1/60e-6*1e12 = 83.3
+made: The same process as the logic, with the densest rules of the whole chip (0.02 µm² per cell at 3 nm). Build an array with the compiler in the Layout Studio
+choose: Caches, registers, small microcontrollers. Six transistors per bit make it expensive.
+fails: The smallest cells fail first when the voltage falls: they set the lowest voltage of the chip. Cosmic rays flip bits: use error correction.
+
+== DRAM | memory | lab=dram | fab=MOS capacitor in a trench (DRAM) | mod=23,41
+draw: 6,36,88,8,semi,silicon; 20,30,14,6,resist,word line; 58,30,14,6,resist,; 40,6,5,28,metal,; 45,6,3,28,oxide,; 48,6,4,28,poly,capacitor; 78,6,5,28,metal,; 83,6,3,28,oxide,; 86,6,4,28,poly,; 8,26,10,4,tungsten,bit line
+how: One transistor, one capacitor: 60 000 electrons are a 1. Reading destroys it, and it leaks, so every row is rewritten each 64 ms.
+rule: Signal = V/2 · Cs / (Cs + Cbit)
+design: 8.9 fF against 60 fF at 1.1 V: 71 mV.
+check: 550*8.85/(8.85+60) = 70.7
+made: Buried word lines in trenches > bit lines > etch holes of 1 µm depth and 40 nm width > line them with titanium nitride > zirconium oxide, atom by atom (ALD) > top plate
+choose: DDR for computers, LPDDR for phones, GDDR and HBM (stacked chips) for graphics.
+fails: Reading one row a hundred thousand times disturbs its neighbours ("Rowhammer").
+
+== Flash memory | memory | mod=23,42
+draw: 10,4,8,40,metal,; 18,4,3,40,oxide,; 21,4,4,40,nitride,charge trap; 25,4,3,40,oxide,; 28,4,4,40,poly,channel; 36,8,58,4,tungsten,word line; 36,16,58,4,tungsten,word line; 36,24,58,4,tungsten,... 200 of them; 36,32,58,4,tungsten,
+how: Electrons are pushed through an oxide into a layer that keeps them for ten years. They shift the threshold voltage: 8 levels make 3 bits, 16 make 4.
+rule: Shift = charge / capacitance
+design: 3 bits in a window of 6 V: 7 gaps of 0.86 V. A hundred electrons more or less matter.
+check: 6/7 = 0.857
+made: Deposit 200 and more pairs of oxide and nitride > etch holes of 10 µm depth through all > line them with oxide, nitride, oxide, silicon > replace the nitride sheets by tungsten > build the logic below, or on a second wafer
+choose: NOR for programs that run directly, NAND for mass storage behind a controller.
+fails: It wears: 100 000 writes (1 bit) to 1000 (4 bits). Deletes only in large blocks. In heat the charge leaks.
+
+== MRAM, FeRAM, ReRAM | memory | mod=23
+draw: 6,36,88,8,semi,transistor below; 44,28,12,8,tungsten,; 34,23,32,5,magnet,fixed layer; 34,21,32,2,oxide,MgO 1 nm; 34,16,32,5,magnet,free layer; 6,10,88,4,metal,bit line
+how: MRAM stores a direction of magnetisation: parallel layers let more electrons tunnel through one nanometre of oxide. FeRAM turns dipoles in a crystal, ReRAM grows and dissolves a thin conducting thread.
+rule: TMR = (Rantiparallel − Rparallel) / Rparallel
+design: 5 kΩ and 12.5 kΩ: 150 %. At 0.1 V the currents are 20 µA and 8 µA.
+check: (12.5-5)/5*100 = 150
+made: After the transistors, sputter 20 to 30 layers, each about a nanometre, without breaking the vacuum > anneal in a magnetic field > etch pillars of 40 nm with ions > continue with copper wires
+choose: Microcontrollers that must keep everything without power, and write often.
+fails: Small pillars forget faster; writing needs more current than reading, and the gap is small.
+
+== Microcontroller and processor | IC digital | mod=25,38
+draw: 6,34,88,10,semi,silicon; 8,14,20,18,semi2,core; 32,14,16,18,resist,SRAM; 52,14,16,18,poly,flash; 72,14,20,8,oxide,ADC; 72,24,20,8,nitride,ports
+how: Fetch an instruction, decode it, calculate, store: billions of times per second. A microcontroller has memory and ports on the same chip.
+rule: Time = instructions · clocks per instruction / clock frequency; power ∝ C · V² · f
+design: A sensor node awake for 5 ms each 10 s at 8 mA, asleep at 2 µA: 6 µA on average; 220 mAh last 4.2 years.
+check: 220/(8*0.0005+0.002)/8766 = 4.18
+made: Write Verilog > verify > synthesise > place and route > masks > factory > test. Do it yourself with tiny8 in the design suite
+choose: By peripherals, tools and sleep current, not by clock frequency.
+fails: Missing blocking capacitors; an open reset pin; a stack that grows into the data.
+
+== Graphics processor | IC digital | mod=46
+draw: 6,34,88,10,semi,silicon; 8,12,13,20,semi2,lanes; 23,12,13,20,semi2,lanes; 38,12,13,20,semi2,lanes; 53,12,13,20,semi2,lanes; 68,12,10,20,resist,cache; 80,12,12,20,poly,HBM port
+how: Thousands of small calculators obey few instructions. That fits pictures and neural networks: the same work for millions of numbers.
+rule: Peak = lanes · clock · 2 (multiply and add); useful speed is often limited by memory
+design: 16 000 lanes at 2.5 GHz: 80 TFLOPS. With 3 TB/s and 4 bytes per number, a program must calculate 107 times per number it loads.
+check: 80e12/(3e12/4) = 107
+made: Up to 800 mm² (the largest field that one exposure covers) > cut > test the lanes, switch off broken ones > mount beside stacks of memory on a silicon carrier
+choose: Memory size first, then memory bandwidth, then lanes.
+fails: 700 W on a few square centimetres. Programs with many branches leave the lanes idle. Build one with tinygpu in the design suite.
+
+== FPGA | IC digital | mod=30
+draw: 6,34,88,10,semi,silicon; 10,14,14,16,resist,table; 30,14,14,16,semi2,switches; 50,14,14,16,resist,table; 70,14,18,16,poly,multiplier; 6,8,88,3,metal,
+how: Thousands of small tables of truth and a net of switches, all set by a memory. The "program" is a circuit.
+rule: Any function of 6 inputs is one table with 64 bits
+design: A 32-bit counter: 32 tables and 32 flip-flops: 0.2 % of a small FPGA with 20 000.
+check: 32/20000*100 = 0.16
+made: The same factories as processors; regular, so it's often the first product of a new process
+choose: Exact timing, unusual interfaces, prototypes of chips. Free tools: Yosys with nextpnr.
+fails: Ten times the area and power of a real chip. Clock crossings without synchronisers.
+
+== Radio chip | IC radio | mod=36,48
+draw: 6,34,88,10,semi,silicon; 8,18,16,14,copper,coil; 28,22,14,10,poly,LNA; 46,22,14,10,semi2,mixer; 64,22,12,10,resist,PLL; 80,22,12,10,oxide,ADC
+how: A low-noise amplifier, a mixer that multiplies with an oscillator and so moves the signal to low frequencies, filters, and converters. The rest is mathematics.
+rule: Noise floor = −174 dBm/Hz + 10 · log(bandwidth) + noise figure
+design: 2 MHz, noise figure 6 dB: −105 dBm. With 10 dB of required ratio it hears −95 dBm.
+check: -174+63.01+6 = -105
+made: CMOS or silicon-germanium with a thick top metal for the coils; power amplifiers in gallium arsenide or gallium nitride
+choose: A certified module saves the radio approval.
+fails: The own digital clock lies in the receive band. Poor ground under the matching parts.
+
+== Chip package | carrier | mod=35
+draw: 6,38,88,4,polymer,board; 12,34,5,4,metal,; 26,34,5,4,metal,solder balls; 40,34,5,4,metal,; 54,34,5,4,metal,; 68,34,5,4,metal,; 82,34,5,4,metal,; 8,28,84,6,polymer,substrate; 24,25,52,3,metal,copper bumps; 24,18,52,7,semi,chip; 8,10,84,8,metal,lid
+how: It carries thousands of connections from micrometres to millimetres, spreads the heat and protects against moisture and force.
+rule: Bond wire: about 1 nH per mm
+design: 50 bits switch 10 mA each in 0.5 ns through 2 nH of ground: 2 V of bounce. So a package needs many ground pins, or bumps instead of wires.
+check: 2e-9*0.5/0.5e-9 = 2
+made: Grind the wafer thin > saw or cut with a laser > glue or solder the chip > gold or copper wires, or bumps face down > fill below with resin > mould > solder balls > final test
+choose: QFN: small, cool and still solderable by hand. BGA from 100 connections. Chiplets when one chip gets too large.
+fails: Moisture boils in the soldering oven and splits the package ("popcorn"): keep parts dry.
+
+# Sensors and actuators
+
+== Temperature sensor | sensor | mod=18,32
+draw: 6,34,88,10,semi,silicon; 14,24,20,10,poly,8 transistors; 42,24,8,10,poly,1; 60,22,28,12,semi2,ADC
+how: Two transistors with different current densities have a voltage difference that depends on the absolute temperature and on nothing else.
+rule: ΔVbe = kT/q · ln(ratio)
+design: Ratio 8 at 25 °C: 53.4 mV, and 0.18 mV more for each degree.
+check: 0.025693*2.07944*1000 = 53.4
+made: Ordinary CMOS; trimmed at one temperature in the factory
+choose: Chip: ±0.5 °C, simple. Platinum (Pt100): ±0.1 °C, up to 600 °C. Thermocouple: up to 1700 °C.
+fails: It measures its own chip and the board. Put it far from hot parts, on a peninsula with slots.
+
+== Thermocouple | sensor | mod=13,15
+draw: 6,12,70,5,metal,nickel-chromium; 6,30,70,5,copper,nickel-aluminium; 74,12,14,23,resist,hot junction
+how: A temperature difference along a wire pushes electrons to the cold end. Two different metals push differently: the difference can be measured.
+rule: Type K: about 41 µV per degree, relative to the cold end
+design: 500 °C above the terminals: 20.6 mV. An amplifier of 100 gives 2.06 V.
+check: 20.6*100/1000 = 2.06
+made: Draw the two alloys to wire > weld the tip > insulate with ceramic powder in a steel tube
+choose: Fast, cheap, hot. Needs the temperature of the terminals as well.
+fails: Copper in the wrong place makes new junctions. Use the matching cable up to the terminals.
+
+== Hall sensor and magnetoresistive sensor | sensor | mod=18,50
+draw: 6,34,88,10,semi,p silicon; 24,26,52,8,semi2,n plate; 24,20,8,6,metal,I; 68,20,8,6,metal,; 46,18,8,6,metal,V Hall
+how: A field pushes the electrons of a current to one side: a voltage appears across. Magnetic layers do it better: their resistance changes by up to 200 %.
+rule: V = I · B / (n · q · thickness)
+design: 1 mA, 50 mT, 10¹⁶ per cm³, 1 µm: 31 mV.
+check: 1e-3*0.05/(1e22*1.602e-19*1e-6)*1000 = 31.2
+made: An n-well as a plate, with the amplifier beside it. The current is switched around (spinning) to cancel the offset. TMR: magnetic layers of nanometres on the finished chip
+choose: Position, motor angle, current without contact.
+fails: Stress in the package changes the offset. Other magnets nearby.
+
+== Strain gauge and pressure sensor | sensor | mod=13,18
+draw: 6,34,24,10,semi,silicon; 70,34,24,10,semi,; 6,28,88,6,semi2,membrane 20 µm; 28,25,10,4,resist,; 62,25,10,4,resist,resistors; 6,44,88,4,glass,glass
+how: Stretch a resistor and it gets longer and thinner. In silicon the effect is fifty times stronger, because the crystal itself changes. Four of them form a bridge.
+rule: ΔR/R = k · strain; k = 2 for metal, 100 for silicon
+design: Steel at 1000 µm/m, k = 2, full bridge, 5 V: 10 mV.
+check: 2*1000e-6*5*1000 = 10
+made: Foil: etch a zigzag of constantan on plastic, glue it to the part. Silicon: implant resistors > etch the back to a membrane > seal with glass over a vacuum
+choose: Load cells for scales, silicon for pressure, medical and tyres.
+fails: Temperature: use full bridges. Glue creeps.
+
+== Accelerometer and gyroscope (MEMS) | sensor chip | lab=mems | fab=MEMS beam (a cantilever) | mod=48
+draw: 6,38,88,7,semi,silicon; 6,34,14,4,oxide,; 80,34,14,4,oxide,; 6,24,14,10,semi2,anchor; 80,24,14,10,semi2,; 24,27,52,4,semi2,moving mass; 30,20,3,14,semi2,; 42,20,3,14,semi2,fingers; 54,20,3,14,semi2,; 66,20,3,14,semi2,
+how: A mass on springs, etched from silicon, moves by nanometres. Comb fingers measure it as a change of capacitance. A gyroscope vibrates and feels the Coriolis force.
+rule: x = a / (2πf)²
+design: 5 kHz resonance, 1 g: 9.9 nm. The capacitance changes by 1 %.
+check: 9.81/(2*3.14159*5000)**2*1e9 = 9.94
+made: Oxide on silicon > thick silicon layer > deep plasma etching with walls of 90° > dissolve the oxide below with vapour > bond a cap in vacuum or gas > stack with the electronics
+choose: Noise for inclination and vibration, bias stability for navigation.
+fails: Sticking after a hard shock. Soldering stress shifts the zero: calibrate afterwards.
+
+== Image sensor | sensor chip | mod=48
+draw: 8,6,24,4,glass,lens; 36,6,24,4,glass,; 64,6,24,4,glass,; 8,10,24,4,poly,red; 36,10,24,4,semi2,green; 64,10,24,4,metal,blue; 6,14,88,16,semi,photodiodes; 6,30,88,6,oxide,wires; 6,36,88,8,semi2,logic chip
+how: Millions of photodiodes collect electrons during the exposure. Four transistors per pixel hand them over, and thousands of converters read one row at a time.
+rule: Shot noise = √electrons; dynamic range = full well / read noise
+design: 6000 electrons at most, 1.5 of read noise: 72 dB, 12 bits.
+check: 20*3.60206 = 72
+made: Make diodes and transistors on one wafer > bond it face down to a second wafer with the logic > grind the first to 3 µm, so that light enters from behind > trenches between the pixels > colour filters > lenses from melted resist
+choose: Pixel size for the dark, global shutter for fast movement.
+fails: Dust on a pixel. Rolling shutter bends propellers.
+
+== Touch sensor | sensor | mod=48
+draw: 6,8,88,8,glass,cover glass; 10,18,14,3,oxide,; 30,18,14,3,oxide,receive lines; 50,18,14,3,oxide,; 70,18,14,3,oxide,; 6,21,88,5,polymer,; 6,26,88,3,oxide,send line
+how: Crossing lines of transparent metal form small capacitors. A finger takes a part of the field away: 1 pF becomes 0.9 pF.
+rule: Position between the lines = centre of gravity of the changes
+design: 16 × 30 crossings at 120 Hz: 57 600 measurements per second. With 5 mm of pitch and 6 bits of interpolation: 0.08 mm.
+check: 16*30*120 = 57600
+made: Sputter indium-tin oxide on glass or foil > etch the pattern > metal at the edge > glue without air bubbles. Today it's mostly built into the display
+choose: A finished controller with the firmware of its maker.
+fails: Water looks like fingers. Cheap chargers couple noise through the hand.
+
+== Piezo element | actuator sensor | mod=16,52
+draw: 20,18,60,12,quartz,PZT ceramic; 20,14,60,4,metal,; 20,30,60,4,metal,brass; 20,10,4,4,metal,
+how: Voltage changes the length of the crystal, force makes a voltage. Buzzers, ultrasound, ink nozzles, lighters, diesel injectors.
+rule: Movement = d33 · V per layer; d33 = 400 pm/V for soft PZT
+design: 300 layers at 120 V: 14.4 µm: enough to open an injector in 0.1 ms.
+check: 300*400e-12*120*1e6 = 14.4
+made: Mix lead, zirconium and titanium oxides > press or cast > sinter > silver electrodes > polarise with 2 kV/mm in hot oil
+choose: Stack for force, bender for travel, disc on brass for sound.
+fails: Heat above half the Curie temperature removes the polarisation. A knock makes hundreds of volts: protect the input.
+
+== Gas and humidity sensor | sensor | mod=18
+draw: 6,38,30,6,semi,silicon; 64,38,30,6,semi,; 6,34,88,3,oxide,thin membrane; 38,30,24,4,resist,heater; 34,24,32,5,ceramic,tin oxide; 34,21,5,3,metal,; 61,21,5,3,metal,
+how: On hot tin oxide, oxygen takes electrons away; burnable gas gives them back: the resistance falls. Humidity sensors: a plastic takes up water, and its capacitance grows.
+rule: Rgas / Rair = (concentration)^−0.5 roughly
+design: Four times the concentration halves the resistance.
+check: 4**-0.5 = 0.5
+made: Heater of platinum on a membrane etched free > print the oxide paste > sinter > package with a hole and a filter
+choose: Trends, not absolute values. For CO₂ only infrared (NDIR) or photoacoustic types are honest.
+fails: Silicone vapour poisons it for good. The zero wanders: calibrate with fresh air.
+
+# Energy and helpers
+
+== Battery cell | energy | lab=battery | mod=17,50
+draw: 6,10,10,32,copper,copper; 16,10,24,32,poly,graphite; 40,10,8,32,polymer,separator; 48,10,30,32,resist,lithium oxide (NMC, LFP); 78,10,12,32,metal,aluminium
+how: Lithium ions wander from graphite to the oxide, the electrons take the way outside. Charging brings both back.
+rule: Energy = voltage · charge; time = charge / current
+design: 4 in series, 2 side by side, 3.6 V and 3.4 Ah: 14.4 V, 98 Wh. At 60 W: 1.6 h.
+check: 14.4*6.8 = 97.9
+made: Mix the powders with binder > coat both foils > dry and press > slit > wind or stack in dry air (−40 °C dew point) > fill the electrolyte > first charge, very slowly: a protective film grows on the graphite > age for two weeks > sort
+choose: NMC: light. LFP: 4000 cycles, safer, heavier. Always with a protection circuit for each cell in series.
+fails: Above 4.2 V, below 2.5 V, charged under 0 °C, or pierced: it can burn and feed its own fire. Never solder on cells.
+
+== Power module and converter | power | mod=17,37
+draw: 6,38,88,6,metal,copper plate; 6,33,88,5,ceramic,ceramic; 6,30,88,3,copper,; 18,26,16,4,semi,switch; 46,26,16,4,semi,diode; 74,24,14,6,ceramic,C
+how: Switch, diode or second switch, coil, capacitor, controller: it cuts the voltage to pieces and averages them. Almost nothing turns into heat.
+rule: Step-down: Vout = D · Vin; ripple current = Vout · (1 − D) / (L · f)
+design: 12 V to 5 V, 22 µH, 400 kHz: D = 0.42, ripple 0.33 A.
+check: 5*(1-0.41667)/(22e-6*400e3) = 0.331
+made: Solder chips on copper-plated ceramic in vacuum > thick aluminium wires or copper clips > gel or resin > test at full power
+choose: A finished module for one piece, your own design from a thousand on. The Board Studio has an example.
+fails: A large loop between switch and input capacitor radiates. Keep this loop as small as a fingernail.
+
+== Electromechanical and solid-state protection (breaker, GDT, spark gap) | protection | mod=37
+draw: 14,10,72,30,ceramic,ceramic tube with neon and argon; 8,14,28,22,metal,electrode; 64,14,28,22,metal,electrode
+how: Gas between two electrodes ignites and becomes a conductor for thousands of amperes. A breaker opens a contact by heat (slowly) and by a magnet (at once) and cools the arc in metal plates.
+rule: Ignition: about 3 kV per mm in air
+design: A gap of 0.2 mm in air ignites near 1.2 kV: small gaps need twice the field.
+check: (3*0.2+1.35*0.2**0.5)*1.0 = 1.2
+made: Solder nickel electrodes to a ceramic tube in the gas itself > activate the surface for fast ignition > test with 5 kA
+choose: In steps: gas tube at the entrance, varistor next, TVS diode at the chip, with coils or resistors between them.
+fails: On a DC supply a gas tube may keep burning after the surge: add a varistor in series.

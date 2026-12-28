@@ -454,3 +454,9 @@ figure.custom svg { max-width: 100%; height: auto; display: block; margin: 0 aut
 .fb-t { width: 100%; } .fb-say { min-height: 3em; } .fb-code { min-height: 380px; } label.btn { cursor: pointer; }
 @media (max-width: 800px) { .ed-cv { height: 360px; } .fb-cv { height: auto; } .fb-code { min-height: 200px; } }
 .pj { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; } .pj > div { border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 16px 10px; background: var(--card); min-width: 0; } .pj img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #fff; border-radius: 8px; }
+
+/* the component atlas */
+#at-q { font: 15px var(--sans); padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); width: min(420px, 100%); margin-bottom: 8px; }
+.at { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); margin: 8px 0; padding: 0 16px; } .at summary { cursor: pointer; font-weight: 650; padding: 11px 0; } .at h4 { margin: 12px 0 2px; font-size: 14px; color: var(--accent); } .at p { margin: 2px 0 8px; } .at ol { margin: 2px 0 8px; padding-left: 22px; }
+.at-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px; align-items: start; } .at figure { margin: 10px 0; } .at svg { width: 100%; background: #fff; border-radius: 10px; border: 1px solid var(--line); display: block; } .at figcaption { display: flex; flex-wrap: wrap; gap: 3px 12px; font-size: 12.5px; margin-top: 6px; } .at figcaption i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 5px; border: 1px solid #4a5563; }
+.at-l { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding-bottom: 12px; font-size: 14px; } @media (max-width: 800px) { .at-top { grid-template-columns: minmax(0, 1fr); gap: 0; } }
