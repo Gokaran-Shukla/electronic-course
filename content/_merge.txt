@@ -789,3 +789,56 @@ razavirf | explains the receiver that's inside every MRI scanner.
 kuphaldt | explains electrical safety for the human body in detail.
 schreier | gives the delta-sigma converter of every ECG.
 differ: Elsewhere an error costs money. Here the first question isn't "does it work?" but "what happens if this part fails?"
+@ 53
+plain: Every little part on a board is a clever piece of ceramic, foil or wire. Open it up, and its data sheet suddenly makes sense.
+can: calculate a film resistor, a ceramic capacitor and a power inductor from their sizes
+can: explain why a 10 µF capacitor may have only 4 µF
+can: choose the right kind of part, and know how it will fail
+can: find the hidden elements of a part from its impedance
+second: 53.4 53.5
+words: temperature coefficient, laser trimming, domain, DC bias effect, magnetic saturation, air gap, load capacitance, self-resonance, footprint
+all: No part is ideal, and each one's weakness follows from how it's made.
+scherz | is the best overview of real parts, with pictures of their insides.
+horowitz | tells which part to take, and which surprises to expect.
+kuphaldt | explains fields, coils and capacitors for beginners.
+erickson | designs inductors and transformers from core and window.
+bogatin | explains the hidden inductance of every part and how to measure it.
+ott | shows what happens to parts at high frequency.
+gardner | explains why a clean clock needs a good resonator.
+differ: Circuit books draw a symbol and move on. Power and interference engineers can't afford that: for them the hidden parts decide.
+@ 54
+plain: A chip is baked in layers, like a very precise cake with a thousand steps. Here you learn the recipe, and why the oven time matters.
+can: calculate oxide thickness, implant depth and junction depth
+can: describe the recipe of a MOSFET step by step
+can: estimate yield and the price of a chip
+can: make a bipolar transistor on the computer
+second: 54.3 54.5
+words: Czochralski process, epitaxy, Deal-Grove model, ion implantation, annealing, plasma etching, CMP, spacer, silicide, self-aligned gate, Gummel number, punch-through, chiplet, lithography, yield
+all: Hot steps first, cold steps last; and let the structure align itself.
+plummer | is the standard work for this module, with all the physics of each step.
+sze | connects the doping profile with the behaviour of the device.
+streetman | introduces crystal growth and the first process steps gently.
+hu | tells how modern transistors changed the recipe.
+neamen | derives diffusion and junctions with worked examples.
+hastings | explains what each step means for the layout.
+weste | gives the short version for circuit designers.
+baker | shows the layers of a real process next to its layout.
+differ: Process engineers think in temperatures and seconds, device physicists in doping profiles, designers in masks. All three describe the same wafer.
+@ 55
+plain: Chip programs look like magic. Inside are a few simple ideas: a grid, a wave, a cooling crystal, and a lot of patience.
+can: write a design-rule check and a circuit extraction
+can: compare two circuits without knowing their names
+can: explain how routers and placers work
+can: read and extend the source code of the design suite
+second: 55.6 55.7
+words: hierarchy, sweep line, union-find, Lee's algorithm, A* search, negotiated congestion, simulated annealing, graph colouring (LVS), design rules, LVS, memory compiler, Gerber file, parasitic extraction
+all: Turn the drawing into a grid or a graph; then a page of code is enough.
+kahng | covers partitioning, placement and routing with their algorithms.
+demicheli | explains synthesis, and graphs as a language for circuits.
+hastings | shows which mistakes the checks don't find.
+meadconway | made layout simple enough for programs, in 1980.
+openroad | is the open place to see all this at full size.
+weste | explains where each tool sits in the design flow.
+baker | teaches layout with the free tools step by step.
+nagel | is the thesis behind the most successful of all these programs.
+differ: Users see buttons, authors see graphs. Knowing the graph makes you a better user too: you understand what the tool can't see.

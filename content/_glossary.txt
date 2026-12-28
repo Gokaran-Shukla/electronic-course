@@ -355,3 +355,34 @@ beamforming :: Steering waves by the phases of many senders or receivers.
 gradient :: A magnetic field that rises linearly with the place.
 isolation barrier :: A gap that energy and data may cross, but no current.
 leakage current :: The small current that flows where none should.
+temperature coefficient :: How much a value changes per degree, often in ppm/K.
+laser trimming :: Cutting into a film with a laser until the resistor has the right value.
+domain :: A region of a crystal whose tiny magnets or dipoles all point the same way.
+DC bias effect :: The loss of capacitance of ceramic capacitors under direct voltage.
+magnetic saturation :: All little magnets of a core are aligned: more current brings hardly more field.
+air gap :: A gap in a magnetic core; the energy of an inductor sits there.
+load capacitance :: The capacitance that a quartz crystal must see to run at its nominal frequency.
+self-resonance :: The frequency at which the hidden parts of a component take over.
+Czochralski process :: Pulling a single crystal out of a melt.
+epitaxy :: Growing further crystal layers on a crystal, with a chosen doping.
+Deal-Grove model :: The law of oxide growth: first linear in time, then with its square root.
+ion implantation :: Shooting dopant atoms into the wafer with a chosen energy and dose.
+annealing :: Heating that repairs the crystal and activates the dopants.
+plasma etching :: Etching with ions that fall vertically: straight walls.
+CMP :: Chemical-mechanical polishing: makes the wafer flat again after each layer.
+spacer :: A side wall that remains after straight etching; keeps implants away from the gate.
+silicide :: A metal-silicon compound that lowers the resistance of gate, source and drain.
+self-aligned gate :: The gate itself is the mask for source and drain.
+Gummel number :: The number of dopants per area in the base (or emitter) of a bipolar transistor.
+punch-through :: The depletion layer reaches from the collector to the emitter: a short circuit.
+chiplet :: A small chip that forms a large one together with others in the same package.
+hierarchy :: A cell is stored once and called many times.
+sweep line :: A line that moves over the layout; only the shapes that it touches are looked at.
+union-find :: A data structure that finds out in almost no time which things are connected.
+Lee's algorithm :: A wave through a maze that finds a shortest way.
+A* search :: Like Lee's wave, but it looks first in the direction of the goal.
+negotiated congestion :: All wires may cross at first; crossings get more expensive in each round.
+graph colouring (LVS) :: Comparing two circuits by giving nets and devices colours from their neighbourhood.
+Gerber file :: The drawing of one layer of a circuit board, for the factory.
+footprint :: The copper pads that belong to a part on a circuit board.
+memory compiler :: A program that builds the layout of a memory of any size from one cell.

@@ -80,6 +80,23 @@ if (out !== expected) $display("ERROR");    // !== also notices x
 | Coupled resonant coils | $\eta=\dfrac{x}{(1+\sqrt{1+x})^2},\ x=k^2Q_1Q_2$ |
 | Light noise | $SNR=\sqrt N$ for $N$ photons |
 
+## Parts, process and tools
+
+| What | Formula |
+|---|---|
+| Film resistor | sheet resistance × squares |
+| Ceramic capacitor under voltage | $C_0/(1+(V/dE_{1/2})^2)$ |
+| Electrolytic | oxide 1.4 nm per volt; 10 °C less = twice the life |
+| Power inductor | $N=LI/(BA)$, gap $=\mu_0N^2A/L-l/\mu_r$ |
+| Quartz (AT cut) | thickness = 1661 / f |
+| Oxide growth | $x^2+Ax=B(t+\tau)$; 0.44 nm of silicon per nm |
+| Implant and heat | width$^2=\Delta R_p^2+2Dt$ |
+| Smallest line | $k_1\lambda/NA$ |
+| Yield | $e^{-AD}$ |
+| Breakdown of a silicon junction | $60\,(N/10^{16})^{-3/4}$ V |
+
+The design suite: [parts](component.html) → [schematic](schematic.html) → [SPICE](spice.html) → [board](board.html) or [Verilog](verilog.html) → [chip](vlsi.html), [layout](layout.html), [process](fab.html), [fields](field.html).
+
 ## When something goes wrong
 
 | Symptom | Look at |

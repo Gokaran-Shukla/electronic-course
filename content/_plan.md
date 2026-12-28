@@ -1,6 +1,6 @@
 ## Study plan
 
-The course takes about **385 hours**, from the first battery to a finished chip layout and on to every circuit in a computer, a phone, a car, a TV, a router and medical devices. Everything runs in the browser. You need no parts, no licence and no installation. (Building real circuits beside it is a good idea all the same: a breadboard, a multimeter and a 5 V supply are enough for the first half.)
+The course takes about **410 hours**, from the first battery to a finished chip layout and on to every circuit in a computer, a phone, a car, a TV, a router and medical devices. Everything runs in the browser. You need no parts, no licence and no installation. (Building real circuits beside it is a good idea all the same: a breadboard, a multimeter and a 5 V supply are enough for the first half.)
 
 | Part | Modules | Level | Hours |
 |---|---|---|---|
@@ -13,6 +13,7 @@ The course takes about **385 hours**, from the first battery to a finished chip 
 | VII · Inside a Computer | 38–47 | Advanced | 76 h |
 | VIII · Inside a Mobile Phone | 48–49 | Advanced | 16 h |
 | IX · Inside More Machines | 50–52 | Advanced | 22 h |
+| X · Making Components and Tools | 53–55 | Advanced | 24 h |
 
 **Eight ways through the course**
 
@@ -21,11 +22,12 @@ The course takes about **385 hours**, from the first battery to a finished chip 
 | build circuits with ready-made parts | 1, 2, 3, 4, 6, 7, 8, 9, 13, 17, 20, 35, 37 | 13 weeks at 1 h/day |
 | design analog chips | 1–4, 6, 7, 9–16, 18, 26, 32 | 18 weeks at 1 h/day |
 | design digital chips | 1, 2, 4, 9, 19–31, 33, 34 | 20 weeks at 1 h/day |
+| make parts, transistors and design tools | 1, 4, 7–9, 26, 53–55, the [atlas](components.html) and the [suite](suite.html) | 9 weeks at 1 h/day |
 | see a chip being made this weekend | 19, 20, 24, 26, 33 and the [VLSI House](vlsi.html) | 2 days |
 | understand a computer down to the transistor | 1, 2, 4, 9, 17, 19–25, 38–45 and the [maps](computer.html) | 21 weeks at 1 h/day |
 | understand graphics chips and phones | 9, 17, 20–25, 36, 42, 46–49 and the [maps](computer.html) | 16 weeks at 1 h/day |
 | understand cars, TVs, routers, medical devices | 9, 13, 15, 17, 18, 36, 50–52 and the [maps](computer.html) | 10 weeks at 1 h/day |
-| everything | 1–52 | 13 months at 1 h/day |
+| everything | 1–55 | 14 months at 1 h/day |
 
 **The nine programs of the [design suite](suite.html)**
 

@@ -1,6 +1,6 @@
 # Electronics Mastery: from Ohm's law to your own chip
 
-An interactive, open course in **52 modules (~385 hours)** with **four simulators in the browser**. You begin with a battery and a resistor. You end with a processor that you've designed yourself, as a chip layout with timing, power and design rules checked. Then you look inside a computer, a graphics chip, a mobile phone, an electric car, a TV, a router and medical devices, circuit by circuit.
+An interactive, open course in **55 modules (~410 hours)** with **an open design suite in the browser**. You begin with a battery and a resistor. You end with a processor that you've designed yourself, as a chip layout with timing, power and design rules checked. Then you look inside a computer, a graphics chip, a mobile phone, an electric car, a TV, a router and medical devices, circuit by circuit.
 
 **▶ Open the course website: https://gokaran-shukla.github.io/electronic-course/**
 
@@ -106,6 +106,12 @@ The simulators are plain Python and JavaScript, small enough to be read: [`tinys
 - 50 Inside an Electric Car
 - 51 Inside a TV and a WiFi Router
 - 52 Inside Medical Devices
+
+**Part X · Making Components and Tools**
+
+- 53 Passive Parts From the Inside
+- 54 Making Semiconductor Devices
+- 55 How Design Software Works
 
 ## In every module
 

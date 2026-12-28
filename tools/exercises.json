@@ -741,6 +741,48 @@
    "solution": "import numpy as np\nGAMMA = 2 * np.pi * 42.58e6\n\ndef signal(rho, dx, G, t):\n    x = (np.arange(len(rho)) - len(rho) // 2) * dx\n    return np.exp(-1j * GAMMA * G * np.outer(t, x)) @ rho\n\ndef image(s):\n    return np.abs(np.fft.fftshift(np.fft.ifft(np.fft.ifftshift(s))))",
    "starter": "import numpy as np\nGAMMA = 2 * np.pi * 42.58e6\n\ndef signal(rho, dx, G, t):\n    x = np.arange(len(rho)) * dx\n    return np.array([np.sum(rho * np.cos(GAMMA * G * x * tt)) for tt in t])\n\ndef image(s):\n    return np.abs(np.fft.fft(s))",
    "tests": "import numpy as np\nn, dx, G = 64, 2e-3, 10e-3\nrho = np.zeros(n); rho[12:20] = 1.0; rho[30:34] = 0.4; rho[45] = 2.0\ndt = 2 * np.pi / (n * GAMMA * G * dx)\nt = (np.arange(n) - n // 2) * dt\ns = signal(rho, dx, G, t)\ncheck_close(image(s), rho, \"the density profile comes back exactly\", tol=1e-9)\ncheck_close(1e6 * n * dt, 1174, \"all of it within 1.2 ms\", tol=2)\nk = np.abs(t) < 9 * dt\ncheck(np.abs(image(np.where(k, s, 0)) - rho).max() > 0.5, \"with a quarter of the samples the picture is blurred: fine details are in the late samples\")"
+  },
+  {
+   "id": "53-passives-inside-ex1",
+   "title": "The capacitor that isn't there",
+   "solution": "from math import ceil\n\ndef effective(c0, v, d, e_half):\n    return c0 / (1 + (v / d / e_half) ** 2)\n\ndef how_many(need, c0, v, d, e_half, tol):\n    one = effective(c0, v, d, e_half) * (1 - tol)\n    return ceil(need / one - 1e-9)",
+   "starter": "def effective(c0, v, d, e_half):\n    return c0\n\ndef how_many(need, c0, v, d, e_half, tol):\n    return round(need / effective(c0, v, d, e_half))",
+   "tests": "check_close(effective(10e-6, 5, 1e-6, 5e6), 5e-6, \"5 V on 1 \u00b5m: exactly the field that halves it\", tol=1e-9)\ncheck_close(effective(10e-6, 0, 1e-6, 5e6), 10e-6, \"without voltage nothing is lost\", tol=1e-12)\ncheck(how_many(20e-6, 10e-6, 5, 1e-6, 5e6, 0.2) == 5, \"five parts, not two\")\ncheck(how_many(20e-6, 10e-6, 5, 2.5e-6, 5e6, 0.2) == 3, \"the larger case with thicker layers: three are enough\")"
+  },
+  {
+   "id": "53-passives-inside-ex2",
+   "title": "An inductor in four lines",
+   "solution": "from math import pi, ceil\nMU0 = 4e-7 * pi\n\ndef design(L, I, B, A, l_core, mu_r):\n    N = ceil(L * I / (B * A) - 1e-9)\n    gap = max(0.0, MU0 * N ** 2 * A / L - l_core / mu_r)\n    return N, gap, 0.39 * N * A / L",
+   "starter": "from math import pi\nMU0 = 4e-7 * pi\n\ndef design(L, I, B, A, l_core, mu_r):\n    N = L * I / (B * A)\n    gap = MU0 * N ** 2 * A / L\n    return N, gap, I",
+   "tests": "N, gap, isat = design(22e-6, 4, 0.3, 52e-6, 58e-3, 2000)\ncheck(N == 6, \"six turns\")\ncheck_close(gap * 1e3, 0.0779, \"0.08 mm of gap\", tol=0.001)\ncheck_close(isat, 5.53, \"saturates at 5.5 A\", tol=0.01)\nN2, gap2, _ = design(22e-6, 8, 0.3, 52e-6, 58e-3, 2000)\ncheck(N2 == 12 and gap2 > 4 * gap, \"twice the current: twice the turns, more than four times the gap\")\ncheck(design(10e-3, 0.01, 0.3, 52e-6, 58e-3, 2000)[1] == 0, \"a small current needs no gap\")"
+  },
+  {
+   "id": "54-making-devices-ex1",
+   "title": "The oven clock",
+   "solution": "from math import exp, sqrt\n\ndef rates(T):\n    kT = 8.617e-5 * (T + 273.15)\n    B = 772 * exp(-1.23 / kT)\n    return B / (6.23e6 * exp(-2.0 / kT)), B            # A, B\n\ndef thickness(T, minutes):\n    A, B = rates(T)\n    x0 = 0.025\n    c = x0 ** 2 + A * x0 + B * minutes / 60\n    return 1000 * (-A + sqrt(A * A + 4 * c)) / 2\n\ndef minutes_for(T, nm):\n    A, B = rates(T)\n    x, x0 = nm / 1000, 0.025\n    return 60 * (x * x + A * x - x0 * x0 - A * x0) / B",
+   "starter": "from math import exp, sqrt\n\ndef rates(T):\n    kT = 8.617e-5 * (T + 273.15)\n    B = 772 * exp(-1.23 / kT)\n    return B / (6.23e6 * exp(-2.0 / kT)), B            # A, B\n\ndef thickness(T, minutes):\n    A, B = rates(T)\n    return 1000 * sqrt(B * minutes / 60)\n\ndef minutes_for(T, nm):\n    return 0",
+   "tests": "check_close(thickness(1000, 60), 69.7, \"one hour at 1000 \u00b0C: 70 nm\", tol=0.3)\ncheck_close(thickness(1000, 0), 25, \"the fast beginning\", tol=1e-6)\ncheck_close(thickness(1000, minutes_for(1000, 100)), 100, \"there and back\", tol=1e-6)\ncheck(thickness(1000, 240) < 3 * thickness(1000, 60), \"four times the time gives much less than four times the thickness\")\ncheck(minutes_for(1100, 100) < 0.4 * minutes_for(1000, 100), \"100 \u00b0C more: more than twice as fast\")"
+  },
+  {
+   "id": "54-making-devices-ex2",
+   "title": "How deep is the junction?",
+   "solution": "from math import exp, sqrt, pi, log\n\ndef profile(x, dose, rp, drp, dt):\n    s = sqrt(drp ** 2 + 2 * dt)\n    return dose / (sqrt(2 * pi) * s) * exp(-(x - rp) ** 2 / (2 * s ** 2))\n\ndef junction(dose, rp, drp, dt, background):\n    s = sqrt(drp ** 2 + 2 * dt)\n    peak = dose / (sqrt(2 * pi) * s)\n    if peak <= background: return None\n    return rp + s * sqrt(2 * log(peak / background))",
+   "starter": "from math import exp, sqrt, pi, log\n\ndef profile(x, dose, rp, drp, dt):\n    return dose * exp(-(x - rp) ** 2 / (2 * drp ** 2))\n\ndef junction(dose, rp, drp, dt, background):\n    return rp + 3 * drp",
+   "tests": "um = 1e-4\ncheck_close(profile(0.1 * um, 1e13, 0.1 * um, 0.03 * um, 0), 1.33e18, \"the peak\", tol=0.01e18)\nj0 = junction(1e13, 0.1 * um, 0.03 * um, 0, 1e15)\ncheck_close(j0 / um, 0.2137, \"0.21 \u00b5m without heat\", tol=0.001)\ncheck_close(profile(j0, 1e13, 0.1 * um, 0.03 * um, 0), 1e15, \"there both concentrations are equal\", tol=1e9)\ncheck(junction(1e13, 0.1 * um, 0.03 * um, 1e-10, 1e15) > 2 * j0, \"heat moves it down\")\ncheck(junction(1e9, 0.1 * um, 0.03 * um, 0, 1e15) is None, \"too small a dose makes no junction\")"
+  },
+  {
+   "id": "55-design-software-ex1",
+   "title": "Six lines that hold a chip together",
+   "solution": "def nets(n, pairs):\n    boss = list(range(n))\n    def root(a):\n        while boss[a] != a:\n            boss[a] = boss[boss[a]]                   # shorten the path on the way\n            a = boss[a]\n        return a\n    for a, b in pairs:\n        boss[root(a)] = root(b)\n    number, out = {}, []\n    for a in range(n):\n        out.append(number.setdefault(root(a), len(number)))\n    return out",
+   "starter": "def nets(n, pairs):\n    net = list(range(n))\n    for a, b in pairs:\n        net[b] = net[a]\n    return net",
+   "tests": "check(nets(5, [(0, 1), (3, 4), (1, 3)]) == [0, 0, 1, 0, 0], \"two groups that are joined later\")\ncheck(nets(4, []) == [0, 1, 2, 3], \"nothing touches\")\ncheck(nets(4, [(2, 3), (0, 3)]) == [0, 1, 0, 0], \"numbered by the first piece\")\nn = 100000\nr = nets(n, [(k, k + 1) for k in range(n - 1)])\ncheck(set(r) == {0}, \"a chain of 100 000 pieces is one net\")"
+  },
+  {
+   "id": "55-design-software-ex2",
+   "title": "Lee's wave",
+   "solution": "from collections import deque\n\ndef route(grid, start, goal):\n    came = {start: None}\n    wave = deque([start])\n    while wave:\n        p = wave.popleft()\n        if p == goal: break\n        for d in ((0, 1), (1, 0), (0, -1), (-1, 0)):\n            q = (p[0] + d[0], p[1] + d[1])\n            if 0 <= q[0] < len(grid) and 0 <= q[1] < len(grid[0]) and grid[q[0]][q[1]] != \"#\" and q not in came:\n                came[q] = p\n                wave.append(q)\n    if goal not in came: return None\n    way = [goal]\n    while way[-1] != start: way.append(came[way[-1]])\n    return way[::-1]",
+   "starter": "def route(grid, start, goal):\n    way = [start]\n    r, c = start\n    while c != goal[1]:\n        c += 1 if goal[1] > c else -1\n        way.append((r, c))\n    while r != goal[0]:\n        r += 1 if goal[0] > r else -1\n        way.append((r, c))\n    return way",
+   "tests": "g = [\"......\",\n     \".####.\",\n     \".#..#.\",\n     \".#.##.\",\n     \"......\"]\nw = route(g, (0, 0), (4, 5))\ncheck(len(w) == 10 and w[0] == (0, 0) and w[-1] == (4, 5), \"a shortest way has 10 places\")\ncheck(all(g[r][c] != \"#\" for r, c in w), \"never through a wall\")\ncheck(all(abs(a[0] - b[0]) + abs(a[1] - b[1]) == 1 for a, b in zip(w, w[1:])), \"without jumps\")\ncheck(len(route(g, (2, 3), (0, 0))) == 10, \"out of the cave\")\ncheck(route([\".#.\", \".#.\"], (0, 0), (0, 2)) is None, \"no way: say so\")"
   }
  ],
  "challenges": []

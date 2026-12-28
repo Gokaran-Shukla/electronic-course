@@ -95,7 +95,7 @@
 = weste | Weste & Harris | CMOS VLSI Design | Neil H. E. Weste, David Money Harris | 4th, 2010 | the most complete book on digital chips. | https://openlibrary.org/search?q=CMOS+VLSI+Design+Weste
 1 | Introduction | 26.2 19.2
 2 | MOS Transistor Theory | 9.2 9.4
-3 | CMOS Processing Technology | 26.1 26.3
+3 | CMOS Processing Technology | 26.1 26.3 54.2 54.4
 4 | Delay | 19.3
 5 | Power | 19.4 31.1 48.2
 6 | Interconnect | 29.4 32.3
@@ -106,7 +106,7 @@
 11 | Datapath Subsystems | 22.1 22.2
 12 | Array Subsystems | 23.1 23.2 23.3 39.1 39.3 39.4 40.1
 13 | Special-Purpose Subsystems | 31.2 29.3 34.3 38.5 41.2
-14 | Design Methodology and Tools | 33.1 27.1
+14 | Design Methodology and Tools | 33.1 27.1 55.7
 15 | Testing, Debugging, and Verification | 30.1 30.2 30.3 34.4
 = rabaey | Rabaey, Chandrakasan & Nikolić | Digital Integrated Circuits | Jan M. Rabaey, Anantha Chandrakasan, Borivoje Nikolić | 2nd, 2003 | understanding delay, energy and wires. | https://openlibrary.org/search?q=Digital+Integrated+Circuits+Rabaey
 2 | The Manufacturing Process | 26.1 26.3
@@ -218,12 +218,12 @@
 = pozar | Pozar | Microwave Engineering | David M. Pozar | 4th, 2011 | transmission lines, S-parameters, matching. | https://openlibrary.org/search?q=Microwave+Engineering+Pozar
 = demicheli | De Micheli | Synthesis and Optimization of Digital Circuits | Giovanni De Micheli | 1994 | the algorithms that turn descriptions into gates. | https://openlibrary.org/search?q=Synthesis+and+Optimization+of+Digital+Circuits+Micheli
 = kahng | Kahng, Lienig, Markov & Hu | VLSI Physical Design: From Graph Partitioning to Timing Closure | Andrew B. Kahng, Jens Lienig, Igor L. Markov, Jin Hu | 2nd, 2022 | the algorithms behind placement and routing. | https://openlibrary.org/search?q=VLSI+Physical+Design+Kahng
-1 | Introduction | 27.1 26.3
+1 | Introduction | 27.1 26.3 55.1
 2 | Netlist and System Partitioning | 28.1
 3 | Chip Planning | 28.1 31.2
-4 | Global and Detailed Placement | 28.2
+4 | Global and Detailed Placement | 28.2 55.5
 5 | Global Routing | 28.3 28.4
-6 | Detailed Routing | 28.3
+6 | Detailed Routing | 28.3 55.4
 7 | Specialized Routing | 29.3 28.4
 8 | Timing Closure | 29.1 29.4
 = bhasker | Bhasker & Chadha | Static Timing Analysis for Nanometer Designs | J. Bhasker, Rakesh Chadha | 2009 | timing analysis as it's done in companies. | https://openlibrary.org/search?q=Static+Timing+Analysis+for+Nanometer+Designs+Bhasker
