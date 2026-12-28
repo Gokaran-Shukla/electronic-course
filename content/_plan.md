@@ -27,12 +27,17 @@ The course takes about **385 hours**, from the first battery to a finished chip 
 | understand cars, TVs, routers, medical devices | 9, 13, 15, 17, 18, 36, 50–52 and the [maps](computer.html) | 10 weeks at 1 h/day |
 | everything | 1–52 | 13 months at 1 h/day |
 
-**The four studios**
+**The nine programs of the [design suite](suite.html)**
 
 - [Schematic Studio](schematic.html): draw a circuit and watch the currents flow, in real time.
 - [SPICE Studio](spice.html): netlists, sweeps, Bode diagrams, noise, tolerances.
 - [Verilog Studio](verilog.html): write hardware, simulate it, look at the waveforms.
 - [VLSI House](vlsi.html): Verilog in, chip layout out, with timing, power, design rules and a GDSII file.
+- [Layout Studio](layout.html): draw the masks yourself, check them, compare them with the netlist; memory compiler.
+- [Board Studio](board.html): circuit boards from the netlist to the Gerber files.
+- [Fab Lab](fab.html): the wafer from the side after every step of the factory.
+- [Component Lab](component.html): design the parts themselves.
+- [Field Lab](field.html): the impedance of tracks and cables.
 
 **The seven maps**: [computer](computer.html), [graphics chip](computer.html?map=gpu), [phone](computer.html?map=phone), [electric car](computer.html?map=car), [television](computer.html?map=tv), [router](computer.html?map=router), [medical devices](computer.html?map=medical). Click a part and see the circuits inside it.
 

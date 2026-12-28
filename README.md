@@ -8,7 +8,7 @@ An interactive, open course in **52 modules (~385 hours)** with **four simulator
 
 Clickable maps of a **computer**, a **graphics chip**, a **mobile phone**, an **electric car**, a **television**, a **WiFi router** and **medical devices**: every part, the circuits inside it, typical numbers, and the module that explains it.
 
-## The four studios
+## The design suite (open source, MIT license)
 
 | Studio | What it does |
 |---|---|
@@ -16,6 +16,13 @@ Clickable maps of a **computer**, a **graphics chip**, a **mobile phone**, an **
 | **SPICE Studio** | operating point, sweeps, Bode diagrams, transients, noise, tolerances |
 | **Verilog Studio** | an event-driven simulator with four-valued logic and waveforms |
 | **VLSI House** | Verilog in, layout out: synthesis, placement, clock tree, routing, timing, power, DRC, LVS, GDSII |
+| **Layout Studio** | draw masks by hand; design rules, circuit extraction with wire capacitances, layout versus schematic, GDSII in and out, SRAM compiler |
+| **Board Studio** | two-layer circuit boards: placement, autorouting, rule check, Gerber X2, drill, parts list |
+| **Fab Lab** | process simulation: oxidation, deposition, lithography, etching, implantation, diffusion, polishing |
+| **Component Lab** | 24 component designers with SPICE models |
+| **Field Lab** | 2D field solver for the impedance of tracks, pairs, cables and chip wires |
+
+Finished projects made with the suite are in `assets/projects/`: an 8-bit processor, a four-lane shader core and an SRAM array, each as GDSII.
 
 The simulators are plain Python and JavaScript, small enough to be read: [`tinyspice.py`](assets/tinyspice.py), [`tinyverilog.py`](assets/tinyverilog.py), [`tinycells.py`](assets/tinycells.py), [`tinychip.py`](assets/tinychip.py), [`livesim.js`](assets/livesim.js). They've been compared with ngspice, Icarus Verilog and Yosys. The process "tiny130" is invented for teaching and can't be manufactured. Module 34 shows the way to real silicon.
 

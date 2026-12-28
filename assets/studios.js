@@ -170,6 +170,7 @@ print("@@" + json.dumps({"an": a, "runs": runs}, allow_nan=False, default=float)
     q(".sp-csv").addEventListener("click", () => { if (!last || last.an === "op") return; const r = last.runs[0], y = r.y || r.db, k = Object.keys(y); download("simulation.csv", ["x," + k.join(","), ...r.x.map((x, i) => [x, ...k.map((n) => y[n][i])].join(","))].join("\n"), "text/csv"); });
     const from = location.hash === "#from-schematic" && store.get("electronics-spice-in"); let saved = null; try { saved = JSON.parse(store.get("electronics-spice") || "null"); } catch (e) { saved = null; }
     if (from) load({ net: "* from the Schematic Studio\n" + from, an: "tran", t: "20m", dt: "20u" }); else load(saved && saved.net ? saved : SPICE["RC low-pass"]);
+    const job = location.hash === "#from-suite" && store.get("electronics-spice-job"); if (job) { try { load(JSON.parse(job)); run(); return; } catch (e) { /* broken job */ } }
     if (el.dataset.auto) run();
   }
 
@@ -294,6 +295,176 @@ module tb;
   initial begin #12 d = 1; #10 d = 0; #60 $finish; end
 endmodule
 `,
+    "CPU: tiny8 sorts numbers": `// tiny8: an 8-bit processor with four registers. One instruction per clock.
+//   op rd rs imm      15..12  11..10  9..8  7..0
+module tiny8(input clk, input rst_n, input [15:0] ins, input [7:0] rdata,
+             output reg [7:0] pc, output [7:0] addr, output [7:0] wdata, output we);
+  localparam LDI = 0, MOV = 1, ADD = 2, SUB = 3, AND = 4, OR = 5, XOR = 6, SHR = 7,
+             ADDI = 8, LD = 9, ST = 10, JMP = 11, JZ = 12, JC = 13, JNZ = 14, HALT = 15;
+  reg [7:0] r0, r1, r2, r3; reg z, c;
+  wire [3:0] op = ins[15:12]; wire [1:0] rd = ins[11:10], rs = ins[9:8]; wire [7:0] imm = ins[7:0];
+
+  // register file: two read ports
+  wire [7:0] a = rd[1] ? (rd[0] ? r3 : r2) : (rd[0] ? r1 : r0);
+  wire [7:0] b = rs[1] ? (rs[0] ? r3 : r2) : (rs[0] ? r1 : r0);
+
+  // arithmetic: one adder for ADD, SUB and ADDI
+  wire sub = op == SUB;
+  wire [7:0] y = op == ADDI ? imm : sub ? ~b : b;
+  wire [8:0] sum = {1'b0, a} + {1'b0, y} + {8'b0, sub};
+  reg [7:0] res;
+  always @* case (op)
+    LDI: res = imm;
+    MOV: res = b;
+    AND: res = a & b;
+    OR:  res = a | b;
+    XOR: res = a ^ b;
+    SHR: res = {1'b0, b[7:1]};
+    LD:  res = rdata;
+    default: res = sum[7:0];
+  endcase
+  wire write = op < ST;
+  wire jump = op == JMP | (op == JZ & z) | (op == JC & c) | (op == JNZ & ~z);
+
+  assign addr = b; assign wdata = a; assign we = op == ST;
+
+  always @(posedge clk)
+    if (!rst_n) pc <= 0;
+    else if (jump) pc <= imm;
+    else if (op != HALT) pc <= pc + 8'd1;
+
+  always @(posedge clk)
+    if (!rst_n) begin r0 <= 0; r1 <= 0; r2 <= 0; r3 <= 0; z <= 0; c <= 0; end
+    else if (write) begin
+      case (rd) 0: r0 <= res; 1: r1 <= res; 2: r2 <= res; default: r3 <= res; endcase
+      z <= res == 0;
+      c <= (op == SHR) ? b[0] : sum[8];
+    end
+endmodule
+
+module tb;
+  reg clk = 0, rst_n = 0; wire [7:0] pc, addr, wdata; wire we;
+  reg [15:0] rom [0:255]; reg [7:0] ram [0:255];
+  integer i, n = 0, bad = 0;
+  tiny8 cpu(.clk(clk), .rst_n(rst_n), .ins(rom[pc]), .rdata(ram[addr]), .pc(pc), .addr(addr), .wdata(wdata), .we(we));
+  always #5 clk = ~clk;
+  always @(posedge clk) begin if (rst_n) n = n + 1; if (we) ram[addr] <= wdata; end
+  initial begin
+    for (i = 0; i < 256; i = i + 1) begin rom[i] = 16'hF000; ram[i] = (i * 73 + 41) % 200; end   // eight mixed numbers
+    $display("before: %d %d %d %d %d %d %d %d", ram[0], ram[1], ram[2], ram[3], ram[4], ram[5], ram[6], ram[7]);
+    // sort them: swap neighbours until nothing changes
+    rom[ 0] = 16'h0007;   //       LDI r0, 7         passes that are left
+    rom[ 1] = 16'h0410;   //       LDI r1, 16
+    rom[ 2] = 16'hA100;   //       ST  r0, [r1]
+    rom[ 3] = 16'h0000;   // pass: LDI r0, 0         r0 points to the left neighbour
+    rom[ 4] = 16'h9400;   // next: LD  r1, [r0]      left
+    rom[ 5] = 16'h8001;   //       ADDI r0, 1
+    rom[ 6] = 16'h9800;   //       LD  r2, [r0]      right
+    rom[ 7] = 16'h1E00;   //       MOV r3, r2
+    rom[ 8] = 16'h3D00;   //       SUB r3, r1        carry = no borrow = right >= left
+    rom[ 9] = 16'hD00E;   //       JC  ok
+    rom[10] = 16'hA400;   //       ST  r1, [r0]      swap
+    rom[11] = 16'h80FF;   //       ADDI r0, 255
+    rom[12] = 16'hA800;   //       ST  r2, [r0]
+    rom[13] = 16'h8001;   //       ADDI r0, 1
+    rom[14] = 16'h1C00;   // ok:   MOV r3, r0
+    rom[15] = 16'h8CF9;   //       ADDI r3, 249      r0 = 7?
+    rom[16] = 16'hE004;   //       JNZ next
+    rom[17] = 16'h0410;   //       LDI r1, 16
+    rom[18] = 16'h9900;   //       LD  r2, [r1]
+    rom[19] = 16'h88FF;   //       ADDI r2, 255      one pass less
+    rom[20] = 16'hA900;   //       ST  r2, [r1]
+    rom[21] = 16'hE003;   //       JNZ pass
+    rom[22] = 16'hF000;   // done: HALT
+    #12 rst_n = 1;
+    wait (pc == 8'd22); @(negedge clk);
+    $display("after:  %d %d %d %d %d %d %d %d", ram[0], ram[1], ram[2], ram[3], ram[4], ram[5], ram[6], ram[7]);
+    for (i = 0; i < 7; i = i + 1) if (ram[i] > ram[i+1]) bad = bad + 1;
+    if (bad == 0) $display("sorted, after %0d clocks", n); else $display("ERROR");
+    $finish;
+  end
+endmodule
+`,
+    "GPU: tinygpu draws a triangle": `// tinygpu: a graphics processor in two parts. The rasteriser finds the covered pixels, four at a time;
+// the shader core runs one program on four pixels at once (SIMD).
+
+// one edge of the triangle: e = A*x + B*y + C is positive on the inner side
+module edge_unit #(parameter N = 10)(input clk, load, newline, step, input signed [N-1:0] c, input signed [5:0] a, b,
+                                     output [3:0] in);
+  reg signed [N-1:0] e, row;
+  wire signed [N-1:0] a1 = {{(N-6){a[5]}}, a}, b1 = {{(N-6){b[5]}}, b}, a2 = a1 <<< 1, a4 = a1 <<< 2;
+  wire signed [N-1:0] e1 = e + a1, e2 = e + a2, e3 = e1 + a2;     // the values at the three pixels to the right
+  assign in = {~e3[N-1], ~e2[N-1], ~e1[N-1], ~e[N-1]};
+  always @(posedge clk)
+    if (load) begin e <= c; row <= c; end
+    else if (newline) begin e <= row + b1; row <= row + b1; end
+    else if (step) e <= e + a4;
+endmodule
+
+// one lane of the shader: accumulator, one register, and a mask that switches it off
+module lane(input clk, start, hit, input [1:0] id, input [2:0] op, input [3:0] imm, x, y, output reg [3:0] acc, output reg on);
+  reg [3:0] r;
+  wire [3:0] m = op == 3 ? r : op == 4 ? ~r : imm;
+  wire [3:0] sum = acc + m + {3'b0, op == 4};
+  always @(posedge clk)
+    if (start) begin on <= hit; acc <= 0; r <= 0; end
+    else if (on) case (op)
+      0: acc <= {x[3:2], id};            // the position of this pixel
+      1: acc <= y;
+      2, 3, 4: acc <= sum;               // add a constant, add r, subtract r
+      5: r <= acc;
+      6: acc <= {1'b0, acc[3:1]};        // half
+      7: if (acc < imm) on <= 0;         // discard the pixel: the "if" of a shader
+    endcase
+endmodule
+
+module shader(input clk, start, input [3:0] hit, input [2:0] op, input [3:0] imm, x, y, output [15:0] colour, output [3:0] on);
+  lane l0(clk, start, hit[0], 2'd0, op, imm, x, y, colour[3:0],   on[0]);
+  lane l1(clk, start, hit[1], 2'd1, op, imm, x, y, colour[7:4],   on[1]);
+  lane l2(clk, start, hit[2], 2'd2, op, imm, x, y, colour[11:8],  on[2]);
+  lane l3(clk, start, hit[3], 2'd3, op, imm, x, y, colour[15:12], on[3]);
+endmodule
+
+module tb;
+  reg clk = 0, load = 1, newline = 0, step = 0, start = 0; reg [2:0] op = 0; reg [3:0] imm = 0;
+  reg [3:0] x = 0, y = 0; wire [3:0] i0, i1, i2, on; wire [15:0] colour;
+  // the triangle (1,1) (14,4) (4,14)
+  edge_unit e0(clk, load, newline, step,  -10'sd10,  -6'sd3,   6'sd13, i0);
+  edge_unit e1(clk, load, newline, step,  10'sd180, -6'sd10, -6'sd10, i1);
+  edge_unit e2(clk, load, newline, step, -10'sd10,   6'sd13,  -6'sd3, i2);
+  shader sh(clk, start, i0 & i1 & i2, op, imm, x, y, colour, on);
+  reg [3:0] fb [0:255]; reg [127:0] line; reg [7:0] ink [0:15];
+  integer i, j, k, clocks = 0, pixels = 0;
+  always #5 clk = ~clk;
+  always @(posedge clk) clocks = clocks + 1;
+  task run(input [2:0] o, input [3:0] n); begin op = o; imm = n; @(negedge clk); end endtask
+  initial begin
+    for (i = 0; i < 256; i = i + 1) fb[i] = 0;
+    for (i = 0; i < 16; i = i + 1) ink[i] = " ";
+    ink[1] = "."; ink[2] = ":"; ink[3] = "-"; ink[4] = "="; ink[5] = "+"; ink[6] = "o"; ink[7] = "x"; ink[8] = "X"; ink[9] = "$"; ink[10] = "#"; ink[11] = "%"; ink[12] = "@"; ink[13] = "M"; ink[14] = "W"; ink[15] = "W";
+    @(negedge clk) load = 0;
+    for (j = 0; j < 16; j = j + 1) begin
+      y = j;
+      for (i = 0; i < 16; i = i + 4) begin
+        x = i;
+        if ((i0 & i1 & i2) != 0) begin                // skip empty groups of pixels
+          start = 1; @(negedge clk) start = 0;
+          run(0, 0); run(6, 0); run(5, 0);            // r = x / 2
+          run(1, 0); run(6, 0); run(3, 0); run(2, 1); // colour = y / 2 + r + 1
+          for (k = 0; k < 4; k = k + 1) if (on[k]) begin fb[j*16 + i + k] = colour >> (4*k); pixels = pixels + 1; end
+        end
+        step = i < 12; newline = i == 12; @(negedge clk) step = 0; newline = 0;
+      end
+    end
+    for (j = 0; j < 16; j = j + 1) begin
+      for (i = 0; i < 16; i = i + 1) line = {line[119:0], ink[fb[j*16 + i]]};
+      $display("|%s|", line);
+    end
+    $display("%0d pixels in %0d clocks", pixels, clocks);
+    $finish;
+  end
+endmodule
+`,
   };
   function waves(parent, data) {
     parent.innerHTML = `<div class="st-bar"><button class="btn ghost sm" data-z="2">Zoom in</button><button class="btn ghost sm" data-z="0.5">Zoom out</button><button class="btn ghost sm" data-z="0">All</button><span class="muted small wv-t"></span></div><div class="wv-wrap"><canvas></canvas></div>`;
@@ -330,7 +501,7 @@ print("\\n@@" + json.dumps({"end": max(s.time, 1), "done": s.finished, "sig": [{
 `;
   function verilog(el) {
     el.innerHTML = `<div class="st-bar"><select class="sp-pre"><option value="">Examples…</option>${Object.keys(V).map((k) => `<option>${k}</option>`).join("")}</select><button class="btn sm vl-run">▶ Simulate</button><label class="small">at most <input class="vl-t" value="100000" size="7"> time units</label><button class="btn ghost sm vl-vcd">VCD file</button><button class="btn ghost sm vl-chip">To the VLSI House</button><span class="sp-st muted small"></span></div><div class="vl-ed"></div><pre class="sd-con" hidden></pre><div class="vl-wave"></div>`;
-    const q = (s) => el.querySelector(s), ed = editor(q(".vl-ed"), store.get("electronics-verilog") || V.Counter); ed.classList.add("tall"); let last = null;
+    const q = (s) => el.querySelector(s), ed = editor(q(".vl-ed"), (location.hash === "#from-suite" && store.get("electronics-verilog-in")) || store.get("electronics-verilog") || V.Counter); ed.classList.add("tall"); let last = null;
     async function run() {
       const st = q(".sp-st"), con = q(".sd-con"); store.set("electronics-verilog", ed.value); con.hidden = false; con.textContent = ""; con.classList.remove("bad"); q(".vl-run").disabled = true; const t0 = performance.now();
       try { last = await python(PYV(ed.value, Math.max(1, parseInt(q(".vl-t").value) || 100000)), (l) => { if (con.textContent.length < 60000) con.textContent += l + "\n"; }, (s) => (st.textContent = s)); if (!con.textContent.trim()) con.textContent = "(nothing printed: use $display in the test bench)"; waves(q(".vl-wave"), last); st.textContent = `${last.done ? "finished" : "stopped"} at time ${last.end}, ${((performance.now() - t0) / 1000).toFixed(1)} s`; }
@@ -346,6 +517,9 @@ print("\\n@@" + json.dumps({"end": max(s.time, 1), "done": s.finished, "sig": [{
   /* ================================================================ VLSI House */
   const strip = (k) => V[k];
   const CHIPS = {
+    "CPU: tiny8, an 8-bit processor (557 cells)": { src: strip("CPU: tiny8 sorts numbers").split("\nmodule tb")[0], period: 4, util: 55 },
+    "GPU: tinygpu, four shader lanes (592 cells)": { src: strip("GPU: tinygpu draws a triangle").split("\nmodule tb")[0].replace(/\/\/ one edge of the triangle[\s\S]*?endmodule\n\n/, ""), period: 2.5, util: 55 },
+    "GPU: one edge unit of the rasteriser (269 cells)": { src: strip("GPU: tinygpu draws a triangle").split("\n// one lane of the shader")[0], period: 2.5, util: 50 },
     "Counter (tiny: start here)": { src: strip("Counter"), period: 2 }, "Traffic light": { src: strip("Traffic light (state machine)"), period: 2 }, "UART transmitter": { src: strip("UART transmitter"), period: 2 },
     "8-bit adder": { src: `module fa(input a, b, c, output s, co);\n  assign s = a ^ b ^ c;\n  assign co = a & b | c & (a ^ b);\nendmodule\n\nmodule adder #(parameter N = 8)(input [N-1:0] a, b, output [N:0] s);\n  wire [N:0] c;\n  assign c[0] = 0;\n  assign s[N] = c[N];\n  genvar i;\n  generate for (i = 0; i < N; i = i + 1) begin : g\n    fa f(a[i], b[i], c[i], s[i], c[i+1]);\n  end endgenerate\nendmodule\n`, period: 2 },
     "4-bit ALU with register": { src: `module alu4(input clk, rst_n, input [1:0] op, input [3:0] a, b, output reg [3:0] y, output zero);\n  assign zero = y == 0;\n  always @(posedge clk or negedge rst_n)\n    if (!rst_n) y <= 0;\n    else case (op)\n      2'd0: y <= a + b;\n      2'd1: y <= a - b;\n      2'd2: y <= a & b;\n      2'd3: y <= a ^ b;\n    endcase\nendmodule\n`, period: 1.5 },
@@ -491,7 +665,7 @@ print("@@" + json.dumps({"x": r.t.tolist(), "y": {p: r[p.lower()].tolist() for p
       } catch (e) { box.innerHTML = `<div class="output warnout"><pre>${esc(e.message)}</pre></div>`; cellDone = false; }
     }
     q(".vh-run").addEventListener("click", run); q(".vh-stop").addEventListener("click", () => window.PyRun.stop());
-    q(".sp-pre").addEventListener("change", (e) => { const d = CHIPS[e.target.value]; if (d) { ed.value = d.src; q(".vh-p").value = d.period; tab("Verilog"); } });
+    q(".sp-pre").addEventListener("change", (e) => { const d = CHIPS[e.target.value]; if (d) { ed.value = d.src; q(".vh-p").value = d.period; q(".vh-u").value = d.util || 60; tab("Verilog"); } });
     const from = location.hash === "#from-verilog" && store.get("electronics-chip-in"), was = store.get("electronics-chip"); if (from) ed.value = from; else if (was) ed.value = was;
     el._vlsi = { run };
   }

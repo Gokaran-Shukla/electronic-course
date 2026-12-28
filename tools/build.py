@@ -466,9 +466,7 @@ def page(title: str, body: str, nav: str, depth: str = "", extra_head: str = "",
   <nav class="top-links">
     <a href="{depth}book-map.html">Book Map</a>
     <a href="{depth}glossary.html">Glossary</a>
-    <a href="{depth}schematic.html">Schematic</a>
-    <a href="{depth}spice.html">SPICE</a>
-    <a href="{depth}verilog.html">Verilog</a>
+    <a href="{depth}suite.html">Design Suite</a>
     <a href="{depth}vlsi.html">VLSI House</a>
     <a href="{depth}computer.html">Devices</a>
     <a href="{depth}arena.html">Practice Arena</a>
@@ -506,7 +504,7 @@ def sidebar(modules: list[dict], active: str, depth: str) -> str:
                      f'<span class="mprog" data-mod="{m["id"]}"></span></a></li>')
     return (f'<div class="side-head">Course modules</div><ol class="modlist">{"".join(items)}</ol>'
             f'<div class="side-foot"><a href="{depth}index.html#plan">Study plan</a> · '
-            f'<a href="{depth}cheatsheet.html">Cheat sheet</a> · <a href="{depth}book-map.html">Book map</a> · <a href="{depth}glossary.html">Glossary</a> <br><a href="{depth}computer.html">Maps of seven machines</a> <br>Studios: <a href="{depth}schematic.html">Schematic</a> · <a href="{depth}spice.html">SPICE</a> · <a href="{depth}verilog.html">Verilog</a> · <a href="{depth}vlsi.html">VLSI House</a> · <a href="{depth}lab.html">Python lab</a></div>')
+            f'<a href="{depth}cheatsheet.html">Cheat sheet</a> · <a href="{depth}book-map.html">Book map</a> · <a href="{depth}glossary.html">Glossary</a> <br><a href="{depth}computer.html">Maps of seven machines</a> <br>Studios: <a href="{depth}suite.html">Design Suite</a> · <a href="{depth}spice.html">SPICE</a> · <a href="{depth}verilog.html">Verilog</a> · <a href="{depth}vlsi.html">VLSI House</a> · <a href="{depth}lab.html">Python lab</a></div>')
 
 
 def card_html(m: dict) -> str:
@@ -550,6 +548,45 @@ print(f"corner frequency {bandwidth(f, r['out']):.0f} Hz")
 plot(np.log10(f), db(r["out"]), title="gain in dB over log10(f)")'''
 
 STUDIOS = {
+    "suite": ("Design Suite", """<h1>The open design suite</h1>
+<p class="lede">Nine programs that cover the way from an idea to the factory files, for circuits, boards and chips. They run in your browser, on a phone too, without an account. All source code is open (MIT license): use it, change it, build on it.</p>
+<h2>The way of a design</h2>
+<table><tr><th>Step</th><th>Program</th><th>What comes out</th></tr>
+<tr><td>1. Design the parts</td><td><a href="component.html"><b>Component Lab</b></a></td><td>Sizes and values of 24 components, from a coil to a DRAM cell, with SPICE models</td></tr>
+<tr><td>2. Draw the circuit</td><td><a href="schematic.html"><b>Schematic Studio</b></a></td><td>A circuit that runs while you draw it; a netlist</td></tr>
+<tr><td>3. Simulate it</td><td><a href="spice.html"><b>SPICE Studio</b></a></td><td>Operating point, sweeps, frequency response, time, noise, tolerances</td></tr>
+<tr><td>4a. Make a board</td><td><a href="board.html"><b>Board Studio</b></a></td><td>Placement, routing, rule check; Gerber, drill, parts list</td></tr>
+<tr><td></td><td><a href="field.html"><b>Field Lab</b></a></td><td>Impedance of tracks, pairs, cables, chip wires</td></tr>
+<tr><td>4b. Make a digital chip</td><td><a href="verilog.html"><b>Verilog Studio</b></a></td><td>Simulated and checked hardware description; waveforms</td></tr>
+<tr><td></td><td><a href="vlsi.html"><b>VLSI House</b></a></td><td>Synthesis, placement, clock tree, routing, timing, power; GDSII</td></tr>
+<tr><td>4c. Make an analog chip</td><td><a href="layout.html"><b>Layout Studio</b></a></td><td>Drawn masks, DRC, extraction, LVS, memory compiler; GDSII</td></tr>
+<tr><td>5. Look into the factory</td><td><a href="fab.html"><b>Fab Lab</b></a></td><td>The wafer from the side after every step of the process</td></tr></table>
+<h2>Start with a ready project</h2>
+<div class="pj">
+<div><h3>A processor (CPU)</h3><img src="assets/projects/tiny8.png" alt="Finished layout of the tiny8 processor" loading="lazy"><p><b>tiny8</b> has 8 bits, four registers and 16 instructions. Its first program sorts eight numbers. 557 cells, 288 MHz, no rule violations.</p><p><a href="verilog.html?show=CPU: tiny8&run=1">Watch it sort</a> · <a href="vlsi.html?show=CPU: tiny8">Make the chip</a> · <a href="assets/projects/tiny8.gds" download>GDSII</a> · <a href="assets/projects/tiny8.v" download>Verilog</a></p></div>
+<div><h3>A graphics processor (GPU)</h3><img src="assets/projects/tinygpu.png" alt="Finished layout of the four shader lanes" loading="lazy"><p><b>tinygpu</b> finds the pixels of a triangle, four at a time, and shades them with four lanes that obey one program. 592 cells, 580 MHz.</p><p><a href="verilog.html?show=GPU: tinygpu draws&run=1">Watch it draw</a> · <a href="vlsi.html?show=GPU: tinygpu">Make the chip</a> · <a href="assets/projects/tinygpu.gds" download>GDSII</a> · <a href="assets/projects/tinygpu.v" download>Verilog</a></p></div>
+<div><h3>A memory (SRAM)</h3><img src="assets/projects/sram.png" alt="Finished layout of an 8 by 8 SRAM array" loading="lazy"><p>Choose the number of words and bits: the compiler draws the array, checks it, and gives you a SPICE test bench and a Verilog model. 8 × 8 bits: 384 transistors.</p><p><a href="layout.html?sram=8x8">Build it</a> · <a href="layout.html?show=SRAM cell (6 transistors)">Look at one cell</a> · <a href="assets/projects/sram8x8.gds" download>GDSII</a></p></div>
+<div><h3>A circuit board</h3><img src="assets/projects/board.png" alt="Finished microcontroller board" loading="lazy"><p>A microcontroller with crystal, regulator and connectors on two layers: 48 × 36 mm, placed and routed by the page.</p><p><a href="board.html?show=Microcontroller board">Open the board</a> · <a href="board.html?show=Step-down converter, 12 V to 5 V">Step-down converter</a> · <a href="board.html?show=Microphone amplifier">Microphone amplifier</a></p></div>
+</div>
+<p class="small muted">The processor and the GPU take a few minutes in the browser; the small examples in the VLSI House take seconds.</p>
+<h2>Which professional programs do the same job?</h2>
+<p>The steps are the same everywhere, only the names of the programs change. What you learn here carries over.</p>
+<table><tr><th>Job</th><th>Commercial</th><th>Free and open</th><th>Here</th></tr>
+<tr><td>Schematic of a chip</td><td>Cadence Virtuoso, Synopsys Custom Compiler</td><td>Xschem</td><td>Schematic Studio</td></tr>
+<tr><td>Circuit simulation</td><td>Cadence Spectre, Synopsys HSPICE, Siemens AFS</td><td>ngspice, Xyce</td><td>SPICE Studio</td></tr>
+<tr><td>Mask layout</td><td>Cadence Virtuoso Layout</td><td>Magic, KLayout</td><td>Layout Studio</td></tr>
+<tr><td>DRC, LVS, extraction</td><td>Siemens Calibre, Cadence Pegasus, Synopsys IC Validator</td><td>Magic, KLayout, Netgen</td><td>Layout Studio</td></tr>
+<tr><td>Logic simulation</td><td>Cadence Xcelium, Synopsys VCS, Siemens Questa</td><td>Icarus Verilog, Verilator</td><td>Verilog Studio</td></tr>
+<tr><td>Synthesis</td><td>Synopsys Design Compiler, Cadence Genus</td><td>Yosys</td><td>VLSI House</td></tr>
+<tr><td>Placement and routing</td><td>Cadence Innovus, Synopsys IC Compiler II</td><td>OpenROAD (LibreLane)</td><td>VLSI House</td></tr>
+<tr><td>Timing</td><td>Synopsys PrimeTime, Cadence Tempus</td><td>OpenSTA</td><td>VLSI House</td></tr>
+<tr><td>Memory compiler</td><td>from the foundry or from Arm</td><td>OpenRAM</td><td>Layout Studio</td></tr>
+<tr><td>Circuit boards</td><td>Altium Designer, Cadence Allegro and OrCAD</td><td>KiCad</td><td>Board Studio</td></tr>
+<tr><td>Fields</td><td>Ansys HFSS, Keysight ADS</td><td>openEMS, FasterCap</td><td>Field Lab</td></tr>
+<tr><td>Process simulation</td><td>Synopsys Sentaurus Process, Silvaco Victory</td><td>ViennaPS</td><td>Fab Lab</td></tr></table>
+<div class="callout note"><p><b>An honest comparison.</b> This suite is small enough to read and to understand, and it goes all the way. It doesn't replace the professional tools: those know the certified rules and transistor models of a real factory, and handle designs that are a million times larger. When your design outgrows the browser, take the free tools in the third column. They read the files that you save here: SPICE netlists, Verilog, GDSII and Gerber.</p></div>
+<h2>Use it on your own computer, or improve it</h2>
+<p>Download the repository and open <code>docs/index.html</code> through any small web server, for example <code>python -m http.server -d docs</code>. The simulators also work without a browser: <code>assets/tinyspice.py</code> (needs NumPy), <code>assets/tinyverilog.py</code> and <code>assets/tinychip.py</code> are ordinary Python; <code>assets/eda-layout.js</code>, <code>eda-board.js</code>, <code>eda-fab.js</code> and <code>eda-parts.js</code> run in Node.js: <code>const L = require("./assets/eda-layout.js")</code>. Mistakes and wishes are welcome as an issue or a pull request.</p>"""),
     "computer": ("Device maps", """<h1>Look inside seven machines</h1>
 <p class="lede">Every part, and the circuits inside it. Click a part, or follow a signal from station to station. Many parts have a circuit that you can run.</p>
 <div class="computer-map"></div>
@@ -590,6 +627,38 @@ STUDIOS = {
 <p><b>Real:</b> the algorithms. Your Verilog is really synthesised and mapped to cells; the cells are placed by simulated annealing and wired by a maze router with negotiated congestion; every design-rule and connection check works on the drawn rectangles; the netlist is simulated against your Verilog; the file is real GDSII. The cell delays were measured by simulating the transistor circuits.</p>
 <p><b>Invented:</b> the process "tiny130" and its library, so nobody can manufacture the result. The transistors <i>inside</i> the cells are only sketched in the layout. The timing uses one corner and a simple wire model. The leakage is an assumed value. The practical limit is some 300 cells; a large commercial chip has a billion.</p>
 <p>For a chip that you can hold in your hand, Module 34 shows the free tools and the way to a shared production run. The code is <a href="assets/tinychip.py">tinychip.py</a> and <a href="assets/tinycells.py">tinycells.py</a>.</p></details>"""),
+    "layout": ("Layout Studio", """<h1>Layout Studio</h1>
+<p class="lede">Draw the masks of a chip by hand, as in the professional layout editors: rectangles on layers, ready-made transistors, design-rule check, circuit extraction, comparison with the netlist, and a memory compiler.</p>
+<div class="layout-studio"></div>
+<details class="st-help"><summary>How to use it, and what it can't do</summary>
+<p><b>Try this first.</b> Open the example "Inverter". Press <i>Compare with the netlist</i>: it's right. Now drag one blue wire away and compare again: the page tells you what's missing. Choose <i>Cross-section</i> and drag the dashed line up and down: you see the layers from the side.</p>
+<p><b>Drawing.</b> Click on the name of a layer, then <i>Rectangle</i> or <i>Wire</i>. Two fingers or the wheel zoom. All coordinates snap to 10 nm. <kbd>r</kbd> rectangle, <kbd>w</kbd> wire, <kbd>s</kbd> select, <kbd>f</kbd> fit, <kbd>Del</kbd> deletes, <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes. Labels give a net its name; they must lie on a conductor.</p>
+<p><b>What is real.</b> The rule check, the extraction (transistors, resistors, wire capacitances and coupling), the comparison and the GDSII file are complete programs, and they work on what you have drawn, not on what you meant.</p>
+<p><b>Limits.</b> Rectangles only, no 45° shapes. The process "tiny130" is made up for teaching, so a factory can't make it; its rules look like those of a real 130 nm process. A few thousand rectangles are fine, a million are not. The code is <a href="assets/eda-layout.js">eda-layout.js</a>, free to use under the MIT license.</p></details>"""),
+    "board": ("Board Studio", """<h1>Board Studio</h1>
+<p class="lede">From a circuit to a circuit board that a factory can make: place the parts, route the copper, check the rules, and download the Gerber files.</p>
+<div class="board-studio"></div>
+<details class="st-help"><summary>How to use it, and what it can't do</summary>
+<p><b>Try this first.</b> Drag a part to another place: the copper stays behind, and yellow lines show the broken connections. Press <i>Route the tracks</i>. Then change the board width under <i>Board and rules</i> and see how small it can get.</p>
+<p><b>Your own circuit.</b> Draw it in the Schematic Studio, then use <i>From a circuit</i>. Or add parts one by one: pins with the same net name get connected. Give supplies wide tracks. The free area fills with ground by itself.</p>
+<p><b>What is real.</b> Two layers, 29 footprints, simulated-annealing placement, a router that lets nets negotiate about space, clearance and connection checks, and Gerber X2 and Excellon files. The Gerber files were checked with an independent reader.</p>
+<p><b>Limits.</b> Two layers, quarter turns only, no curved tracks, no length matching. Before you order: compare each footprint with the data sheet of <i>your</i> part and look at the files in a Gerber viewer. For large boards use KiCad, which is free as well. The code is <a href="assets/eda-board.js">eda-board.js</a> (MIT license).</p></details>"""),
+    "fab": ("Fab Lab", """<h1>Fab Lab</h1>
+<p class="lede">Make a chip step by step. Each line of the recipe is one machine in the factory; the picture shows the wafer from the side after each step.</p>
+<div class="fab-lab"></div>
+<details class="st-help"><summary>What is calculated, and what is simplified</summary>
+<p>Oxide grows after Deal and Grove (1 nm of oxide uses up 0.44 nm of silicon). Ions stop at a mean depth that depends on their energy and mass, with a bell-shaped spread. Heat spreads the dopants by Fick's law with textbook constants. Plasma etching goes straight down, wet etching in all directions. Films grow equally thick on all surfaces.</p>
+<p>Not included: oxidation that lifts the edge of a mask ("bird's beak"), channelling of ions, faster diffusion through damage and through high doping, stress, and the optics of the exposure. So the pictures and trends are right, the last ten percent aren't. One pixel is 10 nm: the gate oxide looks thicker than it is. The code is <a href="assets/eda-fab.js">eda-fab.js</a> (MIT license).</p></details>"""),
+    "field": ("Field Lab", """<h1>Field Lab</h1>
+<p class="lede">Which impedance does this track have? The page solves the electric field around it and answers for circuit boards, cables and chips.</p>
+<div class="field-lab"></div>
+<details class="st-help"><summary>How good is it?</summary>
+<p>Compared with the exact formula for a coaxial cable the error is 0.3 %, with the common microstrip formulas 1 to 4 % (the formulas ignore the copper thickness, or guess it). A factory's own tolerance is 5 to 10 %. The solver sees a cross-section only: no bends, no vias, no losses. Solder mask lowers a microstrip by 1 to 3 Ω and isn't included. The code is in <a href="assets/eda-fab.js">eda-fab.js</a> (MIT license).</p></details>"""),
+    "component": ("Component Lab", """<h1>Component Lab</h1>
+<p class="lede">Design the parts themselves. Change a size or a material and see what the component becomes: its value, its limits, and a model for the simulator.</p>
+<div class="part-lab"></div>
+<details class="st-help"><summary>How far can I trust these numbers?</summary>
+<p>They're textbook formulas with typical material data: right within perhaps 10 to 30 %, and right in their trends. You can write numbers as 4.7k, 22u or 1e17. For a real part, the data sheet wins. The formulas are in <a href="assets/eda-parts.js">eda-parts.js</a> (MIT license).</p></details>"""),
 }
 
 
@@ -713,7 +782,7 @@ def build() -> None:
   <p class="lede">{SITE_TAGLINE}. {len(modules)} modules, {total_quiz} quizzes, {n_ex} auto-graded exercises.</p>
   <div class="hero-cta">
     <a class="btn big" id="continue-btn" href="modules/{modules[0]['id'] if modules else ''}.html">Start the course →</a>
-    <a class="btn ghost big" href="vlsi.html">Open the VLSI House</a>
+    <a class="btn ghost big" href="suite.html">Open the design suite</a>
   </div>
   <div class="hero-stats" id="hero-stats"></div>
 </section>
@@ -723,6 +792,11 @@ def build() -> None:
   <a href="verilog.html"><b>🧮 Verilog Studio</b><span>Hardware, test benches and waveforms.</span></a>
   <a href="computer.html"><b>🖥️ Maps of seven machines</b><span>Computer, GPU, phone, electric car, TV, router, medical devices: click a part and see its circuits.</span></a>
   <a href="vlsi.html"><b>🏭 VLSI House</b><span>From Verilog to a checked chip layout and its GDSII file.</span></a>
+  <a href="layout.html"><b>📐 Layout Studio</b><span>Draw chip masks: DRC, extraction, LVS, and a memory compiler.</span></a>
+  <a href="board.html"><b>🟩 Board Studio</b><span>Place and route circuit boards; download the Gerber files.</span></a>
+  <a href="fab.html"><b>🧪 Fab Lab</b><span>Make a transistor step by step and watch the wafer from the side.</span></a>
+  <a href="component.html"><b>🧲 Component Lab</b><span>Design 24 kinds of components, from a coil to a DRAM cell.</span></a>
+  <a href="field.html"><b>〰️ Field Lab</b><span>The impedance of tracks, pairs and cables.</span></a>
 </section>
 <div class="schematic" data-preset="RLC: ringing"></div>
 {LAYER.home()}
@@ -735,7 +809,7 @@ def build() -> None:
     lab = LAB_BODY.replace("CODEBLOCK", Renderer("lab").code_block(LAB_PY, "python", ""))
     (OUT / "lab.html").write_text(page("Python Lab", lab, nav, "", page_id="lab"))
     for key, (title, body) in STUDIOS.items():
-        (OUT / f"{key}.html").write_text(page(title, f'<div class="studio-page">{body}</div>', nav, "", page_id="studio"))
+        (OUT / f"{key}.html").write_text(page(title, f'<div class="studio-page">{body}</div>', nav, "", extra_head="".join(f'<script src="assets/{f}.js?v={ASSET_VER}" defer></script>' for f in ("eda-layout", "eda-board", "eda-fab", "eda-parts", "eda-ui")) if key in ("layout", "board", "fab", "field", "component") else "", page_id="studio"))
     arena = """
 <h1>Practice Arena</h1>
 <p class="lede">Random questions drawn from the whole course. Choose modules and the number of questions.
